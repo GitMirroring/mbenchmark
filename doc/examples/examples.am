@@ -51,7 +51,11 @@ MB_GUILE_EXAMPLES = \
 	%D%/sample.scm \
 	$(END)
 
-EXTRA_DIST += $(MB_DOC_GUILE_EXAMPLES) $(MB_GUILE_EXAMPLES)
+EXTRA_DIST += \
+	$(MB_DOC_GUILE_EXAMPLES) \
+	$(MB_GUILE_EXAMPLES) \
+	%D%/README \
+	$(END)
 
 %C%_basic_SOURCES = %D%/basic.c
 %C%_basic_LDADD = $(MB_LIB_NAME)

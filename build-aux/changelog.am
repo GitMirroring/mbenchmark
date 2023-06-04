@@ -209,6 +209,18 @@ ChangeLog: build-aux/gitlog-to-changelog
 	  echo >> $@-t; \
 	  ( set -e ; cd '$(srcdir)' > /dev/null 2>&1; \
 	    build-aux/gitlog-to-changelog $(GTC_OPTIONS) ) >> $@-t; \
+	  echo >> $@-t; \
+	  echo "        ----" >> $@-t; \
+	  echo >> $@-t; \
+	  echo "        Local Variables:" >> $@-t; \
+	  echo "        coding: utf-8" >> $@-t; \
+	  echo "        End:" >> $@-t; \
+	  echo  >> $@-t; \
+	  echo "        Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>" >> $@-t; \
+	  echo  >> $@-t; \
+	  echo "        Copying and distribution of this file, with or without modification," >> $@-t; \
+	  echo "        are permitted in any medium without royalty provided the copyright" >> $@-t; \
+	  echo "        notice and this notice are preserved." >> $@-t; \
 	  mv $@-t $@; \
 	elif ! test -f '$(srcdir)/$@'; then \
 	  echo 'ERROR: $@ is missing but there is no git folder'; \

@@ -18,6 +18,8 @@
 # License along with MicroBenchmark.  If not, see
 # <http://www.gnu.org/licenses/>.
 #
+EXTRA_DIST += %D%/POTFILES.header
+
 PHONY += update-po
 update-po:
 	$(AM_V_at)cd po && $(MAKE) update-po
@@ -26,11 +28,10 @@ PHONY += update-pot
 update-pot:
 	$(AM_V_at)cd po && $(MAKE) $(PACKAGE).pot-update
 
-POTFILES_HEADER = "\# List of source files which contain translatable strings."
 PHONY += update-POTFILES.in
 update-POTFILES.in:
 	$(AM_V_at)echo "Updating POTFILES.in..."; \
-	  echo $(POTFILES_HEADER) > '$(srcdir)/po/POTFILES.in.t'; \
+	  cat '$(srcdir)/po/POTFILES.header' > '$(srcdir)/po/POTFILES.in.t'; \
 	  ( cd '$(srcdir)' ; \
 	    find src lib include/internal -type f \
 	       '(' -name '*.c' -o -name '*.h' ')' -print \
