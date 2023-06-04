@@ -1,0 +1,134 @@
+#+TITLE: MicroBenchmark Roadmap -- Tasks for the next releases
+#+STARTUP: content hidestars
+
+Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+
+  Copying and distribution of this file, with or without modification,
+  are permitted in any medium without royalty provided the copyright
+  notice and this notice are preserved.
+
+Please send MicroBenchmark bug reports to rosen644835@gmail.com.
+
+* TODO Version 0.1 [0/5]
+** TODO Project hosting [0%]
+   - [ ] Git repository
+   - [ ] Bug reports
+   - [ ] Web Page
+
+** TODO C Library [66%]
+   - [X] Suite
+   - [X] Test Case
+   - [X] Test Case Constraints
+   - [-] Output Control
+     - [X] API
+     - [-] main
+     - [X] Console Output
+     - [X] Lisp Output
+     - [X] Recutils Output
+   - [-] Test Suite [68%]
+     - [X] Allocations
+     - [X] Suite functionality
+     - [X] Size Constraints
+     - [X] Iteration Constraints
+     - [X] clock_gettime
+     - [X] clock_t
+     - [X] gettimeofday
+     - [X] time_t
+     - [X] timer_t
+     - [X] timerfd
+     - [X] Chronometer Adapter
+     - [ ] Console Output
+     - [ ] Lisp Output
+     - [ ] Recutils Output
+     - [ ] Basic Statistics
+     - [ ] Custom Statistics
+   - [X] Code Coverage Generation
+
+** TODO C++ Library [66%]
+   - [X] Suite
+   - [-] Test Case
+     - [X] Auto Test Case
+     - [ ] Directed Test Case
+   - [X] Test Case Constraints
+   - [-] Report
+     - [X] Report Access
+     - [ ] Exec Report Range
+   - [X] Output Control
+   - [X] Code Coverage Generation
+
+** TODO Guile Library [83%]
+   - [X] Suite
+   - [X] Test Case
+     - [X] Auto Test
+     - [X] Directed Test
+   - [X] Test Case Constraints
+   - [X] Report
+     - [X] Report Access
+     - [X] Fold Reports
+   - [X] Output Control
+   - [ ] Code Coverage Generation
+
+** TODO Documentation [27%]
+   - [X] README
+   - [-] NEWS
+   - [X] Introduction
+   - [-] Installation
+   - [-] Configuration
+   - [-] Advanced usage
+   - [X] C API
+   - [-] C++ API
+   - [ ] Guile API
+   - [-] Contributing
+   - [-] Acknowledgements
+
+
+* TODO Version 0.2
+** TODO C Library
+   - [ ] Threads
+   - [ ] Bug fixes
+   - [ ] Optimizations
+
+** TODO C++ Library
+   - [ ] Directed Test
+   - [ ] Threads
+   - [ ] Test suite
+   - [ ] Bug fixes
+   - [ ] Optimizations
+
+** TODO Guile Library
+   - [ ] SMOB implementation?
+   - [ ] Native Guile Implementation
+   - [ ] Threads
+   - [ ] Fibers
+   - [ ] Test suite
+   - [ ] Bug fixes
+   - [ ] Optimizations
+
+** TODO Emacs Lisp Library
+   - [ ] Suite
+   - [ ] Auto Test Case
+   - [ ] Test Case Constraints
+   - [ ] Report
+   - [ ] Output Control
+
+** TODO Documentation
+   - [ ] Bug fixes
+   - [ ] More examples
+
+
+* TODO Version 1.0
+** TODO C Library
+   - [ ] Stable ABI
+
+** TODO C++ Library
+   - [ ] Stable ABI
+
+** TODO Guile Binding
+   - [ ] Stable API
+
+** TODO Emacs Lisp Library
+   - [ ] Stable API
+
+** TODO Documentation
+   - [ ] Bug fixes
+

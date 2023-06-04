@@ -1,0 +1,37 @@
+#!@SHELL@
+# Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+#
+# This file is part of MicroBenchmark.
+#
+# MicroBenchmark is free software; you can redistribute it and/or
+# modify it under the terms of the GNU Lesser General Public License
+# as published by the Free Software Foundation; either version 3 of
+# the License, or (at your option) any later version.
+#
+# MicroBenchmark is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public
+# License along with MicroBenchmark.  If not, see
+# <http://www.gnu.org/licenses/>.
+unset LANGUAGE
+LC_ALL=C
+export LC_ALL
+
+lp="@abs_top_srcdir@/guile:@abs_top_builddir@/guile"
+lp="${lp}:@abs_top_srcdir@/doc/examples:@abs_top_srcdir@/tests"
+lp="${lp}:@abs_top_srcdir@"
+GUILE_LOAD_PATH="$lp${GUILE_LOAD_PATH:+:}${GUILE_LOAD_PATH}"
+export GUILE_LOAD_PATH
+unset lp
+
+cp="@abs_top_builddir@/guile:@abs_top_builddir@/doc/examples"
+cp="${cp}:@abs_top_builddir@${GUILE_LOAD_COMPILED_PATH:+:}"
+GUILE_LOAD_COMPILED_PATH="${cp}${GUILE_LOAD_COMPILED_PATH}"
+export GUILE_LOAD_COMPILED_PATH
+unset cp
+
+GUILE_AUTO_COMPILE=0
+export GUILE_AUTO_COMPILE

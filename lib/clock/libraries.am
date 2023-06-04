@@ -1,0 +1,66 @@
+# libraries.am --- Build configuration for MicroBenchmark.
+#
+# Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+#
+# This file is part of MicroBenchmark.
+#
+# MicroBenchmark is free software; you can redistribute it and/or
+# modify it under the terms of the GNU Lesser General Public License
+# as published by the Free Software Foundation; either version 3 of
+# the License, or (at your option) any later version.
+#
+# MicroBenchmark is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public
+# License along with MicroBenchmark.  If not, see
+# <http://www.gnu.org/licenses/>.
+#
+MB_CLOCK = %D%/libclock.la
+
+noinst_LTLIBRARIES += $(MB_CLOCK)
+
+%C%_libclock_la_SOURCES = \
+	%D%/chrono-adapter.c \
+	%D%/chrono-provider.c \
+	%D%/chrono-inline.c \
+	%D%/clock-t.c \
+	%D%/time-t.c \
+	%D%/timer.c \
+	%D%/timer-inline.c \
+	$(END)
+%C%_libclock_la_LIBADD =
+
+# Time operations.
+if HAVE_TIMESPEC
+%C%_libclock_la_SOURCES += %D%/timespec.c
+endif
+
+if HAVE_TIMEVAL
+%C%_libclock_la_SOURCES += %D%/timeval.c
+endif
+
+# Clock implementations
+if HAVE_CLOCK_GETTIME
+%C%_libclock_la_SOURCES += %D%/clock-gettime.c
+%C%_libclock_la_LIBADD += $(CLOCK_GETTIME_LIBS)
+endif
+
+if HAVE_GETTIMEOFDAY
+%C%_libclock_la_SOURCES += %D%/gettimeofday.c
+endif
+
+if HAVE_TIMER_T
+%C%_libclock_la_SOURCES += %D%/timer-t.c
+%C%_libclock_la_LIBADD += $(TIMER_T_LIBS)
+endif
+
+if HAVE_TIMERFD
+%C%_libclock_la_SOURCES += %D%/timerfd.c
+endif
+
+# Local Variables:
+# mode: makefile-automake
+# End:

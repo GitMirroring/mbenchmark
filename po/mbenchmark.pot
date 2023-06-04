@@ -1,0 +1,824 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR Miguel Ángel Arruga Vivas
+# This file is distributed under the same license as the mbenchmark package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: mbenchmark 0.0\n"
+"Report-Msgid-Bugs-To: todo@example.org\n"
+"POT-Creation-Date: 2023-06-04 03:09+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: include/internal/utility/dynamic-array.h:64
+msgid "Size overflow"
+msgstr ""
+
+#: lib/alloc/xalloc.c:49 lib/alloc/xalloc.c:66
+msgid "Error allocating memory\n"
+msgstr ""
+
+#: lib/alloc/xalloc.c:84
+msgid "Error reallocating memory\n"
+msgstr ""
+
+#: lib/clock/chrono-adapter.c:106
+msgid "Provided meter is not a chronometer.\n"
+msgstr ""
+
+#: lib/clock/chrono-provider.c:81
+msgid ""
+"Expected user provided chronometer but none was found, using default "
+"chronometer\n"
+msgstr ""
+
+#: lib/clock/chrono-provider.c:86
+msgid ""
+"The gettimeofday implementation is not available, using default chronometer\n"
+msgstr ""
+
+#: lib/clock/chrono-provider.c:91
+msgid ""
+"The clock_gettime implementation is not available, using default "
+"chronometer\n"
+msgstr ""
+
+#: lib/clock/chrono-provider.c:96 lib/clock/timer.c:116
+#, c-format
+msgid "The selected implementation %d is not available, using default timer\n"
+msgstr ""
+
+#: lib/clock/chrono-provider.c:113
+#, c-format
+msgid "Ignoring provided default %p: not a chronometer.\n"
+msgstr ""
+
+#: lib/clock/chrono-provider.c:176
+msgid "Provided meter is not a chronometer"
+msgstr ""
+
+#: lib/clock/clock-gettime.c:58 lib/clock/timer-t.c:59
+#, c-format
+msgid "Unknown clock type %d.\n"
+msgstr ""
+
+#: lib/clock/clock-gettime.c:97 lib/clock/timerfd.c:102
+msgid "Unable to get clock resolution"
+msgstr ""
+
+#: lib/clock/clock-gettime.c:143 lib/clock/clock-gettime.c:152
+#: lib/clock/clock-gettime.c:166
+msgid "Error calling clock_gettime"
+msgstr ""
+
+#: lib/clock/clock-t.c:109 lib/clock/clock-t.c:199 lib/clock/time-t.c:57
+#, c-format
+msgid "clock_t only implements process clock but %d was provided\n"
+msgstr ""
+
+#: lib/clock/clock-t.c:143 lib/clock/clock-t.c:154 lib/clock/clock-t.c:167
+msgid "Unable to get clock_t value"
+msgstr ""
+
+#: lib/clock/gettimeofday.c:60
+msgid "gettimeofday only implements realtime clock\n"
+msgstr ""
+
+#: lib/clock/gettimeofday.c:90 lib/clock/gettimeofday.c:100
+#: lib/clock/gettimeofday.c:114
+msgid "Error calling gettimeofday"
+msgstr ""
+
+#: lib/clock/gettimeofday.c:146
+#, c-format
+msgid "gettimeofday only implements realtime but %d was provided\n"
+msgstr ""
+
+#: lib/clock/timer.c:96
+msgid "The timer_t implementation is not available, using default timer\n"
+msgstr ""
+
+#: lib/clock/timer.c:101
+msgid "The timerfd implementation is not available, using default timer\n"
+msgstr ""
+
+#: lib/clock/timer.c:106
+msgid ""
+"Expected user provided chronometer but it was not provided. Using default "
+"timer.\n"
+msgstr ""
+
+#: lib/clock/timer.c:111
+msgid ""
+"Expected user provided timer but it was not provided. Using default timer.\n"
+msgstr ""
+
+#: lib/clock/timerfd.c:63
+#, c-format
+msgid "Unimplemented clock type %d.\n"
+msgstr ""
+
+#: lib/clock/timerfd.c:125
+msgid "Error creating timerfd"
+msgstr ""
+
+#: lib/clock/timerfd.c:141
+msgid "Error closing timerfd"
+msgstr ""
+
+#: lib/clock/timerfd.c:162 lib/clock/timerfd.c:214 lib/clock/timer-t.c:162
+#: lib/clock/timer-t.c:208
+msgid "Error arming timer"
+msgstr ""
+
+#: lib/clock/timerfd.c:183 lib/clock/timer-t.c:178
+msgid "Error disarming timer"
+msgstr ""
+
+#: lib/clock/timerfd.c:234 lib/clock/timer-t.c:222
+msgid "Error checking timer"
+msgstr ""
+
+#: lib/clock/timer-t.c:98
+msgid "Unable to get clock resolution.\n"
+msgstr ""
+
+#: lib/clock/timer-t.c:125
+msgid "Error creating timer"
+msgstr ""
+
+#: lib/clock/timer-t.c:141
+msgid "Error releasing timer"
+msgstr ""
+
+#: lib/clock/time-t.c:91 lib/clock/time-t.c:102 lib/clock/time-t.c:116
+msgid "Unable to get time_t value"
+msgstr ""
+
+#: lib/clock/time-t.c:149
+#, c-format
+msgid "time_t only implements realtime but %d was provided\n"
+msgstr ""
+
+#: lib/log/log.c:120
+msgid "ERROR"
+msgstr ""
+
+#: lib/log/log.c:122
+msgid "WARN"
+msgstr ""
+
+#: lib/log/log.c:124
+msgid "INFO"
+msgstr ""
+
+#: lib/log/log.c:126
+msgid "DEBUG"
+msgstr ""
+
+#: lib/log/log.c:128
+msgid "TRACE"
+msgstr ""
+
+#: lib/log/log.c:130
+msgid "?????"
+msgstr ""
+
+#: lib/log/log.c:143
+#, c-format
+msgid "[%s] %s:%s:%zu:%s: "
+msgstr ""
+
+#: lib/log/log.c:146
+#, c-format
+msgid "[%s] %s: "
+msgstr ""
+
+#: lib/log/log.c:151
+msgid "Error printing log"
+msgstr ""
+
+#: lib/output/common.c:40
+#, c-format
+msgid "Invalid iteration unit %d.\n"
+msgstr ""
+
+#: lib/output/common.c:56 lib/output/common.c:80
+#, c-format
+msgid "Invalid time unit %d.\n"
+msgstr ""
+
+#: lib/output/common.c:62
+msgid "'"
+msgstr ""
+
+#: lib/output/common.c:64 lib/output/console.c:234 lib/output/lisp.c:107
+msgid "s"
+msgstr ""
+
+#: lib/output/common.c:66
+msgid "ms"
+msgstr ""
+
+#: lib/output/common.c:68
+msgid "μs"
+msgstr ""
+
+#: lib/output/common.c:70
+msgid "ns"
+msgstr ""
+
+#: lib/output/common.c:86
+msgid "'²"
+msgstr ""
+
+#: lib/output/common.c:88
+msgid "s²"
+msgstr ""
+
+#: lib/output/common.c:90
+msgid "ms²"
+msgstr ""
+
+#: lib/output/common.c:92
+msgid "μs²"
+msgstr ""
+
+#: lib/output/common.c:94
+msgid "ns²"
+msgstr ""
+
+#: lib/output/console.c:55
+msgid "μ/σ²/σ"
+msgstr ""
+
+#: lib/output/console.c:58
+msgid "μ/σ"
+msgstr ""
+
+#: lib/output/console.c:61
+msgid "μ/σ²"
+msgstr ""
+
+#: lib/output/console.c:64
+msgid "σ²/σ"
+msgstr ""
+
+#: lib/output/console.c:67
+msgid "μ"
+msgstr ""
+
+#: lib/output/console.c:70
+msgid "σ²"
+msgstr ""
+
+#: lib/output/console.c:73
+msgid "σ"
+msgstr ""
+
+#: lib/output/console.c:76
+msgid "Cannot convert stat value to string"
+msgstr ""
+
+#: lib/output/console.c:89
+#, c-format
+msgid "Suite: %s (%zu tests)\n"
+msgstr ""
+
+#: lib/output/console.c:91
+msgid "Test Name"
+msgstr ""
+
+#: lib/output/console.c:93
+msgid "Iter.Total"
+msgstr ""
+
+#: lib/output/console.c:96
+msgid "Iterations"
+msgstr ""
+
+#: lib/output/console.c:99
+msgid "It.Time"
+msgstr ""
+
+#: lib/output/console.c:103
+msgid "Samp.Total"
+msgstr ""
+
+#: lib/output/console.c:106
+msgid "Samples"
+msgstr ""
+
+#: lib/output/console.c:109
+msgid "Samp. Time"
+msgstr ""
+
+#: lib/output/console.c:113
+msgid "Samp.Iter."
+msgstr ""
+
+#: lib/output/console.c:117
+msgid "Total Time"
+msgstr ""
+
+#: lib/output/console.c:120
+msgid "Sizes"
+msgstr ""
+
+#: lib/output/console.c:141
+#, c-format
+msgid "%.*f%s/%.*f%s/%.*f%s"
+msgstr ""
+
+#: lib/output/console.c:147 lib/output/console.c:152 lib/output/console.c:157
+#, c-format
+msgid "%.*f%s/%.*f%s"
+msgstr ""
+
+#: lib/output/console.c:162 lib/output/console.c:166 lib/output/console.c:170
+#, c-format
+msgid "%.*f%s"
+msgstr ""
+
+#: lib/output/console.c:266
+#, c-format
+msgid "%s: Extra data"
+msgstr ""
+
+#: lib/output/console.c:273
+#, c-format
+msgid "Start of %s\n"
+msgstr ""
+
+#: lib/output/console.c:275
+#, c-format
+msgid "%s=\"%s\"\n"
+msgstr ""
+
+#: lib/output/console.c:277
+#, c-format
+msgid "End of %s\n"
+msgstr ""
+
+#: lib/output/lisp.c:79
+msgid "execution"
+msgstr ""
+
+#: lib/output/lisp.c:79
+msgid "number"
+msgstr ""
+
+#: lib/output/lisp.c:84 lib/output/lisp.c:259 lib/output/lisp.c:288
+msgid "name"
+msgstr ""
+
+#: lib/output/lisp.c:94
+msgid "dimensions"
+msgstr ""
+
+#: lib/output/lisp.c:106
+msgid "total-time"
+msgstr ""
+
+#: lib/output/lisp.c:113
+msgid "total-iterations"
+msgstr ""
+
+#: lib/output/lisp.c:119 lib/output/text.c:149 lib/output/text.c:153
+#: lib/output/text.c:157
+msgid "iterations"
+msgstr ""
+
+#: lib/output/lisp.c:125
+msgid "total-samples"
+msgstr ""
+
+#: lib/output/lisp.c:131
+msgid "used-samples"
+msgstr ""
+
+#: lib/output/lisp.c:142
+msgid "iteration-time"
+msgstr ""
+
+#: lib/output/lisp.c:144 lib/output/lisp.c:168 lib/output/lisp.c:189
+msgid "mean"
+msgstr ""
+
+#: lib/output/lisp.c:147 lib/output/lisp.c:171 lib/output/lisp.c:192
+msgid "std-deviation"
+msgstr ""
+
+#: lib/output/lisp.c:151 lib/output/lisp.c:175 lib/output/lisp.c:196
+msgid "variance"
+msgstr ""
+
+#: lib/output/lisp.c:165
+msgid "sample-time"
+msgstr ""
+
+#: lib/output/lisp.c:186
+msgid "sample-iterations"
+msgstr ""
+
+#: lib/output/lisp.c:205
+msgid "custom-meters"
+msgstr ""
+
+#: lib/output/lisp.c:205
+msgid "total"
+msgstr ""
+
+#: lib/output/lisp.c:214
+msgid "meter"
+msgstr ""
+
+#: lib/output/lisp.c:259
+msgid "test"
+msgstr ""
+
+#: lib/output/lisp.c:271
+msgid "number-of-runs"
+msgstr ""
+
+#: lib/output/lisp.c:288
+msgid "suite"
+msgstr ""
+
+#: lib/output/lisp.c:299
+msgid "number-of-tests"
+msgstr ""
+
+#: lib/output/text.c:48
+#, c-format
+msgid "Suite: %s\n"
+msgstr ""
+
+#: lib/output/text.c:49
+#, c-format
+msgid "Test: %s\n"
+msgstr ""
+
+#: lib/output/text.c:50
+#, c-format
+msgid "Test-Case: %s\n"
+msgstr ""
+
+#: lib/output/text.c:60
+#, c-format
+msgid "Test-Dimensions: ("
+msgstr ""
+
+#: lib/output/text.c:64
+#, c-format
+msgid ")\n"
+msgstr ""
+
+#: lib/output/text.c:67
+#, c-format
+msgid "Test-Dimensions: ()\n"
+msgstr ""
+
+#: lib/output/text.c:75
+#, c-format
+msgid "Total-Time: %d.%09d seconds\n"
+msgstr ""
+
+#: lib/output/text.c:82
+#, c-format
+msgid "Total-Iterations: %zu\n"
+msgstr ""
+
+#: lib/output/text.c:88
+#, c-format
+msgid "Total-Samples: %zu\n"
+msgstr ""
+
+#: lib/output/text.c:94
+#, c-format
+msgid "Iterations: %zu\n"
+msgstr ""
+
+#: lib/output/text.c:100
+#, c-format
+msgid "Samples: %zu\n"
+msgstr ""
+
+#: lib/output/text.c:112
+#, c-format
+msgid "Iteration-Time: %f %s\n"
+msgstr ""
+
+#: lib/output/text.c:115
+#, c-format
+msgid "Iteration-Time-Dev: %f %s\n"
+msgstr ""
+
+#: lib/output/text.c:119
+#, c-format
+msgid "Iteration-Time-Var: %f %s\n"
+msgstr ""
+
+#: lib/output/text.c:133
+#, c-format
+msgid "Sample-Time: %f %s\n"
+msgstr ""
+
+#: lib/output/text.c:136
+#, c-format
+msgid "Sample-Time-Dev: %f %s\n"
+msgstr ""
+
+#: lib/output/text.c:139
+#, c-format
+msgid "Sample-Time-Var: %f %s\n"
+msgstr ""
+
+#: lib/output/text.c:148
+#, c-format
+msgid "Iterations-Sample: %f %s\n"
+msgstr ""
+
+#: lib/output/text.c:152
+#, c-format
+msgid "Iterations-Sample-Def: %f %s\n"
+msgstr ""
+
+#: lib/output/text.c:156
+#, c-format
+msgid "Iterations-Sample-Var: %f %s\n"
+msgstr ""
+
+#: lib/output/text.c:169
+#, c-format
+msgid "Meter[%zu]: %s\n"
+msgstr ""
+
+#: lib/output/text.c:171
+#, c-format
+msgid "Meter[%zu][%s]: %s\n"
+msgstr ""
+
+#: lib/output/text.c:204
+#, c-format
+msgid "# Suite Name: %s\n"
+msgstr ""
+
+#: lib/output/text.c:206
+#, c-format
+msgid ""
+"# Number of tests: %zu\n"
+"\n"
+msgstr ""
+
+#: lib/stats/basic.c:170
+#, c-format
+msgid "Sample %zu has zero time.\n"
+msgstr ""
+
+#: lib/stats/basic.c:319
+msgid "Unable to calculate statistics without samples"
+msgstr ""
+
+#: lib/stats/collector.c:312
+#, c-format
+msgid "Elapsed: %d.%09ds\n"
+msgstr ""
+
+#: lib/stats/collector.c:417
+#, c-format
+msgid "Iterations skipped: %zu\n"
+msgstr ""
+
+#: src/registry.c:45
+#, c-format
+msgid "Registering test %s onto suite %s\n"
+msgstr ""
+
+#: src/registry.c:58
+msgid "Self-Test"
+msgstr ""
+
+#: src/registry.c:97
+msgid "Unable to allocate memory"
+msgstr ""
+
+#: src/report/exec.c:50
+msgid "Error formating name"
+msgstr ""
+
+#: src/report/exec.c:56 src/report/exec.c:61 src/report/exec.c:63
+msgid "Error formatting name"
+msgstr ""
+
+#: src/report/io.c:144
+msgid "Unknown output type, using lisp format\n"
+msgstr ""
+
+#: src/state.c:167
+#, c-format
+msgid "Dimension %zu does not exist.\n"
+msgstr ""
+
+#: src/suite.c:112
+#, c-format
+msgid "micro_benchmark_suite_run was called twice on the suite %s (%p).\n"
+msgstr ""
+
+#: src/test/runner.c:211 src/test/runner.c:218
+#, c-format
+msgid "Running test \"%s\"...\n"
+msgstr ""
+
+#: src/test/runner.c:245
+#, c-format
+msgid "End of test \"%s\".\n"
+msgstr ""
+
+#: src/utility.c:60
+#, c-format
+msgid "Unknown log level %s\n"
+msgstr ""
+
+#: src/utility/main.c:85
+#, c-format
+msgid "Usage: %s [OPTIONS]\n"
+msgstr ""
+
+#: src/utility/main.c:92
+msgid "Copyright (C) 2023 Miguel Ángel Arruga Vivas"
+msgstr ""
+
+#: src/utility/main.c:93
+#, c-format
+msgid ""
+"%s is free software; see the source for copying conditions.\n"
+"There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A\n"
+"PARTICULAR PURPOSE.\n"
+"\n"
+msgstr ""
+
+#: src/utility/main.c:101
+#, c-format
+msgid "%s: Micro Benchmark executable.\n"
+msgstr ""
+
+#: src/utility/main.c:102
+#, c-format
+msgid ""
+"  %s [OPTIONS]\n"
+"\n"
+msgstr ""
+
+#: src/utility/main.c:104
+#, c-format
+msgid "\t-h|--help\t\t%s\n"
+msgstr ""
+
+#: src/utility/main.c:104
+msgid "Show this information"
+msgstr ""
+
+#: src/utility/main.c:105
+#, c-format
+msgid "\t-v|--version\t\t%s\n"
+msgstr ""
+
+#: src/utility/main.c:106
+msgid "Show the version of the program and exit"
+msgstr ""
+
+#: src/utility/main.c:107
+#, c-format
+msgid "\t-s|--suite-name=NAME\t%s\n"
+msgstr ""
+
+#: src/utility/main.c:108
+msgid "Name used for the suite instead of argv[0]"
+msgstr ""
+
+#: src/utility/main.c:110
+#, c-format
+msgid "\t-o|--output=FILE\t%s\n"
+msgstr ""
+
+#: src/utility/main.c:111
+msgid ""
+"Print the result on the provided file\n"
+"\t\t\t\tinstead of stdout"
+msgstr ""
+
+#: src/utility/main.c:113
+#, c-format
+msgid "\t--output-type=TYPE\t%s\n"
+msgstr ""
+
+#: src/utility/main.c:114
+msgid "Select the output type (console, text, lisp)"
+msgstr ""
+
+#: src/utility/main.c:115
+#, c-format
+msgid "\t-b|--brief\t\t%s\n"
+msgstr ""
+
+#: src/utility/main.c:116
+msgid "Omit self test results from the output"
+msgstr ""
+
+#: src/utility/main.c:117
+#, c-format
+msgid "\t-l|--log-file=FILE\t%s\n"
+msgstr ""
+
+#: src/utility/main.c:118
+msgid "Select the file used for logging"
+msgstr ""
+
+#: src/utility/main.c:119
+#, c-format
+msgid ""
+"\t--log-level=LEVEL\t%s\n"
+"\t\t\t\t(%s)%s\n"
+msgstr ""
+
+#: src/utility/main.c:120
+msgid "Logging level of the framework"
+msgstr ""
+
+#: src/utility/main.c:122
+msgid "debug, info, warn, error"
+msgstr ""
+
+#: src/utility/main.c:124
+msgid "trace, debug, info, warn, error"
+msgstr ""
+
+#: src/utility/main.c:128
+#, c-format
+msgid "\t--enable-test=TEST\t%s\n"
+msgstr ""
+
+#: src/utility/main.c:129
+msgid "Enable the execution of the selected TEST"
+msgstr ""
+
+#: src/utility/main.c:130
+#, c-format
+msgid "\t--disable-test=TEST\t%s\n"
+msgstr ""
+
+#: src/utility/main.c:131
+msgid "Disable the execution of the selected TEST"
+msgstr ""
+
+#: src/utility/main.c:132
+#, c-format
+msgid ""
+"\n"
+"Report bugs to <%s>\n"
+msgstr ""
+
+#: src/utility/main.c:140
+#, c-format
+msgid ""
+"%s: %s %s\n"
+"\n"
+msgstr ""
+
+#: src/utility/main.c:163
+#, c-format
+msgid "Error: Unknown log level %s\n"
+msgstr ""
+
+#: src/utility/main.c:174
+#, c-format
+msgid "Error: Unable to open file %s\n"
+msgstr ""
+
+#: src/utility/main.c:190
+#, c-format
+msgid "Error: Unknown output type %s\n"
+msgstr ""
+
+#: src/utility/main.c:260
+#, c-format
+msgid "%s %s\n"
+msgstr ""
+
+#: src/utility/main.c:274
+#, c-format
+msgid "Running suite %s...\n"
+msgstr ""
+
+#: src/utility/main.c:277
+#, c-format
+msgid "Writing suite %s report...\n"
+msgstr ""

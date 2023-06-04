@@ -1,0 +1,179 @@
+# coverage.am --- Build configuration for MicroBenchmark.
+#
+# Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+#
+# This file is part of MicroBenchmark.
+#
+# MicroBenchmark is free software; you can redistribute it and/or
+# modify it under the terms of the GNU Lesser General Public License
+# as published by the Free Software Foundation; either version 3 of
+# the License, or (at your option) any later version.
+#
+# MicroBenchmark is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public
+# License along with MicroBenchmark.  If not, see
+# <http://www.gnu.org/licenses/>.
+#
+AM_CPPFLAGS += -DNDEBUG
+AM_CFLAGS += --coverage
+AM_CXXFLAGS += --coverage
+AM_LDFLAGS += --coverage -lgcov
+AM_GCOV_FLAGS = \
+	--preserve-paths \
+	--demangled-names \
+	--source-prefix $(abs_top_srcdir) \
+	$(END)
+
+CLEANFILES += %D%/$(PACKAGE)-gcov.tar.gz
+PHONY += check-coverage check-coverage-after-tests
+MB_CHECK_TARGETS += check-coverage-after-tests
+check-coverage:
+	$(AM_V_at)rm -f '%D%/$(PACKAGE)-gcov.tar.gz';  \
+	  $(MAKE) '%D%/$(PACKAGE)-gcov.tar.gz'
+
+check-coverage-after-tests: check-TESTS maybe-run-examples
+	$(AM_V_at)$(MAKE) check-coverage
+
+COVERAGE_DIR_SOURCE_FILES = `find -name '*.c' -o -name '*.h' -o -name '*.cxx'`
+%D%/$(PACKAGE)-gcov.tar.gz: $(COVERAGE_DIR)
+	$(AM_V_GEN)set -e; ( cd $(COVERAGE_DIR); set -e; \
+	    $(MKDIR_P) `dirname $@`; \
+	    if $(AM_V_P); then \
+	      $(GCOV) $(AM_GCOV_FLAGS) $(GCOV_FLAGS) --verbose \
+	        $(COVERAGE_DIR_SOURCE_FILES) | tee '$@.log'; \
+	    else \
+	      rm -f '$@.log'; \
+	      $(GCOV) $(AM_GCOV_FLAGS) $(GCOV_FLAGS) \
+	        $(COVERAGE_DIR_SOURCE_FILES) > '$@.log'; \
+	      tail -1 '$@.log'; \
+	    fi; ); \
+	  $(MKDIR_P) `dirname $@`; \
+	  tar -cpzf '$@-t' -C $(COVERAGE_DIR) %D% \
+	    `cd $(COVERAGE_DIR) >/dev/null 2>&1; find -name '*.gcov*'`; \
+	  mv '$@-t' '$@'
+
+COVERAGE_DIR = coverage
+PHONY += cov-collect-build-files cov-collect-source-files cov-adjust-libs-files
+cov-collect-build-files:
+	$(AM_V_at)set -e; for i in $(BUILD_FILES); do \
+	    fname=`basename $$i`; \
+	    dir=`dirname $$i | $(SED) -e 's,^\./,,'`; \
+	    rel="$(COVERAGE_DIR)/$$dir"; \
+	    rel=`echo $$rel | $(SED) -e 's,[^/]*/,../,g'`; \
+	    rel=`echo $$rel | $(SED) -e 's,/[^/]*,/..,g'`; \
+	    $(MKDIR_P) "$(COVERAGE_DIR)/$$dir"; \
+	    ( set -e; cd "$(COVERAGE_DIR)/$$dir"; cp "$$rel/$$i" "$$fname"; ); \
+	  done
+
+cov-adjust-libs-files:
+	  $(AM_V_at)cd "$(COVERAGE_DIR)"; \
+	    for i in `find . -type f`; do ( \
+	      set -e; \
+	      fname=`basename $$i`; \
+	      dir=`dirname $$i`; \
+	      dname=`basename $$dir`; \
+	      if test "x$$dname" = "x.libs"; then \
+	        ddir=`dirname $$dir`; \
+	        if test -e "$$ddir/$$fname"; then \
+	          rm -f "$$ddir/$$fname"; \
+	        fi; \
+	        cd "$$ddir"; \
+	        $(LN_S) ".libs/$$fname"; \
+	      elif test -e "$$dir/.libs/$$fname" && test ! -h "$$i"; then \
+	        rm -f "$$i"; \
+	        cd "$$dir"; \
+	        $(LN_S) ".libs/$$fname"; \
+	      fi; \
+	    ); done
+
+
+# XXX: SOURCES miss the point
+COVERAGE_SOURCE_FILES_CMD = \
+	find $(abs_top_srcdir)/lib \
+	     $(abs_top_srcdir)/src \
+	     $(abs_top_srcdir)/include \
+	     $(abs_top_srcdir)/tests \
+	  '(' -name '*.c' \
+	  -o -name '*.h' \
+	  -o -name '*.hpp' \
+	  -o -name '*.cxx' \
+	  ')' | sort -u
+COVERAGE_SOURCE_FILES = `$(COVERAGE_SOURCE_FILES_CMD)`
+
+cov-collect-source-files:
+	$(AM_V_at)for i in $(COVERAGE_SOURCE_FILES); do \
+	    fname=`basename $$i`; \
+	    dir=`dirname $$i | sed -e 's,$(abs_top_srcdir)/,,' | $(SED) -e 's,^\./,,'`; \
+	    dest="$$i"; \
+	    noslash=`echo $$i | $(SED) -e 's,^/,,'`; \
+	    if test "x$$i" = "x$$noslash"; then \
+	      rel="$(COVERAGE_DIR)/$$i"; \
+	      rel=`echo "$$rel" | $(SED) -e 's,[^/]*/,../,g'`; \
+	      rel=`echo "$$rel" | $(SED) -e 's,/[^/]*,/..,g'`; \
+	      dest="$$rel/$$i"; \
+	    fi; \
+	    $(MKDIR_P) "$(COVERAGE_DIR)/$$dir"; \
+	    ( cd "$(COVERAGE_DIR)/$$dir" ; $(LN_S) "$$dest" "$$fname"; ); \
+	  done
+
+cov-adjust-object-renames: cov-adjust-libs-files cov-collect-source-files
+	  $(AM_V_at)cd "$(COVERAGE_DIR)"; \
+	    for i in `find . -name '*.c' -o -name '*.cxx'`; do ( \
+	      set -e; \
+	      cd `dirname $$i`; \
+	      base=`basename $$i .c`; \
+	      base=`basename $$base .cxx`; \
+	      gcda="$$base".gcda; \
+	      rngcda=`find * -maxdepth 0 -name "*$$gcda"`; \
+	      gcno="$$base".gcno; \
+	      rngcno=`find * -maxdepth 0 -name "*$$gcno"`; \
+	      if test ! -e "$$gcda" && test -e "$$rngcda"; then \
+	        $(LN_S) "$$rngcda" "$$gcda"; \
+	      fi; \
+	      if test ! -e "$$gcno" && test -e "$$rngcno"; then \
+	        $(LN_S) "$$rngcno" "$$gcno"; \
+	      fi; \
+	    ); done
+
+COVERAGE_GCDA_FILES_CMD = find -name '*.gcda'
+COVERAGE_GCDA_FILES = `$(COVERAGE_GCDA_FILES_CMD)`
+COVERAGE_GCNO_FILES_CMD = find -name '*.gcno'
+COVERAGE_GCNO_FILES = `$(COVERAGE_GCNO_FILES_CMD)`
+COVERAGE_OBJECT_FILES_CMD = find -name '*.lo' -o -name '*.o'
+COVERAGE_OBJECT_FILES = `$(COVERAGE_OBJECT_FILES_CMD)`
+
+$(COVERAGE_DIR):
+	$(AM_V_GEN)set -e; files=""; \
+	  for f in $(COVERAGE_GCDA_FILES) $(COVERAGE_GCNO_FILES) \
+	           $(COVERAGE_OBJECT_FILES); do \
+	    files="$$files $$f"; \
+	  done; \
+	  $(MAKE) cov-collect-build-files BUILD_FILES="$$files" \
+	   && $(MAKE) cov-adjust-object-renames \
+	   || rm -rf $(COVERAGE_DIR)
+
+PHONY += clean-coverage-notes
+clean-coverage-notes:
+	-find -name '*.gcno' -delete
+
+PHONY += clean-coverage-data
+clean-coverage-data:
+	-find -name '*.gcda' -delete
+
+PHONY += clean-coverage-reports
+clean-coverage-reports:
+	-find -name '*.gcov' -delete
+	-find -name '*.gcov.json.gz' -delete
+
+PHONY += clean-coverage
+MB_CLEAN_TARGETS += clean-coverage
+clean-coverage: clean-coverage-data clean-coverage-notes clean-coverage-reports
+	-rm -rf $(COVERAGE_DIR)
+
+# Local Variables:
+# mode: makefile-automake
+# End:

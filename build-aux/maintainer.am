@@ -1,0 +1,138 @@
+# maintainer.am --- Build configuration for MicroBenchmark.
+#
+# Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+#
+# This file is part of MicroBenchmark.
+#
+# MicroBenchmark is free software; you can redistribute it and/or
+# modify it under the terms of the GNU Lesser General Public License
+# as published by the Free Software Foundation; either version 3 of
+# the License, or (at your option) any later version.
+#
+# MicroBenchmark is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public
+# License along with MicroBenchmark.  If not, see
+# <http://www.gnu.org/licenses/>.
+#
+AM_CFLAGS = -Wall -Wextra
+AM_CXXFLAGS = -Wall -Wextra
+AM_CPPFLAGS = -I$(builddir)/include -I$(srcdir)/include
+AM_LDFLAGS =
+
+BUILT_SOURCES = %D%/test-driver.scm %D%/gitlog-to-changelog
+EXTRA_DIST = \
+	.dir-locals.el \
+	%D%/build.sh \
+	%D%/build-with-guix.sh \
+	%D%/gitlog-to-changelog \
+	%D%/guix.scm \
+	%D%/guix-maintainer.scm \
+	%D%/indent-code.sh \
+	%D%/test-driver.scm \
+	$(END)
+
+# Library versions
+MB_VERSION = 0:0:0
+MB_GUILE_VERSION = 0:0:0
+MB_CXX_VERSION = 0:0:0
+
+# Tests
+TEST_EXTENSIONS = .scm
+TEST_ENV_FILE = %D%/test-env.sh
+AM_TESTS_ENVIRONMENT = . $(TEST_ENV_FILE); set -e;
+
+# From Guix
+SCM_LOG_DRIVER = $(GUILE) --no-auto-compile -e main \
+	$(top_srcdir)/%D%/test-driver.scm
+AM_SCM_LOG_DRIVER_FLAGS = --brief=yes
+
+# Variables filled on different fragments
+CLEANFILES =
+DISTCLEANFILES =
+GO_FILES =
+MB_INST_HEADER_FILES =
+PHONY =
+SUFFIXES =
+TESTS =
+check_DATA =
+check_PROGRAMS =
+noinst_LTLIBRARIES =
+
+# Project test hooks
+MB_CHECK_TARGETS =
+MB_CLEAN_TARGETS =
+MB_DISTCHECK_HOOKS =
+MB_INSTALL_EXEC_HOOKS =
+MB_INSTALL_DATA_HOOKS =
+clean-local: $(MB_CLEAN_TARGETS)
+check-local: $(MB_CHECK_TARGETS)
+distcheck-hook: $(MB_DISTCHECK_HOOKS)
+install-data-hook: $(MB_INSTALL_DATA_HOOKS)
+install-exec-hook: $(MB_INSTALL_EXEC_HOOKS)
+
+# External dependencies: gitlog-to-changelog
+GTC_BASE = "https://git.savannah.gnu.org/gitweb"
+GTC_LOC = "?p=gnulib.git;a=blob_plain;hb=HEAD;f="
+GTC_REL_NAME = "build-aux/gitlog-to-changelog"
+GTC_URL = $(GTC_BASE)/$(GTC_LOC)$(GTC_REL_NAME)
+
+PHONY += update-gitlog-to-changelog
+update-gitlog-to-changelog:
+	$(AM_V_at)rm -f '$(srcdir)/%D%/gitlog-to-changelog'
+	$(AM_V_at)$(MAKE) '%D%/gitlog-to-changelog'
+
+%D%/gitlog-to-changelog:
+	$(MB_WGET_V)if ! test -e '$(srcdir)/$@'; then \
+	  $(MKDIR_P) '%D%'; \
+	  rm -f '$@-t'; set -e; $(srcdir)/build-aux/missing \
+	    wget -O '$@-t' -o '$@.log' $(GTC_URL) \
+	      || { cat '$@.log'; rm -f '$@.log'; exit 1; }; \
+	  if $(AM_V_P); then cat '$@.log'; fi; \
+	  rm -f '$@.log'; \
+	  mv '$@-t' '$(srcdir)/$@'; \
+	  chmod +x '$(srcdir)/$@'; \
+	fi
+
+TDS_BASE = "https://git.savannah.gnu.org"
+TDS_LOC = "gitweb/?p=guix.git;a=blob_plain;hb=HEAD;f="
+TDS_REL_NAME = "build-aux/test-driver.scm"
+TDS_URL = $(TDS_BASE)/$(TDS_LOC)$(TDS_REL_NAME)
+
+# External dependencies: test-driver.scm
+PHONY += update-test-driver.scm
+update-test-driver.scm:
+	$(AM_V_at)rm -f '$(srcdir)/%D%/test-driver.scm'
+	$(AM_V_at)$(MAKE) %D%/test-driver.scm
+
+%D%/test-driver.scm:
+	$(MB_WGET_V)if ! test -e '$(srcdir)/$@'; then \
+	  $(MKDIR_P) '%D%'; \
+	  rm -f '$@-t'; set -e; $(srcdir)/build-aux/missing \
+	    wget -O '$@-t' -o '$@.log' $(TDS_URL) \
+	      || { cat '$@.log'; rm -f '$@.log'; exit 1; }; \
+	  if $(AM_V_P); then cat '$@.log'; fi; \
+	  rm -f '$@.log'; \
+	  mv '$@-t' '$(srcdir)/$@'; \
+	fi
+
+# Other build system modules
+include $(srcdir)/%D%/changelog.am
+include $(srcdir)/%D%/indent.am
+include $(srcdir)/%D%/symbols.am
+include $(srcdir)/%D%/vrules.am
+if ENABLE_COVERAGE
+include $(srcdir)/%D%/coverage.am
+endif
+if ENABLE_GUILE
+include $(srcdir)/%D%/guile.am
+endif
+if ENABLE_CXX
+SUFFIXES += .cxx
+endif
+# Local Variables:
+# mode: makefile-automake
+# End:

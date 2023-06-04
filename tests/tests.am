@@ -1,0 +1,104 @@
+# tests.am --- Build configuration for MicroBenchmark.
+#
+# Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+#
+# This file is part of MicroBenchmark.
+#
+# MicroBenchmark is free software; you can redistribute it and/or
+# modify it under the terms of the GNU Lesser General Public License
+# as published by the Free Software Foundation; either version 3 of
+# the License, or (at your option) any later version.
+#
+# MicroBenchmark is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public
+# License along with MicroBenchmark.  If not, see
+# <http://www.gnu.org/licenses/>.
+#
+if ENABLE_CXX
+include $(top_srcdir)/%D%/c++/tests.am
+endif
+
+if ENABLE_GUILE
+include $(top_srcdir)/%D%/guile/tests.am
+endif
+
+MB_TESTS = \
+	%D%/alloc \
+	%D%/chrono-adapter \
+	%D%/clock-t \
+	%D%/iterations \
+	%D%/sizes \
+	%D%/suite \
+	%D%/time-t \
+	$(END)
+
+if HAVE_TIMER_T
+MB_TESTS += %D%/timer-t
+endif
+
+if HAVE_TIMERFD
+MB_TESTS += %D%/timerfd
+endif
+
+if HAVE_CLOCK_GETTIME
+MB_TESTS += %D%/clock-gettime
+endif
+
+if HAVE_GETTIMEOFDAY
+MB_TESTS += %D%/gettimeofday
+endif
+
+check_PROGRAMS += $(MB_TESTS)
+TESTS += $(MB_TESTS)
+
+%C%_alloc_SOURCES = %D%/alloc.c
+%C%_alloc_CFLAGS = $(AM_CFLAGS)
+%C%_alloc_LDADD = $(MB_LIB_NAME)
+
+%C%_chrono_adapter_SOURCES = %D%/chrono-adapter.c
+%C%_chrono_adapter_CFLAGS = $(AM_CFLAGS)
+%C%_chrono_adapter_LDADD =  $(MB_LIB_NAME)
+
+%C%_clock_gettime_SOURCES = %D%/clock-gettime.c
+%C%_clock_gettime_CFLAGS = $(AM_CFLAGS)
+%C%_clock_gettime_LDADD =  $(MB_LIB_NAME)
+
+%C%_clock_t_SOURCES = %D%/clock-t.c
+%C%_clock_t_CFLAGS = $(AM_CFLAGS)
+%C%_clock_t_LDADD = $(MB_LIB_NAME)
+
+%C%_gettimeofday_SOURCES = %D%/gettimeofday.c
+%C%_gettimeofday_CFLAGS = $(AM_CFLAGS)
+%C%_gettimeofday_LDADD = $(MB_LIB_NAME)
+
+%C%_iterations_SOURCES = %D%/iterations.c
+%C%_iterations_CFLAGS = $(AM_CFLAGS)
+%C%_iterations_LDADD = $(MB_LIB_NAME)
+
+%C%_sizes_SOURCES = %D%/sizes.c
+%C%_sizes_CFLAGS = $(AM_CFLAGS)
+%C%_sizes_LDADD = $(MB_LIB_NAME)
+
+%C%_suite_SOURCES = %D%/suite.c
+%C%_suite_CFLAGS = $(AM_CFLAGS)
+%C%_suite_LDADD = $(MB_LIB_NAME)
+
+%C%_time_t_SOURCES = %D%/time-t.c
+%C%_time_t_CFLAGS = $(AM_CFLAGS)
+%C%_time_t_LDADD = $(MB_LIB_NAME)
+
+%C%_timerfd_SOURCES = %D%/timerfd.c
+%C%_timerfd_CFLAGS = $(AM_CFLAGS)
+%C%_timerfd_LDADD = $(MB_LIB_NAME)
+
+%C%_timer_t_SOURCES = %D%/timer-t.c
+%C%_timer_t_CFLAGS = $(AM_CFLAGS)
+%C%_timer_t_LDADD = $(MB_LIB_NAME)
+
+# Local Variables:
+# mode: makefile-automake
+# End:

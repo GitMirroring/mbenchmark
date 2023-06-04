@@ -1,0 +1,47 @@
+# headers.am --- Build configuration for MicroBenchmark.
+#
+# Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+#
+# This file is part of MicroBenchmark.
+#
+# MicroBenchmark is free software; you can redistribute it and/or
+# modify it under the terms of the GNU Lesser General Public License
+# as published by the Free Software Foundation; either version 3 of
+# the License, or (at your option) any later version.
+#
+# MicroBenchmark is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public
+# License along with MicroBenchmark.  If not, see
+# <http://www.gnu.org/licenses/>.
+#
+mbdir = $(includedir)/mbenchmark
+mb_HEADERS = \
+	%D%/all.h \
+	%D%/common.h \
+	%D%/report.h \
+	%D%/state.h \
+	%D%/stats.h \
+	%D%/suite.h \
+	%D%/test.h \
+	%D%/utility.h \
+	$(END)
+
+MB_INST_HEADER_FILES += $(mb_HEADERS)
+
+if ENABLE_CXX
+mb_HEADERS += %D%/all.hpp
+include $(top_srcdir)/%D%/c++/headers.am
+endif
+include $(top_srcdir)/%D%/clock/headers.am
+include $(top_srcdir)/%D%/report/headers.am
+include $(top_srcdir)/%D%/stats/headers.am
+include $(top_srcdir)/%D%/test/headers.am
+include $(top_srcdir)/%D%/utility/headers.am
+
+# Local Variables:
+# mode: makefile-automake
+# End:

@@ -1,0 +1,710 @@
+\input texinfo
+@c %**start of header
+@settitle MicroBenchmark Reference Manual
+@setfilename mbenchmark.info
+@documentencoding UTF-8
+
+@copying
+Copyright @copyright{} 2023 Miguel Ángel Arruga Vivas <rosen644835@@gmail.com>@*
+
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.  A
+copy of the license is included in the section entitled ``GNU Free
+Documentation License''.
+@end copying
+
+@c ================================================================
+@titlepage
+@title MicroBenchmark Reference Manual
+@subtitle Measuring Performance
+@author Miguel Ángel Arruga Vivas
+
+@page
+@vskip 0pt plus 1filll
+@insertcopying
+@end titlepage
+
+@ifnottex
+@node Top
+@top MicroBenchmark
+
+This document describes MicroBenchmark, a tool to measure the
+performance of code fragments.
+@end ifnottex
+
+@c ================================================================
+@menu
+* Introduction::                    Benchmarks and performance measures.
+* Installation::                    Installing MicroBenchmark.
+* Advanced Usage::                  More use cases for MicroBenchmark.
+
+* API Reference::                   Functions, types and macros.
+* C++ API Reference::               Namespaces, templates and types.
+* Guile API Reference::             Modules and subroutines.
+
+* Contributing::                    How to help.
+* Acknowledgments::                 Thanks!
+
+* GNU Free Documentation License::  The license of this manual.
+* Concept Index::                   Quick search.
+* Programming Index::               All API at once.
+
+
+@c ================================================================
+@detailmenu
+ --- The Detailed Node Listing ---
+
+Introduction
+
+* What Is A Benchmark::          Generic concepts.
+* MicroBenchmark Concepts::      Mindframe for the library.
+* Predefined Calculations::      What measures are taken by default.
+* Basic Usage::                  First steps using the library.
+
+Installation
+
+* Requirements::                 Software needed.
+* Configuration::                Available options at build time.
+
+Advanced Usage
+
+* Report Output::                Control what to show and how.
+* Optimizer Tips::               Where did my code go?
+
+Contributing
+
+* How To Contribute::            Your help is welcome!
+* Reporting Bugs::               How to report an error.
+* Sending Patches::              Steps to follow.
+* Coding Guidelines::            Standards and common patterns.
+* Source Code Organization::     Where goes what.
+
+@end detailmenu
+@end menu
+
+@c ================================================================
+@node Introduction
+@chapter Introduction
+
+@c TODO: Enhance intruduction.
+MicroBenchmark makes easy to measure the performance of code fragments
+and/or functions by sampling repeatedly their execution time.  These
+type of performance measurements are the base of what usually is
+called micro-benchmarks, hence the library name.
+
+@c ----------------------------------------------------------------
+@node What Is A Benchmark
+@section What Is A Benchmark
+
+@c TODO: Enhance description.
+@cindex benchmark
+@dfn{Benchmark} commonly names some software used to measure the
+performance of certain hardware and/or software.  Sometimes these
+values cannot be directly measured, e.g. in an unknown or dynamic
+environment, and @dfn{proxy measures} are used to estimate it.
+
+@cindex performance
+The performance of a processing unit is usually represented by
+operations per time units.  Software throughput can be measured on
+size units per time units. Software performance can be measured on
+time units too.  These quantities are compared on different
+environments, where its values produce an ordering between the
+compared things@footnote{The comparison with an established reference
+is the main idea of a benchmark.}.
+
+@cindex time, utility
+The need of more efficient programs has been present since long time
+ago, therefore tools to aid with this task can be found on almost any
+operating system.  For example, the utility @command{time}
+(@pxref{Top,,,time, GNU time}) can be used to measure the execution
+time of a process.
+
+@cindex profiling
+To aid with a finer grain optimization, modern operating systems
+implement a measurement process called @dfn{profiling}
+(@pxref{Top,,,gprof, GNU profiler gprof}.)  A @dfn{profiler} usually
+works by taking samples of the call stack on the executing process
+with certain frequency.
+
+@cindex performance counters
+Modern processors incorporate @dfn{performance counters}, whose values
+can be accessed through utilities such as @command{perf} (see
+@url{https://perf.wiki.kernel.org/index.php/Main_Page,perf wiki}), which
+can be used as a profiler too.
+
+@c ----------------------------------------------------------------
+@node MicroBenchmark Concepts
+@section MicroBenchmark Concepts
+
+@cindex micro-benchmark
+A complementary approach to the analysis on the final code is the
+extraction of some fragment of the code and to measure its execution
+performance separated of the whole process.  These measurements are
+usually compared between different implementation algorithms of the
+fragment, reference implementations and/or baselines.  This process is
+usually called @dfn{micro-benchmark}.
+
+@cindex test case
+The main unit of MicroBenchmark's framework is the @dfn{test case}
+(@pxref{Test Reference}.) A test case encapsulates the desired process
+of measurement, including its preparation and finalization
+(@pxref{Execution Stages}.)
+
+@cindex state
+The execution environment of a test case can be constrained
+(@pxref{Test Constraints Reference}.)  Size constraints produce a
+combinatorial number of executions to be measured.  The concrete
+values are provided to the test through the @dfn{state} object
+(@pxref{State Reference}.)
+
+@cindex suite
+A collection of test cases is called a @dfn{suite} (@pxref{Suite
+Reference}.)  Its execution is store the collected data into a
+@dfn{report} (@pxref{Report Reference}.)
+
+@c ................................................................
+@node Execution Stages
+@subsection Execution Stages
+The execution flow of a test case is composed of three sequential
+stages:
+@enumerate
+@item Preparation Stage
+
+@cindex set up
+The @dfn{Set Up} stage receives the execution state object as a
+parameter and allocates the fixture for the test code and prepares the
+environment for its execution.
+
+@item Test Stage
+@itemize
+@item Automatic Test @*
+@cindex test, automatic
+@cindex automatic test
+An @dfn{automatic test} receives the allocated fixture directly and
+does not have direct access to the execution state.  It is invoked
+repeatedly by the framework and measures are sampled after certain
+amount of iterations.
+
+@item Directed Test @*
+@cindex test, directed
+@cindex directed test
+A @dfn{directed test} receives the framework execution state object
+(@pxref{State Reference}) as its parameter, where the allocated
+fixture by the previous stage is stored.  This is the concept used by
+@url{https://github.com/google/benchmark,Google Benchmark}, where code
+must manually loop on the state.
+@end itemize
+
+@item Finalization Stage
+
+@cindex tear down
+The @dfn{Tear Down} stage releases the resources allocated for the
+fixture and performs any other cleanup needed.
+@end enumerate
+
+@c ----------------------------------------------------------------
+@node Predefined Calculations
+@section Predefined Calculations
+
+@c TODO: Better text
+MicroBenchmark samples the elapsed time and iterations
+performed by the test function at certain intervals.  Certain
+iterations and samples are discarded from the final statistical values
+calculated from the data collected, such as the warm up iterations.
+
+@cindex Statistical Values
+From these samples the following values are calculated:
+@itemize
+@item Iteration time @*
+The time of each iteration, as common statistical values:
+@itemize
+@item μ -> Mean time per iteration.
+@item σ² -> Variance of the iteration time.
+@item σ -> Standard deviation of the iteration time.
+@end itemize
+@item Iterations per sample @*
+The iterations performed on each sample, as the common statistical values:
+@itemize
+@item μ -> Mean iterations per sample.
+@item σ² -> Variance of the iterations per sample.
+@item σ -> Standard deviation of iterations per sample.
+@end itemize
+@item Sample time @*
+The time of each sample.
+@itemize
+@item μ -> Mean sample time.
+@item σ² -> Variance of the sample time.
+@item σ -> Standard deviation of sample time.
+@end itemize
+@end itemize
+
+MicroBenchmark also measures the total time elapsed on the test case
+execution and the total number of iterations performed.  The following
+sections describe the chronometers and timers predefined by the
+library.
+
+@c ................................................................
+@node Predefined Meters
+@subsection Predefined Meters
+
+@cindex meters, predefined
+A @dfn{meter} is a device used to take measures (@pxref{Meter
+Reference} for a detailed description.)
+
+@itemize
+@item None yet.
+@end itemize
+
+@c ................................................................
+@node Predefined Clocks
+@subsection Predefined Clocks
+
+@cindex clock
+@cindex type, clock
+The @dfn{clock type} controls the type of measurement performed by a
+chronometer or a timer.  The library implements the following clock
+type definitions (@pxref{Time Reference}) if they were available at
+build time:
+
+@itemize
+@item @dfn{realtime}: Wall clock time.
+@item @dfn{monotonic}: Non decreasing clock time.
+@item @dfn{process}: Process time.
+@item @dfn{thread}: Execution thread time.
+@end itemize
+
+@c ................................................................
+@node Predefined Chronometers
+@subsection Predefined Chronometers
+
+@cindex chronometer
+A @dfn{chronometer} is a device used to measure time.  It is an
+specialization of the @code{micro_benchmark_meter} type used to
+calculate the sample time and the total time (@pxref{Chronometer
+Reference} for a detailed description.)
+
+The following chronometers are implemented by the library:
+
+@itemize
+@item @dfn{time_t} (Always) @*
+@cindex time_t
+Realtime chronomenter based on the the C standard type @code{time_t},
+retrieved from @code{time} function.  It represents seconds, so its
+minimum resolution is one second.
+
+@item @dfn{clock_t} (Always) @*
+@cindex clock_t
+Process time chronometer based on the C standard type @code{clock_t},
+retrieved from @code{clock} function.  It overflows easily; this is
+not checked by the framework.
+@c TODO: yet?
+
+@item @dfn{gettimeofday} (Optional) @*
+@cindex gettimeofday
+Realtime chronometer based on the function @code{gettimeofday}.  Its
+values are represented by @code{struct timeval}.
+
+@item @dfn{clock_gettime} (Optional) @*
+@cindex clock_gettime
+Chronometer based on the function @code{clock_gettime}.  Its minimum
+theoretical resolution is calculated based on the clock type selected
+(@pxref{Time Reference}.)  Its values are represented by @code{struct
+timespec}.
+@end itemize
+
+@c ................................................................
+@node Predefined Timers
+@subsection Predefined Timers
+
+@cindex timer
+A @dfn{timer} is a device that is triggered after a predefined amount
+of time.  They are used to calculate the sample time and the total
+time (@pxref{Timer Reference} for a detailed description.)
+
+The following timers are implemented by the library:
+
+@itemize
+@item @dfn{chrono-adapter} @*
+@cindex chrono-adapter
+Timer adapter from a provided chronometer (@pxref{Timer Provider
+Reference}.)
+
+@item @dfn{timer-t} @*
+@cindex timer-t
+@cindex timer_t
+@cindex timer_create
+@cindex timer_delete
+@cindex timer_settime
+@cindex timer_gettime
+Timer based on the @code{timer_t} API.
+
+@item @dfn{timerfd} @*
+@cindex timerfd
+@cindex timerfd_create
+@cindex timerfd_settime
+@cindex timerfd_gettime
+Timer based on the @code{timerfd} API, currently only implemented on
+Linux kernel.
+@end itemize
+
+@c ----------------------------------------------------------------
+@node Basic Usage
+@section Basic Usage
+
+@c TODO
+Once the library has been installed (@pxref{Installation}), you can
+use @command{autoconf} (@pxref{Autoconf Macros}) or
+@command{pkg-config} (@pxref{Other Build Systems}) to obtain the
+additional flags needed for the compilation.
+
+The following subsections shows some examples of the library usage.
+
+@c ................................................................
+@node Simple Tests
+@subsection Simple Tests
+
+@c TODO
+The following example shows a minimal suite implemented on C:
+@example
+@verbatiminclude examples/basic.c
+@end example
+
+This file can be found on the source code tree at
+@code{doc/examples/basic.c}.  Let's see its parts:
+
+@itemize
+@c TODO: Explain parts
+@item @code{#include <mbenchmark/all.h>} @*
+This includes all the needed files for the library.
+
+@item @code{void test (void *unused)} @*
+The code under test.  Here we call @code{usleep} with the provided
+time.
+
+@item @code{MICRO_BENCHMARK_REGISTER_SIMPLE_TEST (test)}
+Register test to be executed by the framework.
+
+@item @code{MICRO_BENCHMARK_MAIN()} @*
+Declares the @code{main} function, which parses the arguments and
+calls the framework.
+@end itemize
+
+After compiling it, this could be its output:
+@example
+@verbatiminclude examples/basic.log
+@end example
+
+This would be its Guile version:
+@example
+@verbatiminclude examples/basic.scm
+@end example
+
+This file can be found on the source code tree at
+@code{doc/examples/basic.scm}.  Let's see its parts:
+
+@itemize
+@item TODO
+@c TODO: Explain parts
+@end itemize
+
+This could be the output emitted by its execution:
+@example
+@verbatiminclude examples/basic-guile.log
+@end example
+
+@c ................................................................
+@node Comparing Different Implementations
+@subsection Comparing Different Implementations
+
+THe following example shows a more realistic use case:
+@example
+@verbatiminclude examples/fib.c
+@end example
+
+This file can be found on the source code tree at
+@code{doc/examples/fib.c}.  Let's see the new parts:
+
+@itemize
+@c TODO: Explain parts
+@item @code{#include <mbenchmark/all.h>} @*
+This includes all the needed files for the library.
+
+@item @code{long fibrec (int x)} @*
+@item @code{long fibit (int x)} @*
+These are the functions whose performance will be measured.  They
+return the same results using a different algorithm for their
+implementation.
+
+@item @code{static int *set_up (micro_benchmark_test_state)} @*
+@item @code{static void tear_down (micro_benchmark_test_state, int*)} @*
+These functions are called before and after each execution of a test
+case.  They can be reused by several tests, as long as their inputs
+are compatible.
+
+@item @code{static void test_fibrec (int *)} @*
+@item @code{static void test_fibit (int *)} @*
+They are called with the value returned by @code{set_up} multiple
+times to collect measurements of their performance.
+
+@item @code{MICRO_BENCHMARK_REGISTER_AUTO_TEST (set_up, test_fibrec, tear_down)}
+@item @code{MICRO_BENCHMARK_REGISTER_AUTO_TEST (set_up, test_fibit, tear_down)} @*
+These macros register the test cases.
+
+@item @code{static void constraints (struct micro_benchmark_test_constraints *)} @*
+@item @code{MICRO_BENCHMARK_CONSTRAINT_TEST ("test_fibrec", constraints)} @*
+@item @code{MICRO_BENCHMARK_CONSTRAINT_TEST ("test_fibit", constraints)} @*
+Modifications of the test case constraints.  Each execution of the
+tests cases will be executing at least 3 seconds on the test
+code@footnote{MicroBenchmark is on an early stage of development.
+Notice that quick test function executions may expend around 5 or 6
+times the provided time as deadline.}
+@end itemize
+
+This is an example of its output:
+@example
+@verbatiminclude examples/fib.log
+@end example
+
+@c ................................................................
+@node Autoconf Macros
+@subsection Autoconf Macros
+
+@c TODO
+@itemize
+@item Common autoconf macros @*
+For example: @code{AC_SEARCH_LIBS([micro_benchmark_init],
+[mbenchmark], [...])}.
+@item @code{MICRO_BENCHMARK_CHECK_C} (Experimantal) @*
+@item @code{MICRO_BENCHMARK_CHECK_CXX} (Experimantal) @*
+@item @code{MICRO_BENCHMARK_CHECK_GUILE} (Experimantal) @*
+@end itemize
+
+@c ................................................................
+@node Other Build Systems
+@subsection Other Build Systems
+
+Experimental: @command{pkg-config} module mbenchmark
+Experimental: @command{pkg-config} module mbenchmark-c++
+
+@c ================================================================
+@node Installation
+@chapter Installation
+
+The library can be installed from the source following the common
+steps explained on @file{INSTALL}:
+
+@example
+$ ./configure --prefix=<prefix>
+$ make
+$ make check
+$ make install
+@end example
+
+@c TODO: Link GNU standards and generic configure options
+The following sections show in detail the requirements for the build
+process and the specific available configuration options.
+
+@c ----------------------------------------------------------------
+@node Requirements
+@section Requirements
+
+Runtime dependencies:
+@itemize
+@item C library
+@item C++ Standard Library (for C++ bindings)
+@item GNU Guile 2.0+ (for Guile bindings)
+@end itemize
+
+Build dependencies (in addition to the runtime dependencies)
+@itemize
+@item Bourne Shell
+@item C compiler (C99 or later)
+Tested on the following compilers:
+@itemize
+@item GNU gcc
+From version 4.9 to 12, on x86-64.
+@item clang
+From version 6 to 15, on x86-64.
+@end itemize
+@item Make
+@item GNU sed (for tests)
+@item GNU awk (for tests)
+@item GNU grep (for tests)
+@item C++ compiler (Optional)
+@itemize
+@item GNU g++
+From version 5 to 12, on x86-64.
+@item clang++: 6.0.9+.
+From version 6 to 15, on x86-64.
+@end itemize
+@item GNU Gettext (Optional)
+For native language support.
+@end itemize
+
+Maintainer dependencies (in addition to the build dependencies):
+@itemize
+@item git
+@item GNU Texinfo: @*
+For info and html documentation.
+@item GNU Autotools: @*
+GNU Automake, GNU Autoconf, GNU libtool.
+@item Autoconf Archive: @*
+AX_CXX_COMPILE_STDCXX macro.
+@item GNU wget: @*
+To download @file{build-aux/gitlog-to-changelog}.
+@item TeX Distribution: @*
+For dvi and pdf documentation.
+@item GNU indent: @*
+For @command{make indent-code}.
+@end itemize
+
+@node Configuration
+@section Configuration
+
+These options are available at configuration time:
+
+@itemize
+@item @code{--disable-assert} @*
+Disable assertions on the code.
+
+@item @code{--disable-traces} @*
+Do not emit trace level log calls on the code.
+
+@item @code{--with-log-level=LEVEL}: @*
+Select the default log level for the library.  The available levels
+are the following:
+@itemize
+@item @code{error} @*
+Only error messages are shown.
+@item @code{warn} @*
+In addition to the @code{error} level messages, warning messages are
+emitted to the log output.
+@item @code{info} @*
+In addition to the @code{warn} level messages, information messages
+about the current execution status are emitted to the log output.
+@item @code{debug} @*
+In addition to the @code{info} level messages, debugging information
+is printed with the logging output.
+@item @code{trace} @*
+In addition to the @code{debug} level messages, print detailed
+information at each step of the suite execution.
+@end itemize
+
+@item @code{--enable-clock-gettime} @*
+@item @code{--disable-clock-gettime} @*
+Enable or disable @code{clock_gettime} chronometer implementation
+(@pxref{Predefined Chronometers}.)  If this parameter is not provided,
+this chronometer will be compiled if @code{clock_gettime} is
+available.
+
+@item @code{--enable-gettimeofday} @*
+@item @code{--disable-gettimeofday} @*
+Enable or disable @code{gettimeofday} chronometer implementation
+(@pxref{Predefined Chronometers}.)  If this parameter is not provided,
+this chronometer will be compiled if @code{gettimeofday} is
+available.
+
+@item @code{--enable-timer-t} @*
+@item @code{--disable-timer-t} @*
+Enable or disable @code{timer-t} timer implementation
+(@pxref{Predefined Timers}.)  If this parameter is not provided,
+this timer will be compiled if @code{timer_create} is available.
+
+@item @code{--enable-timerfd} @*
+@item @code{--disable-timerfd} @*
+Enable or disable @code{timerfd} timer implementation
+(@pxref{Predefined Timers}.)  If this parameter is not provided, the
+timer will be compiled if @code{timerfd_create} is available.
+
+@item @code{--disable-guile} @*
+Disable Guile bindings.
+@end itemize
+
+@c ================================================================
+@node Advanced Usage
+@chapter Advanced Usage
+
+@c TODO
+The following sections explain in depth the usage of the library.
+
+@c ----------------------------------------------------------------
+@node Report Output
+@section Report Output
+
+@c TODO
+MicroBenchmark provides several predefined formats for its output.
+
+@c ................................................................
+@node Console Output
+@subsection Console Output
+
+@c TODO
+Tabbed output format.
+
+@c ................................................................
+@node Lisp Output
+@subsection Lisp Output
+
+@c TODO
+S-expressions with the report data.
+
+@c ................................................................
+@node Text Output
+@subsection Text Output
+
+@c TODO
+Record output compatible with GNU recutils.
+
+@c ----------------------------------------------------------------
+@node Optimizer Tips
+@section Optimizer Tips
+
+@c TODO
+Text output.
+
+
+
+@c ================================================================
+@c Chapters separated on specific files.
+@include mbenchmark-api.texi
+@include mbenchmark-c++.texi
+@include mbenchmark-guile.texi
+@include mbenchmark-contrib.texi
+
+@c ================================================================
+@node Acknowledgments
+@chapter Acknoledgements
+
+MicroBenchmark has taken many ideas from Google Benchmark, a Free
+Software micro benchmarking framework for C++ and Python.
+
+MicroBenchmark also has taken its structural concepts from Kent Beck's
+paper
+@url{https://web.archive.org/web/20150315073817/http://www.xprogramming.com/testfram.htm,Simple
+Smalltalk Testing: With Patterns}.
+
+@c ================================================================
+@node GNU Free Documentation License
+@appendix GNU Free Documentation License
+@cindex license, GNU Free Documentation License
+@include fdl-1.3.texi
+
+@c ================================================================
+@node Concept Index
+@unnumbered Concept Index
+@printindex cp
+
+@node Programming Index
+@unnumbered Programming Index
+@syncodeindex tp fn
+@syncodeindex vr fn
+@printindex fn
+
+@bye
+
+@c Local Variables:
+@c mode: texinfo
+@c ispell-local-dictionary: "american"
+@c End:

@@ -1,0 +1,7 @@
+$ ./basic --suite-name=basic-c --brief --log-level=warn
+
+Suite: basic-c (2 tests)
+========================================================================
+           Test Name	Iterations	It.Time(μ/σ)	Total Time
+========================================================================
+                test	3842      	1.3ms/0.0ms	5.081742s

@@ -1,0 +1,18 @@
+# mbenchmark.pc.in --- pkg-config for MicroBenchmark.
+#
+# Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+#
+# This file is part of MicroBenchmark.
+#
+# This file is free software; the author gives unlimited permission to
+# copy and/or distribute it, with or without modifications, as long as
+# this notice is preserved.
+#
+libdir=@libdir@
+includedir=@includedir@
+
+Name: @PACKAGE@
+Description: @PACKAGE_NAME@ C library.
+Version: @PACKAGE_VERSION@
+Libs: -L${libdir} -lmbenchmark
+Cflags: -I${includedir}

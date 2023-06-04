@@ -1,0 +1,213 @@
+# examples.am --- Build configuration for MicroBenchmark.
+#
+# Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+#
+# This file is part of MicroBenchmark.
+#
+# MicroBenchmark is free software; you can redistribute it and/or
+# modify it under the terms of the GNU Lesser General Public License
+# as published by the Free Software Foundation; either version 3 of
+# the License, or (at your option) any later version.
+#
+# MicroBenchmark is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public
+# License along with MicroBenchmark.  If not, see
+# <http://www.gnu.org/licenses/>.
+#
+MB_DOC_EXAMPLES = \
+	%D%/basic \
+	%D%/fib \
+	$(END)
+
+check_PROGRAMS += $(MB_DOC_EXAMPLES)
+
+MB_EXAMPLES = \
+	%D%/sample-console \
+	%D%/sample-lisp \
+	%D%/sample-text \
+	$(END)
+
+check_PROGRAMS += $(MB_EXAMPLES)
+
+if ENABLE_CXX
+MB_CXX_EXAMPLES = \
+	%D%/class \
+	%D%/lambda \
+	%D%/function \
+	$(END)
+check_PROGRAMS += $(MB_CXX_EXAMPLES)
+endif
+
+MB_DOC_GUILE_EXAMPLES = \
+	%D%/basic.scm \
+	$(END)
+
+MB_GUILE_EXAMPLES = \
+	%D%/fib.scm \
+	%D%/sample.scm \
+	$(END)
+
+EXTRA_DIST += $(MB_DOC_GUILE_EXAMPLES) $(MB_GUILE_EXAMPLES)
+
+%C%_basic_SOURCES = %D%/basic.c
+%C%_basic_LDADD = $(MB_LIB_NAME)
+
+%C%_class_SOURCES = %D%/class.cxx
+%C%_class_LDADD = $(MB_LIB_CXX_NAME)
+
+%C%_fib_SOURCES = %D%/fib.c
+%C%_fib_LDADD = $(MB_LIB_NAME)
+
+%C%_function_SOURCES = %D%/function.cxx
+%C%_function_LDADD = $(MB_LIB_CXX_NAME)
+
+%C%_lambda_SOURCES = %D%/lambda.cxx
+%C%_lambda_LDADD = $(MB_LIB_CXX_NAME)
+
+%C%_sample_console_SOURCES = %D%/sample-console.c
+%C%_sample_console_LDADD = $(MB_LIB_NAME)
+
+%C%_sample_lisp_SOURCES = %D%/sample-lisp.c
+%C%_sample_lisp_LDADD = $(MB_LIB_NAME)
+
+%C%_sample_text_SOURCES = %D%/sample-text.c
+%C%_sample_text_LDADD = $(MB_LIB_NAME)
+
+MB_DOC_EXAMPLES_OUTPUT = \
+	%D%/fib.log \
+	%D%/basic.log \
+	%D%/basic-guile.log \
+	$(END)
+EXTRA_DIST += $(MB_DOC_EXAMPLES_OUTPUT)
+
+PHONY += regen-doc-examples
+%D%/basic.log:
+	$(AM_V_GEN)rm -f '$@-t'; \
+	  echo '$$ ./basic --suite-name=basic-c --brief --log-level=warn' \
+	    > '$@-t'; \
+	  echo >> '$@-t'; \
+	  . $(TEST_ENV_FILE); \
+	  %D%/basic --suite-name=basic-c --brief \
+	    --log-level=warn >> '$@-t' 2>&1; \
+	  mv '$@-t' '$(srcdir)/$@'
+
+%D%/fib.log:
+	$(AM_V_GEN)rm -f '$@-t'; \
+	  echo '$$ ./fib --suite-name=fib-c --log-level=warn' \
+	    > '$@-t'; \
+	  echo >> '$@-t'; \
+	  . $(TEST_ENV_FILE); \
+	  %D%/fib -s fib-c --log-level=warn \
+	    >> '$@-t' 2>&1; \
+	  mv '$@-t' '$(srcdir)/$@'
+
+%D%/basic-guile.log:
+	$(AM_V_GEN)rm -f '$@-t'; \
+	  echo '$$ ./basic.scm' > '$@-t'; \
+	  echo >> '$@-t'; \
+	  . $(TEST_ENV_FILE); \
+	  if test -e '%D%/basic.go'; then \
+	    $(GUILE) -c '(load-compiled "%D%/basic.go")' >> '$@-t' 2>&1; \
+	  else \
+	    $(GUILE)-s '$(srcdir)/%D%/basic.scm' >> '$@-t' 2>&1; \
+	  fi; \
+	  mv '$@-t' '$(srcdir)/$@'
+
+regen-doc-examples: $(MB_DOC_EXAMPLES) $(MB_DOC_GUILE_EXAMPLES_GO)
+	$(AM_V_at)echo "Generating documentation examples"; \
+	  for f in $(MB_DOC_EXAMPLES_OUTPUT); do \
+	    rm -f "$(srcdir)/$$f"; \
+	    make "$$f"; \
+	  done
+
+EXAMPLES_LOG_OUTPUT = %D%/examples.log
+CLEANFILES += $(EXAMPLES_LOG_OUTPUT)
+%D%/examples.log: $(MB_EXAMPLES)
+	$(AM_V_GEN). $(TEST_ENV_FILE); rm -f '$@-t'; \
+	  for e in $(MB_EXAMPLES); do \
+	    echo "$$e"; \
+	    echo '============================================='; \
+	    "$$e" || { echo "ERROR: $$e"; exit 1; }; \
+	    echo "OK: $$e"; \
+	    echo; \
+	  done > '$@-t' 2>&1; \
+	  mv '$@-t' '$@'
+
+PHONY += maybe-run-examples run-examples run-c-examples
+ALL_EXAMPLES = run-c-examples
+run-c-examples:
+	$(AM_V_at)rm -f '%D%/examples.log'
+	$(AM_V_at)$(MAKE) '%D%/examples.log'
+
+if ENABLE_CXX
+PHONY += run-c++-examples
+ALL_EXAMPLES += run-c++-examples
+run-c++-examples:
+	$(AM_V_at)rm -f '%D%/examples-c++.log'
+	$(AM_V_at)$(MAKE) '%D%/examples-c++.log'
+
+EXAMPLES_LOG_OUTPUT += %D%/examples-c++.log
+%D%/examples-c++.log: $(MB_CXX_EXAMPLES)
+	$(AM_V_GEN). $(TEST_ENV_FILE); rm -f '$@-t'; \
+	  for e in $(MB_CXX_EXAMPLES); do \
+	    echo "$$e"; \
+	    echo '============================================='; \
+	    "$$e" || { echo "ERROR: $$e"; exit 1; }; \
+	    echo "OK: $$e"; \
+	    echo; \
+	  done > '$@-t' 2>&1; \
+	  mv '$@-t' '$@'
+endif
+
+if ENABLE_GUILE
+MB_GUILE_EXAMPLES_GO = $(MB_GUILE_EXAMPLES:%.scm=%.go)
+MB_DOC_GUILE_EXAMPLES_GO = $(MB_DOC_GUILE_EXAMPLES:%.scm=%.go)
+check_DATA += $(MB_GUILE_EXAMPLES_GO) $(MB_DOC_GUILE_EXAMPLES_GO)
+CLEANFILES += $(MB_GUILE_EXAMPLES_GO) $(MB_DOC_GUILE_EXAMPLES_GO)
+GO_FILES += $(MB_GUILE_EXAMPLES_GO) $(MB_DOC_GUILE_EXAMPLES_GO)
+
+PHONY += run-guile-examples
+ALL_EXAMPLES += run-guile-examples
+
+run-guile-examples: $(MB_LIB_GUILE_NAME) $(GO_FILES)
+	$(AM_V_at)rm -f '%D%/examples-guile.log'
+	$(AM_V_at)$(MAKE) '%D%/examples-guile.log'
+
+EXAMPLES_LOG_OUTPUT += %D%/examples-guile.log
+%D%/examples-guile.log: $(MB_GUILE_EXAMPLES_GO)
+	$(AM_V_GEN). $(TEST_ENV_FILE); rm -f '$@-t'; \
+	for e in $(MB_GUILE_EXAMPLES_GO); do \
+	  echo "$$e"; \
+	  echo '============================================='; \
+	  $(GUILE) $(GUILE_FLAGS) -c "(load-compiled \"$$e\")" -- --brief \
+	    || { echo "ERROR: $$e"; exit 1; }; \
+	  echo "OK: $$e"; \
+	  echo; \
+	done > '$@-t' 2>&1; \
+	mv '$@-t' '$@'
+
+endif
+
+run-examples: $(ALL_EXAMPLES)
+	$(AM_V_at)if $(AM_V_P); then \
+	    for i in $(EXAMPLES_LOG_OUTPUT); do \
+	      cat "$$i"; \
+	    done; \
+	  fi
+
+PHONY += maybe-run-examples
+MB_CHECK_TARGETS += maybe-run-examples
+maybe-run-examples:
+	$(AM_V_at)if [ 'x$(RUN_EXAMPLES)' = xyes ]; then \
+	  set -e; $(MAKE) run-examples; \
+	else \
+	  :; \
+	fi
+
+# Local Variables:
+# mode: makefile-automake
+# End:

@@ -1,0 +1,18 @@
+# Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+#
+#  Copying and distribution of this file, with or without modification,
+#  are permitted in any medium without royalty.
+#
+/basic
+/basic-c++
+/class
+/fib
+/lambda
+/sample-console
+/sample-lisp
+/sample-text
+
+# Examples used for the documentation
+!/basic.log
+!/basic-guile.log
+!/fib.log

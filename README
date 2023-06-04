@@ -1,0 +1,75 @@
+#+TITLE: MicroBenchmark README -- General information of the project
+
+Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+
+  Copying and distribution of this file, with or without modification,
+  are permitted in any medium without royalty provided the copyright
+  notice and this notice are preserved.
+
+Please send MicroBenchmark bug reports to rosen644835@gmail.com.
+
+* What Is MicroBenchmark?
+
+MicroBenchmark is a library implemented in C99--with bindings for
+other programming languages: currently C++ and GNU Guile
+Scheme--designed to measure the performance of code fragments.  The
+comparison of these kind of measurements between different
+implementations and/or environments is usually called micro benchmark,
+hence the library name.
+
+The main unit of MicroBenchmark framework is the `Test Case'.  A Test
+Case encapsulates a code fragment whose performance will be measured
+and, optionally, may contain data provided by the user, as well as
+code to set up and tear down the execution fixture.  One or more Test
+Cases compose a Suite, which is responsible for their execution
+lifecycle.  To measure the performance, the code under test is
+executed multiple times and the measurements performed are aggregated
+into a report.  These reports are accessible through the suite and can
+be printed or examined programmatically.
+
+See info -f doc/mbenchmark.info and doc/examples for more information
+regarding the library.
+
+* How to build a MicroBenchmark source tarball?
+
+To build MicroBenchmark from a source tarball, you need ythe following
+software:
+
+  - A Bourne Shell: e.g. GNU Bash.
+  - A C99 compiler toolchain.
+  - A make implementation: e.g. GNU Make.
+  - sed, awk and grep for the build process and documentation tests.
+  - GNU Gettext: For native language support, it can be disabled with
+    the configure flag --disable-nls.
+  - A C++14 compiler (Optional): for C++ bindings.
+  - GNU Guile 2.2+ (Optional): For Guile language bindings.
+  - GNU Texinfo (Optional): For html documentation.
+  - TeX Distribution (Optional): For dvi and pdf documentation.
+
+See INSTALL for generic information about the build process.
+
+* How to build MicroBenchmark from the git repository?
+
+To build MicroBenchmark from a source code repository checkout there
+are some additional dependencies to the ones needed to build a source
+tarball:
+
+  - git: the Version Control System used for the project.
+  - GNU Autotools: GNU Autoconf, GNU Automake, GNU librool.
+  - Autoconf Archive.
+  - GNU wget: To download automatically `gitlog-to-changelog' from GNU
+    portability library (gnulib) and `test-diver.scm' from GNU guix.
+    You can place manually these file at the source directory instead.
+
+With them installed, execute `autoreconf -fvi' on the source directory
+before performing the common steps explained on `INSTALL'.
+Alternatively, you can use the provided script `build-aux/build.sh' to
+generate a distributable tarball.
+
+GNU Guix users may also be interested on the provided script
+`build-aux/build-with-guix.sh' and the provided package definitions
+`build-aux/guix.scm' and `build-aux/guix-maintainer.scm'.
+
+;; Local Variables:
+;; mode: org
+;; End:

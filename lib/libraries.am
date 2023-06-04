@@ -1,0 +1,38 @@
+# libraries.am --- Build configuration for MicroBenchmark.
+#
+# Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+#
+# This file is part of MicroBenchmark.
+#
+# MicroBenchmark is free software; you can redistribute it and/or
+# modify it under the terms of the GNU Lesser General Public License
+# as published by the Free Software Foundation; either version 3 of
+# the License, or (at your option) any later version.
+#
+# MicroBenchmark is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public
+# License along with MicroBenchmark.  If not, see
+# <http://www.gnu.org/licenses/>.
+#
+include $(top_srcdir)/%D%/alloc/libraries.am
+include $(top_srcdir)/%D%/clock/libraries.am
+include $(top_srcdir)/%D%/error/libraries.am
+include $(top_srcdir)/%D%/log/libraries.am
+include $(top_srcdir)/%D%/output/libraries.am
+include $(top_srcdir)/%D%/stats/libraries.am
+
+# Bindings
+if ENABLE_CXX
+include $(top_srcdir)/%D%/c++/libraries.am
+endif
+if ENABLE_GUILE
+include $(top_srcdir)/%D%/guile/libraries.am
+endif
+
+# Local Variables:
+# mode: makefile-automake
+# End:

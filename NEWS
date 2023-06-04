@@ -1,0 +1,34 @@
+#+TITLE: MicroBenchmark NEWS -- History of user-visible changes
+#+STARTUP: content hidestars
+
+Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+
+  Copying and distribution of this file, with or without modification,
+  are permitted in any medium without royalty provided the copyright
+  notice and this notice are preserved.
+
+Please send MicroBenchmark bug reports to rosen644835@gmail.com.
+
+* Release 0.0
+** Experimental C API
+*** Suite support
+*** Test support
+*** Report support
+*** Utilities
+*** Documentation
+** Experimental C++ API
+*** Suite support
+*** Test support
+*** Report support
+*** Utilities
+*** Documentation
+** Experimental Guile APIs
+*** Suite support
+*** Test support
+*** Report support
+*** Utilities
+*** Documentation
+
+;; Local Variables:
+;; mode: org
+;; End:

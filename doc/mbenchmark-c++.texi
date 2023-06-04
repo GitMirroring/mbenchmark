@@ -1,0 +1,410 @@
+@c Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+@c
+@c This file is part of MicroBenchmark.
+@c
+@c Permission is granted to copy, distribute and/or modify this
+@c document under the terms of the GNU Free Documentation License,
+@c Version 1.3 or any later version published by the Free Software
+@c Foundation; with no Invariant Sections, no Front-Cover Texts, and
+@c no Back-Cover Texts.
+@c
+@c A copy of the GNU Free Documentation License along with
+@c MicroBenchmark. If not, see <http://www.gnu.org/licenses/>.
+@c
+@node C++ API Reference
+@chapter C++ API Reference
+
+The library namespace is @code{micro_benchmark}.  The following
+definitions omit this namespace for brevity.
+
+@node C++ Suite Reference
+@section C++ Suite Reference
+
+@deftp {C++ Class} suite
+@c TODO
+Main class.
+@end deftp
+
+@defop Constructor suite suite::suite (@code{char const*} @var{name})
+@c TODO
+Suite creation.
+@end defop
+
+@defop Constructor suite suite::suite <@var{StringLike}> @
+  (@var{StringLike} @var{name})
+@c TODO
+Calls @code{c_str} on @var{name}.
+@end defop
+
+@deftypemethod suite test_case suite::name () @code{const}
+Name provided at construction.
+@end deftypemethod
+
+@deftypemethod suite test_case suite::register_test @
+  <@var{Test}, @var{SetUp}, @var{TearDown}> @
+  (char const* @var{name}, @var{Test}&& @var{test_}, @
+   @var{SetUp}&& @var{set_up}, @var{TearDown}&& @var{tear_down})
+Register the provided test.
+@end deftypemethod
+
+@deftypemethod suite {std::vector<test_case>} suite::tests () @code{const}
+The tests registered by the suite.
+@end deftypemethod
+
+@deftypemethod suite void suite::run ()
+Run the tests.
+@end deftypemethod
+
+@deftypemethod suite report suite::stored_report () @code{const}
+Report of the suite execution.
+@end deftypemethod
+
+@c ----------------------------------------------------------------
+@node C++ Test Reference
+@section C++ Test Reference
+
+TODO
+
+@node C++ Test Constraints Reference
+@subsection C++ Test Constraints Reference
+
+@deftp {C++ Class} test_case
+@c TODO
+Test case handle.
+@end deftp
+
+@defop Constructor test_case test_case::test_case ()
+@c TODO
+The only defined operations on a default created value are the
+assignment and the destruction.
+@end defop
+
+@deftypemethod test_case void test_case::add_dimension <@var{Range}> @
+  (@var{Range} @var{values})
+Add the @var{Range} of @var{values} to a new dimension for the test.
+@end deftypemethod
+
+@deftypemethod test_case void test_case::add_dimension <@var{T}> @
+  (std::initializer_list<@var{T}> @var{values})
+Add a direct-initialized new dimension of the test size constraints.
+@end deftypemethod
+
+@deftypemethod test_case void test_case::add_dimension <@var{Iterator}> @
+  (@var{Iterator} @var{begin}, @var{Iterator} @var{end})
+Add the values referenced by @var{Iterator}s [@var{begin}, @var{end}) to a
+new dimension of the test size constraints.
+@end deftypemethod
+
+@deftypemethod test_case void test_case::add_dimension @
+  (std::vector<std::size_t> const& @var{dim})
+Add @var{dim} as a new dimension of the test size constraints.
+@end deftypemethod
+
+@deftypemethod test_case void test_case::number_of_dimensions () const
+Number of size dimensions stored.
+@end deftypemethod
+
+@deftypemethod test_case {std::vector<std::size_t>} @
+  test_case::get_dimension (std::size_t @var{n}) const
+Values for dimension @var{n}, starting from 0.
+@end deftypemethod
+
+@deftypemethod test_case void test_case::skip_iterations (std::size_t @var{it})
+Do not sample @var{it} iterations, usually for warmup purposes.
+@end deftypemethod
+
+@deftypemethod test_case std::size_t test_case::iterations_to_skip () const
+@c TODO
+Iterations to skipped.
+@end deftypemethod
+
+@deftypemethod test_case {std::size_t} test_case::limit_iterations @
+  (std::size_t @var{min}, std::size_t @var{max})
+@c TODO
+@end deftypemethod
+
+@deftypemethod test_case {std::size_t} test_case::min_iterations () const
+@c TODO
+@end deftypemethod
+
+@deftypemethod test_case {std::size_t} test_case::max_iterations () const
+@c TODO
+@end deftypemethod
+
+@deftypemethod test_case {std::size_t} test_case::limit_samples @
+  (std::size_t @var{min}, std::size_t @var{max})
+@c TODO
+@end deftypemethod
+
+@deftypemethod test_case {std::size_t} test_case::min_sample_iterations () const
+@c TODO
+@end deftypemethod
+
+@deftypemethod test_case {std::size_t} test_case::max_sample_iterations () const
+@c TODO
+@end deftypemethod
+
+@c ................................................................
+@node C++ Test State Reference
+@subsection C++ Suite Report Reference
+
+@deftp {C++ Class} state
+@c TODO
+Test execution state (view-like).
+@end deftp
+
+@deftypemethod state {char const*} state::get_name () const
+Name of this execution.
+@end deftypemethod
+
+@deftypemethod state void state::set_name (char const* @var{name}) const
+Provide a @var{name} to be used on the report.
+@end deftypemethod
+
+@deftypemethod state void @
+  state::set_name <@var{StringLike}> @
+  (@var{StringLike} const& @var{name}) const
+Provide a @var{name} to be used on the report.
+@end deftypemethod
+
+@deftypemethod state bool state::keep_running () const
+Return @code{false} when the test should stop iterating.
+@end deftypemethod
+
+@deftypemethod state {std::vector<std::size_t>} state::sizes () const
+Provided sizes for this test execution.
+@end deftypemethod
+
+@c ----------------------------------------------------------------
+@node C++ Report Reference
+@section C++ Report Reference
+
+TODO
+
+@c ................................................................
+@node C++ Suite Report Reference
+@subsection C++ Suite Report Reference
+
+@deftp {C++ Class} report
+@c TODO
+Test case.
+@end deftp
+
+@defop Constructor report report::report ()
+@c TODO
+@end defop
+
+@deftypemethod report {char const*} report::name () const
+@c TODO
+Name of the suite.
+@end deftypemethod
+
+@deftypemethod report void report::print () const
+@c TODO
+Print the report to the standard output.
+@end deftypemethod
+
+@deftypemethod report void report::print (io::output_type @var{type}) const
+@c TODO
+Print the report @var{type} to the standard output.
+@end deftypemethod
+
+@deftypemethod report void @
+  report::print (io::output_values const& @var{values}) const
+@c TODO
+Print the report @var{values} to the standard output.
+@end deftypemethod
+
+@deftypemethod report void @
+  report::print (FILE* @var{out}, io::output_type @var{type}) const
+@c TODO
+Print the report @var{type} to @var{out}.
+@end deftypemethod
+
+@deftypemethod report void @
+  report::print (FILE* @var{out}, @
+                 io::output_values const& @var{values}) const
+@c TODO
+Print the report @var{values} to @var{out}.
+@end deftypemethod
+
+@deftypemethod report void @
+  report::print (FILE* @var{out}, io::output_type @var{type}, @
+                 io::output_values const& @var{values}) const
+@c TODO
+Print the report @var{values} of @var{type} to @var{out}.
+@end deftypemethod
+
+@c ................................................................
+@node C++ Test Report Reference
+@subsection C++ Test Report Reference
+
+@deftp {C++ Class} test_report
+@c TODO
+Test case.
+@end deftp
+
+@defop Constructor test_report test_report::test_report ()
+@c TODO
+@end defop
+
+@deftypemethod test_report {char const*} test_report::name () const
+@c TODO
+Name used for the test registration.
+@end deftypemethod
+
+@c ................................................................
+@node C++ Exec Report Reference
+@subsection C++ Exec Report Reference
+
+@deftp {C++ Class} exec_report
+@c TODO
+Test case.
+@end deftp
+
+@deftp {C++ Internal Class} <time-unit>
+Internal template.  Has two members: @code{to_unit} which returns its
+value in @code{std::chrono::nanoseconds} and @code{value} which
+returns the underlying @code{double} value.
+@end deftp
+
+@deftp {C++ Internal Class} <iteration-unit>
+Internal template.  Has two members: @code{to_unit} which returns its
+value in @code{std::size_t} and @code{value} which returns the
+underlying @code{double} value.
+@end deftp
+
+@deftp {C++ Internal Class} <X-stat>
+Internal template.  Has three @code{<iteration-unit>} or
+@code{<time-unit>} fields: @code{mean}, @code{std_deviation} and
+@code{variance}.
+@end deftp
+
+@deftp {C++ Internal Class} <time-samples>
+@c TODO
+Internal alias of a collection of time samples.
+@end deftp
+
+@deftypemethod exec_report {char const*} exec_report::name () const
+Name of this test execution, either provided through its state or
+generated from the test name and its constraints
+@end deftypemethod
+
+@deftypemethod exec_report {std::vector<std::size_t>} @
+  exec_report::sizes () const
+Size constraints of the test.
+@end deftypemethod
+
+@deftypemethod exec_report {std::size_t} exec_report::iterations () const
+Iterations measured.
+@end deftypemethod
+
+@deftypemethod exec_report {std::size_t} exec_report::total_iterations () const
+Iterations performed.
+@end deftypemethod
+
+@deftypemethod exec_report {std::chrono::nanoseonds} @
+  exec_report::total_time () const
+@c TODO
+Time spent on this test execution.
+@end deftypemethod
+
+@deftypemethod exec_report {<time-samples>} exec_report::time_samples () const
+@c TODO
+Time samples collected.
+@end deftypemethod
+
+@deftypemethod exec_report {std::size_t} exec_report::total_samples () const
+Number of samples collected.
+@end deftypemethod
+
+@deftypemethod exec_report {std::size_t} exec_report::used_samples () const
+Number of non-discarded samples.
+@end deftypemethod
+
+@deftypemethod exec_report {<time-stat>} exec_report::iteration_time () const
+Time per iteration.
+@end deftypemethod
+
+@deftypemethod exec_report {<time-stat>} exec_report::sample_time () const
+Time per sample.
+@end deftypemethod
+
+@deftypemethod exec_report {<iteration-stat>} @
+  exec_report::sample_iterations () const
+Iterations per sample.
+@end deftypemethod
+
+@c ................................................................
+
+@node C++ Report Output Reference
+@subsection C++ Report Output Reference
+
+@deftp {C++ Enum} io::output_type @{ console, lisp, text @}
+@c TODO
+Output format.
+@end deftp
+
+@deftp {C++ Enum} io::output_stat @{ none, mean, variance, std_deviation, @
+  basic, all @}
+@c TODO
+Printed statistical values.
+@end deftp
+
+@deftp {C++ Struct} io::output_values @{ @
+  @code{bool} self_test, @
+  @code{bool} size_constraints, @
+  @code{bool} total_time, @
+  @code{bool} total_iterations, @
+  @code{bool} iterations, @
+  @code{bool} total_samples, @
+  @code{bool} samples, @
+  @code{bool} extra_data, @
+  @code{io::output_stat} iteration_time, @
+  @code{io::output_stat} sample_time, @
+  @code{io::output_stat} sample_iterations @}
+@c TODO
+Customized output.
+@end deftp
+
+@deftypefn {C++ Function} io::output_values @
+  io::default_output_values ()
+@c TODO
+Default output values.
+@end deftypefn
+
+@deftypefn {C++ Function} void @
+  io::default_output_values (io::output_values const& @var{values})
+@c TODO
+Set default output values to @var{values}.
+@end deftypefn
+
+@c ----------------------------------------------------------------
+@node C++ Utilities Reference
+@section C++ Utilities Reference
+
+@deffn {Utility Macros} MICRO_BENCHMARK_MAIN
+Declare @code{int main (int, char **)}, call
+@code{micro_benchmark::main} and return its value.
+@end deffn
+
+@deftypefn {C++ Function} void main (int @var{argc}, char* @var{argv}[])
+@c TODO
+Call @code{micro_benchmark_main}.
+@end deftypefn
+
+@deftypefn {C++ Function} void @
+  do_not_optimize <@var{T}> (@var{T}& @var{lvalue})
+@c TODO
+Do not optimize away the @var{lvalue} of type @var{T}.
+@end deftypefn
+
+@deftypefn {C++ Function} void compiler_barrier ()
+@c TODO
+Clobber all the memory contents.
+@end deftypefn
+
+@c Local Variables:
+@c mode: texinfo
+@c ispell-local-dictionary: "american"
+@c End:

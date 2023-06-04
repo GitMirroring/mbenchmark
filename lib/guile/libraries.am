@@ -1,0 +1,53 @@
+# libraries.am --- Build configuration for MicroBenchmark.
+#
+# Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+#
+# This file is part of MicroBenchmark.
+#
+# MicroBenchmark is free software; you can redistribute it and/or
+# modify it under the terms of the GNU Lesser General Public License
+# as published by the Free Software Foundation; either version 3 of
+# the License, or (at your option) any later version.
+#
+# MicroBenchmark is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public
+# License along with MicroBenchmark.  If not, see
+# <http://www.gnu.org/licenses/>.
+#
+MB_LIB_GUILE_NAME = %D%/libmbenchmark-guile.la
+guilelibexecdir = $(libdir)/$(GUILE_EXT_BASE)
+guilelibexec_LTLIBRARIES = $(MB_LIB_GUILE_NAME)
+
+%C%_libmbenchmark_guile_la_SOURCES = \
+	%D%/log.c \
+	%D%/main.c \
+	%D%/report.c \
+	%D%/state.c \
+	%D%/suite.c \
+	%D%/test.c \
+	$(END)
+
+%C%_libmbenchmark_guile_la_CFLAGS = \
+	$(AM_CFLAGS) \
+	$(GUILE_CFLAGS) \
+	$(END)
+%C%_libmbenchmark_guile_la_LIBADD = \
+	$(MB_LIB_NAME) \
+	$(MB_ALLOC) \
+	$(GUILE_LTLIBS) \
+	$(END)
+%C%_libmbenchmark_guile_la_LDFLAGS = \
+	$(AM_LDFLAGS) \
+	-shared \
+	--no-undefined \
+	--version-info $(MB_GUILE_VERSION) \
+	--export-symbols-regex 'micro_benchmark_guile_init.*' \
+	$(END)
+
+# Local Variables:
+# mode: makefile-automake
+# End:

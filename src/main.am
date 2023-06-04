@@ -1,0 +1,54 @@
+# main.am --- Build configuration for MicroBenchmark.
+#
+# Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+#
+# This file is part of MicroBenchmark.
+#
+# MicroBenchmark is free software; you can redistribute it and/or
+# modify it under the terms of the GNU Lesser General Public License
+# as published by the Free Software Foundation; either version 3 of
+# the License, or (at your option) any later version.
+#
+# MicroBenchmark is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public
+# License along with MicroBenchmark.  If not, see
+# <http://www.gnu.org/licenses/>.
+#
+MB_LIB_NAME = lib/libmbenchmark.la
+lib_LTLIBRARIES = $(MB_LIB_NAME)
+lib_libmbenchmark_la_SOURCES = \
+	%D%/state.c \
+	%D%/suite.c \
+	%D%/registry.c \
+	%D%/test.c \
+	%D%/utility.c \
+	$(END)
+
+lib_libmbenchmark_la_LDFLAGS = \
+	$(AM_LDFLAGS) \
+	-no-undefined \
+	-version-info $(MB_VERSION) \
+	-export-symbols-regex '^micro_benchmark(_[^_]+)*$$' \
+	$(END)
+
+lib_libmbenchmark_la_LIBADD = \
+	$(MB_ALLOC) \
+	$(MB_CLOCK) \
+	$(MB_ERROR) \
+	$(MB_LOG) \
+	$(MB_OUTPUT) \
+	$(MB_STATS) \
+	$(LIBM_LIBS) \
+	$(END)
+
+include $(top_srcdir)/%D%/report/main.am
+include $(top_srcdir)/%D%/test/main.am
+include $(top_srcdir)/%D%/utility/main.am
+
+# Local Variables:
+# mode: makefile-automake
+# End:

@@ -1,0 +1,46 @@
+/* version.hpp.in --- MicroBenchmark C++ library. */
+/* @configure_input@ */
+/*
+ * Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+ *
+ * This file is part of MicroBenchmark.
+ *
+ * MicroBenchmark is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public License
+ * as published by the Free Software Foundation; either version 3 of
+ * the License, or (at your option) any later version.
+ *
+ * MicroBenchmark is distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with MicroBenchmark.  If not, see
+ * <http://www.gnu.org/licenses/>.
+ */
+#ifndef MICRO_BENCHMARK_CXX_VERSION_HPP
+#define MICRO_BENCHMARK_CXX_VERSION_HPP
+
+#define MICRO_BENCHMARK_VERSION_NAMESPACE v1
+#define MICRO_BENCHMARK_BEGIN_VERSION_NAMESPACE \
+  inline namespace MICRO_BENCHMARK_VERSION_NAMESPACE \
+  {
+#define MICRO_BENCHMARK_END_VERSION_NAMESPACE \
+  }
+
+namespace micro_benchmark
+{
+  MICRO_BENCHMARK_BEGIN_VERSION_NAMESPACE
+  constexpr auto version = "@PACKAGE_VERSION@";
+
+  /* Forward declarations.  */
+  class exec_report;
+  class report;
+  class state;
+  class suite;
+  class test_case;
+  class test_report;
+  MICRO_BENCHMARK_END_VERSION_NAMESPACE
+}
+#endif

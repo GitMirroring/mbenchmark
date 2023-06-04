@@ -1,0 +1,62 @@
+# binding.am --- Build configuration for MicroBenchmark.
+#
+# Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+#
+# This file is part of MicroBenchmark.
+#
+# MicroBenchmark is free software; you can redistribute it and/or
+# modify it under the terms of the GNU Lesser General Public License
+# as published by the Free Software Foundation; either version 3 of
+# the License, or (at your option) any later version.
+#
+# MicroBenchmark is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public
+# License along with MicroBenchmark.  If not, see
+# <http://www.gnu.org/licenses/>.
+#
+EXTRA_DIST += %D%/config-installed.scm.in
+guilembcsrcdir = $(guilembsrcdir)/c
+nodist_guilembcsrc_DATA = \
+	%D%/config.scm \
+	%D%/config-installed.scm \
+	$(END)
+
+dist_guilembcsrc_DATA = \
+	%D%/log.scm \
+	%D%/main.scm \
+	%D%/report.scm \
+	%D%/state.scm \
+	%D%/suite.scm \
+	%D%/test.scm \
+	$(END)
+
+guileexecmbcgodir = $(guileexecmbgodir)/c
+guileexecmbcgo_DATA = \
+	$(dist_guilembcsrc_DATA:%.scm=%.go) \
+	$(nodist_guilembcsrc_DATA:%.scm=%.go) \
+	$(END)
+
+GO_FILES += $(guileexecmbcgo_DATA)
+
+DISTCLEANFILES += %D%/config-installed.scm
+%D%/config-installed.scm: %D%/config-installed.scm.in
+	$(AM_V_GEN)set -e; \
+	  $(SED) -e 's,[@]guilelibexecdir@,$(guilelibexecdir),' '$<' > '$@-t'; \
+	  mv '$@-t' '$@'
+
+PHONY += post-install-exec-guile-config post-install-data-guile-config
+MB_INSTALL_EXEC_HOOKS += post-install-exec-guile-config
+post-install-exec-guile-config:
+	$(AM_V_at)set -e; echo "Setting installation config.go"; \
+	  mv $(DESTDIR)$(guileexecmbcgodir)/config-installed.go \
+	    $(DESTDIR)$(guileexecmbcgodir)/config.go
+
+MB_INSTALL_DATA_HOOKS += post-install-data-guile-config
+post-install-data-guile-config:
+	$(AM_V_at)set -e; echo "Setting installation config.scm"; \
+	  mv $(DESTDIR)$(guilembcsrcdir)/config-installed.scm \
+	    $(DESTDIR)$(guilembcsrcdir)/config.scm

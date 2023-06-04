@@ -1,0 +1,100 @@
+# helpers.am --- Build configuration for MicroBenchmark.
+#
+# Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+#
+# This file is part of MicroBenchmark.
+#
+# MicroBenchmark is free software; you can redistribute it and/or
+# modify it under the terms of the GNU Lesser General Public License
+# as published by the Free Software Foundation; either version 3 of
+# the License, or (at your option) any later version.
+#
+# MicroBenchmark is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public
+# License along with MicroBenchmark.  If not, see
+# <http://www.gnu.org/licenses/>.
+#
+MB_ALLOC = %D%/liballoc.la
+MB_CLOCK = %D%/libclock.la
+MB_ERROR = %D%/liberror.la
+MB_LOG = %D%/liblog.la
+MB_OUTPUT = %D%/liboutput.la
+MB_STATS = %D%/libstats.la
+
+noinst_LTLIBRARIES = \
+	$(MB_ALLOC) \
+	$(MB_CLOCK) \
+	$(MB_ERROR) \
+	$(MB_LOG) \
+	$(MB_OUTPUT) \
+	$(MB_STATS) \
+	$(END)
+
+%C%_liballoc_la_SOURCES = %D%/alloc/xalloc.c
+
+%C%_libclock_la_SOURCES = \
+	%D%/clock/chrono-adapter.c \
+	%D%/clock/chrono-provider.c \
+	%D%/clock/chrono-inline.c \
+	%D%/clock/clock-t.c \
+	%D%/clock/time-t.c \
+	%D%/clock/timer.c \
+	%D%/clock/timer-inline.c \
+	$(END)
+%C%_libclock_la_LIBADD =
+
+# Time operations.
+if HAVE_TIMESPEC
+%C%_libclock_la_SOURCES += %D%/clock/timespec.c
+endif
+
+if HAVE_TIMEVAL
+%C%_libclock_la_SOURCES += %D%/clock/timeval.c
+endif
+
+# Clock implementations
+if HAVE_CLOCK_GETTIME
+%C%_libclock_la_SOURCES += %D%/clock/clock-gettime.c
+%C%_libclock_la_LIBADD += $(CLOCK_GETTIME_LIBS)
+endif
+
+if HAVE_GETTIMEOFDAY
+%C%_libclock_la_SOURCES += %D%/clock/gettimeofday.c
+endif
+
+if HAVE_TIMER_T
+%C%_libclock_la_SOURCES += %D%/clock/timer-t.c
+%C%_libclock_la_LIBADD += $(TIMER_T_LIBS)
+endif
+
+if HAVE_TIMERFD
+%C%_libclock_la_SOURCES += %D%/clock/timerfd.c
+endif
+
+%C%_liberror_la_SOURCES = %D%/error.c
+%C%_liberror_la_LIBADD =
+
+%C%_liblog_la_SOURCES = %D%/log.c
+%C%_liblog_la_LIBADD =
+
+%C%_liboutput_la_SOURCES = \
+	%D%/output/common.c \
+	%D%/output/console.c \
+	%D%/output/lisp.c \
+	%D%/output/text.c \
+	$(END)
+%C%_liboutput_la_LIBADD =
+
+%C%_libstats_la_SOURCES = \
+	%D%/stats/basic.c \
+	%D%/stats/collector.c \
+	$(END)
+%C%_libstats_la_LIBADD = $(LIBM_LIBS)
+
+# Local Variables:
+# mode: makefile-automake
+# End:

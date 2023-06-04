@@ -1,0 +1,39 @@
+# Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+#
+#  Copying and distribution of this file, with or without modification,
+#  are permitted in any medium without royalty.
+#
+*~
+*.log
+*.[oa]
+*.so
+*.go
+*.la
+*.lo
+*.trs
+*.gcno
+*.gcda
+*.gcov.json.gz
+*.gcov
+*.tar.gz
+.libs/
+.deps/
+
+.dirstamp
+Makefile
+Makefile.in
+
+/ABOUT-NLS
+/ChangeLog
+/INSTALL
+/aclocal.m4
+/autom4te.cache/
+/configure
+/config.status
+/libtool
+
+/build/
+/coverage/
+/inst/
+/mbenchmark-*.tar.*
+/mbenchmark-*/

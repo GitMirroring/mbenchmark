@@ -1,0 +1,53 @@
+# extra.am --- Build configuration for MicroBenchmark.
+#
+# Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+#
+# This file is part of MicroBenchmark.
+#
+# MicroBenchmark is free software; you can redistribute it and/or
+# modify it under the terms of the GNU Lesser General Public License
+# as published by the Free Software Foundation; either version 3 of
+# the License, or (at your option) any later version.
+#
+# MicroBenchmark is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public
+# License along with MicroBenchmark.  If not, see
+# <http://www.gnu.org/licenses/>.
+#
+EXTRA_DIST += \
+	%D%/mbenchmark.pc.in \
+	%D%/mbenchmark-c++.pc.in \
+	$(END)
+
+m4dir = $(datadir)/aclocal
+dist_m4_DATA = %D%/mbenchmark.m4
+
+pkgconfdir = $(datadir)/pkg-config
+pkgconf_DATA = %D%/mbenchmark.pc
+if ENABLE_CXX
+pkgconf_DATA += %D%/mbenchmark-c++.pc
+endif
+CLEANFILES += $(pkgconf_DATA)
+
+SUFFIXES += .pc.in .pc
+
+$(pkgconf_DATA): Makefile
+.pc.in.pc:
+	$(AM_V_GEN)set -e; $(MKDIR_P) '%D%'; rm -f '$@-t'; \
+	  $(SED) -e 's,[@]includedir@,$(includedir),g' \
+	         -e 's,[@]libdir@,$(libdir),g' \
+	         -e 's,[@]cxxlibdir@,$(cxxlibdir),g' \
+	         -e 's,[@]guilelibdir@,$(guilelibdir),g' \
+	         -e 's,[@]PACKAGE@,$(PACKAGE),g' \
+	         -e 's,[@]PACKAGE_NAME@,$(PACKAGE_NAME),g' \
+	         -e 's,[@]PACKAGE_VERSION@,$(PACKAGE_VERSION),g' \
+	         '$<' > '$@-t'; \
+	  mv '$@-t' '$@'
+
+# Local Variables:
+# mode: makefile-automake
+# End:
