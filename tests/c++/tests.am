@@ -19,14 +19,17 @@
 # <http://www.gnu.org/licenses/>.
 #
 MB_CXX_TESTS = \
+	%D%/report \
 	%D%/suite \
 	$(END)
+
 check_PROGRAMS += $(MB_CXX_TESTS)
 TESTS += $(MB_CXX_TESTS)
 
+%C%_report_SOURCES = %D%/report.cxx
+%C%_report_LDADD = $(MB_LIB_CXX_NAME)
+
 %C%_suite_SOURCES = %D%/suite.cxx
-%C%_suite_CPPLAGS = $(AM_CPPFLAGS)
-%C%_suite_CXXFLAGS = $(AM_CXXFLAGS)
 %C%_suite_LDADD = $(MB_LIB_CXX_NAME)
 
 # Local Variables:

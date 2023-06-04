@@ -149,23 +149,6 @@ test_runtime ()
   assert (runtime_executed);
   runtime_executed = false;
   test::ready ();
-
-  auto r = s.stored_report ();
-  assert (r.size () == 2);
-
-#ifdef FAILING_TEST
-  static constexpr auto expected_execs = 8;
-  auto v = r.executions ();
-  int i = 0;
-  for (auto&& e: r.executions ())
-    ++i;
-  assert (i == expected_execs);
-
-  i = 0;
-  for (auto&& e: r.reverse_executions ())
-    ++i;
-  assert (i == expected_execs);
-#endif
 }
 
 void
@@ -207,4 +190,5 @@ main (int argc, char *argv[])
   test_runtime ();
   test_class ();
   test_main (argc, argv);
+  return 0;
 }

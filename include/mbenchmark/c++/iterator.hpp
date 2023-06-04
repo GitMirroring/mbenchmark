@@ -175,8 +175,42 @@ namespace micro_benchmark
         return &(*this);
       }
 
-      composed& operator++ () { return (*this += 1); }
-      composed& operator-- () { return (*this -= 1); }
+      composed&
+      operator++ ()
+      {
+        assert (curr_1 != range_1.end ());
+        assert (curr_2 != range_2.end ());
+        if (++curr_2 == range_2.end ())
+          {
+            ++curr_1;
+            if (curr_1 == range_1.end ())
+              {
+                curr_2 = It2{};
+                range_2 = range<It2>{};
+              }
+            else
+              {
+                range_2 = subrange_from_element (*curr_1);
+                curr_2 = range_2.begin ();
+              }
+          }
+        return *this;
+      }
+
+      composed&
+      operator-- ()
+      {
+        if (curr_2 == range_2.begin ())
+          {
+            assert (curr_1 != range_1.begin ());
+            --curr_1;
+            range_2 = subrange_from_element (*curr_1);
+            curr_2 = range_2.end ();
+          }
+        assert (curr_2 != range_2.begin ());
+        --curr_2;
+        return *this;
+      }
 
       composed&
       operator+= (difference_type diff)
@@ -185,27 +219,8 @@ namespace micro_benchmark
         if (diff < 0)
           return (*this -= -diff);
 
-        while (diff > 0)
-          {
-            assert (curr_1 != range_1.end ());
-            assert (curr_2 != range_2.end ());
-            this->curr_2++;
-            if (++curr_2 == range_2.end ())
-              {
-                ++curr_1;
-                if (curr_1 == range_1.end ())
-                  {
-                    curr_2 = It2{};
-                    range_2 = range<It2>{};
-                  }
-                else
-                  {
-                    range_2 = subrange_from_element (*curr_1);
-                    curr_2 = range_2.begin ();
-                  }
-              }
-            --diff;
-          }
+        for (; diff > 0; --diff)
+          ++*this;
         return *this;
       }
 
@@ -216,18 +231,8 @@ namespace micro_benchmark
         if (diff < 0)
           return (*this += -diff);
 
-        while (diff > 0)
-          {
-            if (this->curr_2 == this->range_2.begin ())
-              {
-                assert (this->curr_1 != this->range_1.begin ());
-                --this->curr_1;
-                this->range_2 = subrange_from_element (*this->curr_1);
-                this->curr_2 = this->range_2.end ();
-              }
-            --this->curr_2;
-            --diff;
-          }
+        for (; diff > 0; --diff)
+          --*this;
         return *this;
       }
 
@@ -235,7 +240,7 @@ namespace micro_benchmark
       operator++ (int)
       {
         composed copy{*this};
-        *this += 1;
+        ++*this;
         return copy;
       }
 
@@ -243,7 +248,7 @@ namespace micro_benchmark
       operator-- (int)
       {
         composed copy{*this};
-        *this -= 1;
+        --*this;
         return copy;
       }
 
