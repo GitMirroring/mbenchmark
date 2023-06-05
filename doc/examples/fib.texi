@@ -1,3 +1,17 @@
+@c Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+@c
+@c This file is part of MicroBenchmark.
+@c
+@c Permission is granted to copy, distribute and/or modify this
+@c document under the terms of the GNU Free Documentation License,
+@c Version 1.3 or any later version published by the Free Software
+@c Foundation; with no Invariant Sections, no Front-Cover Texts, and
+@c no Back-Cover Texts.
+@c
+@c A copy of the GNU Free Documentation License along with
+@c MicroBenchmark. If not, see <http://www.gnu.org/licenses/>.
+@c
+@example
 $ ./fib --suite-name=fib-c --log-level=warn
 
 Suite: fib-c (3 tests)
@@ -23,4 +37,4 @@ Suite: fib-c (3 tests)
      test_fibit/1/10	1000000   	32.8ns/4.9ns	5.574088s
      test_fibit/0/30	1000000   	44.3ns/0.9ns	5.533192s
      test_fibit/1/30	1000000   	41.7ns/0.7ns	5.527867s
-------------------------------------------------------------------------
+@end example

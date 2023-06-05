@@ -18,6 +18,21 @@
 # License along with MicroBenchmark.  If not, see
 # <http://www.gnu.org/licenses/>.
 #
+MB_TEXI_LICENSE = ( \
+ echo "@c Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>"; \
+ echo "@c"; \
+ echo "@c This file is part of MicroBenchmark."; \
+ echo "@c"; \
+ echo "@c Permission is granted to copy, distribute and/or modify this"; \
+ echo "@c document under the terms of the GNU Free Documentation License,"; \
+ echo "@c Version 1.3 or any later version published by the Free Software"; \
+ echo "@c Foundation; with no Invariant Sections, no Front-Cover Texts, and"; \
+ echo "@c no Back-Cover Texts."; \
+ echo "@c"; \
+ echo "@c A copy of the GNU Free Documentation License along with"; \
+ echo "@c MicroBenchmark. If not, see <http://www.gnu.org/licenses/>."; \
+ echo "@c"; )
+
 MB_DOC_EXAMPLES = \
 	%D%/basic \
 	%D%/fib \
@@ -54,7 +69,6 @@ MB_GUILE_EXAMPLES = \
 EXTRA_DIST += \
 	$(MB_DOC_GUILE_EXAMPLES) \
 	$(MB_GUILE_EXAMPLES) \
-	%D%/README \
 	$(END)
 
 %C%_basic_SOURCES = %D%/basic.c
@@ -82,36 +96,44 @@ EXTRA_DIST += \
 %C%_sample_text_LDADD = $(MB_LIB_NAME)
 
 MB_DOC_EXAMPLES_OUTPUT = \
-	%D%/fib.log \
-	%D%/basic.log \
-	%D%/basic-guile.log \
+	%D%/fib.texi \
+	%D%/basic.texi \
+	%D%/basic-guile.texi \
 	$(END)
 EXTRA_DIST += $(MB_DOC_EXAMPLES_OUTPUT)
 
 PHONY += regen-doc-examples
-%D%/basic.log:
+%D%/basic.texi:
 	$(AM_V_GEN)rm -f '$@-t'; \
+	  $(MB_TEXI_LICENSE) > '$@-t'; \
+	  echo "@example" >> '$@-t'; \
 	  echo '$$ ./basic --suite-name=basic-c --brief --log-level=warn' \
-	    > '$@-t'; \
+	    >> '$@-t'; \
 	  echo >> '$@-t'; \
 	  . $(TEST_ENV_FILE); \
-	  %D%/basic --suite-name=basic-c --brief \
+	  ./libtool --mode=execute %D%/basic --suite-name=basic-c --brief \
 	    --log-level=warn >> '$@-t' 2>&1; \
+	  echo "@end example" >> '$@-t'; \
 	  mv '$@-t' '$(srcdir)/$@'
 
-%D%/fib.log:
+%D%/fib.texi:
 	$(AM_V_GEN)rm -f '$@-t'; \
+	  $(MB_TEXI_LICENSE) > '$@-t'; \
+	  echo "@example" >> '$@-t'; \
 	  echo '$$ ./fib --suite-name=fib-c --log-level=warn' \
-	    > '$@-t'; \
+	    >> '$@-t'; \
 	  echo >> '$@-t'; \
 	  . $(TEST_ENV_FILE); \
 	  %D%/fib -s fib-c --log-level=warn \
 	    >> '$@-t' 2>&1; \
+	  echo "@end example" >> '$@-t'; \
 	  mv '$@-t' '$(srcdir)/$@'
 
-%D%/basic-guile.log:
+%D%/basic-guile.texi:
 	$(AM_V_GEN)rm -f '$@-t'; \
-	  echo '$$ ./basic.scm' > '$@-t'; \
+	  $(MB_TEXI_LICENSE) > '$@-t'; \
+	  echo "@example" >> '$@-t'; \
+	  echo '$$ ./basic.scm' >> '$@-t'; \
 	  echo >> '$@-t'; \
 	  . $(TEST_ENV_FILE); \
 	  if test -e '%D%/basic.go'; then \
@@ -121,6 +143,7 @@ PHONY += regen-doc-examples
 	    $(GUILE) $(AM_GUILEFLAGS) $(GUILEFLAGS) \
 	      -s '$(srcdir)/%D%/basic.scm' >> '$@-t' 2>&1; \
 	  fi; \
+	  echo "@end example" >> '$@-t'; \
 	  mv '$@-t' '$(srcdir)/$@'
 
 regen-doc-examples: $(MB_DOC_EXAMPLES) $(MB_DOC_GUILE_EXAMPLES_GO)

@@ -12,8 +12,3 @@
 /sample-console
 /sample-lisp
 /sample-text
-
-# Examples used for the documentation
-!/basic.log
-!/basic-guile.log
-!/fib.log
