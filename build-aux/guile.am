@@ -28,9 +28,9 @@ SUFFIXES += .scm .go
 	$(MB_V_GUILD)$(MKDIR_P) `dirname $@`;\
 	  . $(TEST_ENV_FILE); \
 	  if $(AM_V_P); then \
-	    $(GUILD) compile -o '$@' ${GUILD_FLAGS} '$<'; \
+	    $(GUILD) compile $(AM_GUILDFLAGS) $(GUILDFLAGS) -o '$@' '$<'; \
 	  else \
-	    $(GUILD) compile -o '$@' ${GUILD_FLAGS} '$<' \
+	    $(GUILD) compile $(AM_GUILDFLAGS) $(GUILDFLAGS) -o '$@' '$<' \
 	      > '$@-log' && rm -f '$@-log' \
 	    || { echo 'ERROR: $@'; test -e '$@-log' && cat '$@-log'; \
 	         rm -f '$@-log'; exit 1; }; \

@@ -115,9 +115,11 @@ PHONY += regen-doc-examples
 	  echo >> '$@-t'; \
 	  . $(TEST_ENV_FILE); \
 	  if test -e '%D%/basic.go'; then \
-	    $(GUILE) -c '(load-compiled "%D%/basic.go")' >> '$@-t' 2>&1; \
+	    $(GUILE) $(AM_GUILEFLAGS) $(GUILEFLAGS) \
+	      -c '(load-compiled "%D%/basic.go")' >> '$@-t' 2>&1; \
 	  else \
-	    $(GUILE)-s '$(srcdir)/%D%/basic.scm' >> '$@-t' 2>&1; \
+	    $(GUILE) $(AM_GUILEFLAGS) $(GUILEFLAGS) \
+	      -s '$(srcdir)/%D%/basic.scm' >> '$@-t' 2>&1; \
 	  fi; \
 	  mv '$@-t' '$(srcdir)/$@'
 
@@ -185,9 +187,10 @@ EXAMPLES_LOG_OUTPUT += %D%/examples-guile.log
 %D%/examples-guile.log: $(MB_GUILE_EXAMPLES_GO)
 	$(AM_V_GEN). $(TEST_ENV_FILE); rm -f '$@-t'; \
 	for e in $(MB_GUILE_EXAMPLES_GO); do \
-	  echo "$$e"; \
+	  echo "$$e --brief"; \
 	  echo '============================================='; \
-	  $(GUILE) $(GUILE_FLAGS) -c "(load-compiled \"$$e\")" -- --brief \
+	  $(GUILE) $(AM_GUILEFLAGS) $(GUILEFLAGS) \
+	    -c "(load-compiled \"$$e\")" -- --brief \
 	    || { echo "ERROR: $$e"; exit 1; }; \
 	  echo "OK: $$e"; \
 	  echo; \

@@ -516,7 +516,7 @@ Runtime dependencies:
 @itemize
 @item C library
 @item C++ Standard Library (for C++ bindings)
-@item GNU Guile 2.0+ (for Guile bindings)
+@item GNU Guile 2.2+ (for Guile bindings)
 @end itemize
 
 Build dependencies (in addition to the runtime dependencies)

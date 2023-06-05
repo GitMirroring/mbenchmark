@@ -154,15 +154,6 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_GUILE],
       [micro_benchmark_enable_guile=no])],
      [GUILE_PROGS
       GUILE_FLAGS
-      GUILE_MODULE_AVAILABLE([micro_benchmark_guile_has_exceptions],
-       [(ice-9 exceptions)])
-      micro_benchmark_exceptions_version=new
-      AS_IF([test "x$micro_benchmark_guile_has_exceptions" = xno],
-       [micro_benchmark_exceptions_version=old])
-      AM_CONDITIONAL([HAS_ICE9_EXCEPTIONS],
-       [test "x$micro_benchmark_guile_has_exceptions" = xyes])
-      AC_SUBST([EXCEPTIONS_VERSION], [$micro_benchmark_exceptions_version])
-
       GUILE_SITE_DIR
       AC_MSG_CHECKING([for Guile datarootdir])
       GUILE_DATAROOTDIR=`$PKG_CONFIG --print-errors --variable=datarootdir guile-$GUILE_EFFECTIVE_VERSION`
@@ -202,10 +193,19 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_GUILE],
        [AC_MSG_RESULT([$GUILE_EXT_BASE])])
       AC_SUBST([GUILE_EXT_BASE], [$GUILE_EXT_BASE])
 
+      GUILE_MODULE_AVAILABLE([micro_benchmark_guile_has_exceptions],
+       [(ice-9 exceptions)])
+      micro_benchmark_exceptions_version=new
+      AS_IF([test "x$micro_benchmark_guile_has_exceptions" = xno],
+       [micro_benchmark_exceptions_version=old])
+      AM_CONDITIONAL([HAS_ICE9_EXCEPTIONS],
+       [test "x$micro_benchmark_guile_has_exceptions" = xyes])
+      AC_SUBST([EXCEPTIONS_VERSION], [$micro_benchmark_exceptions_version])
+
       micro_benchmark_enable_guile=yes
-      AC_ARG_VAR([GUILE_FLAGS], [Flags used for Guile execution])
-      AC_ARG_VAR([GUILD_FLAGS], [Flags used for Guile compilation])
-      AS_IF([test "x$GUILD_FLAGS" = x], [GUILD_FLAGS="-O2"])
+      AC_ARG_VAR([GUILEFLAGS], [Flags used for Guile execution])
+      : ${GUILDFLAGS=-O2}
+      AC_ARG_VAR([GUILDFLAGS], [Flags used for Guile compilation])
      ])
    ])
   AM_CONDITIONAL([ENABLE_GUILE], [test "x$micro_benchmark_enable_guile" = xyes])
