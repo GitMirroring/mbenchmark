@@ -18,7 +18,26 @@
 # License along with MicroBenchmark.  If not, see
 # <http://www.gnu.org/licenses/>.
 #
-EXTRA_DIST += %D%/POTFILES.header
+EXTRA_DIST += \
+	%D%/POTFILES.header \
+	%D%/en@boldquot.project-header \
+	%D%/en@quot.project-header \
+	$(END)
+
+# Workaround the missing license of this files provided by autopoint.
+BUILT_SOURCES += %D%/.project-headers
+DISTCLEANFILES += %D%/.project-headers
+%D%/.project-headers:
+	$(AM_V_GEN)set -e; \
+	  for f in '$(srcdir)/%D%/en@quot' '$(srcdir)/%D%/en@boldquot'; do \
+	    if diff "$$f".project-header "$$f".header > /dev/null 2>&1; then \
+	      :; \
+	    else \
+	      rm -f "$$f".header; \
+	      cp "$$f".project-header "$$f".header; \
+	    fi; \
+	  done; \
+	  touch '$@'
 
 PHONY += update-po
 update-po:

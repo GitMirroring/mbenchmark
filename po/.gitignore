@@ -11,10 +11,10 @@
 /Makevars.template
 /Rules-quot
 /boldquot.sed
-/en@boldquot.po
 /en@boldquot.header
-/en@quot.po
+/en@boldquot.po
 /en@quot.header
+/en@quot.po
 /insert-header.sin
 /quot.sed
 /remove-potcdate.sed

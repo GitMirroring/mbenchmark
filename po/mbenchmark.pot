@@ -1,5 +1,5 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR Miguel Ángel Arruga Vivas
+# Copyright (C) YEAR Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
 # This file is distributed under the same license as the mbenchmark package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mbenchmark 0.0\n"
 "Report-Msgid-Bugs-To: todo@example.org\n"
-"POT-Creation-Date: 2023-06-04 03:09+0200\n"
+"POT-Creation-Date: 2023-06-05 18:22+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"

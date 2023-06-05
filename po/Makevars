@@ -1,5 +1,11 @@
 # Makefile variables for PO directory in any package using GNU gettext.
 #
+# Copyright (C) 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+#
+# Copying and distribution of this file, with or without modification,
+# are permitted in any medium without royalty.  This file is offered
+# as-is, without any warranty.
+#
 # Copyright (C) 2003-2019 Free Software Foundation, Inc.
 # This file is free software; the Free Software Foundation gives
 # unlimited permission to use, copy, distribute, and modify it.
@@ -31,7 +37,7 @@ XGETTEXT_OPTIONS = \
 # the public domain; in this case the translators are expected to disclaim
 # their copyright.
 #COPYRIGHT_HOLDER = Free Software Foundation, Inc.
-COPYRIGHT_HOLDER = Miguel Ángel Arruga Vivas
+COPYRIGHT_HOLDER = Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
 
 # This tells whether or not to prepend "GNU " prefix to the package
 # name that gets inserted into the header of the $(DOMAIN).pot file.
