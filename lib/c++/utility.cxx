@@ -28,6 +28,18 @@
 
 #include <cassert>
 
+#if MB_COVERAGE_ENABLED && defined(__clang__)
+#include <cstdlib>
+extern "C" int micro_benchmark_cxx_workaround_missing_atexit;
+int micro_benchmark_cxx_workaround_missing_atexit =
+  [] ()
+  {
+    using fptr = void (*) ();
+    fptr f = [] () {};
+    return std::atexit (f);
+  } ();
+#endif
+
 namespace micro_benchmark
 {
   MICRO_BENCHMARK_BEGIN_VERSION_NAMESPACE
@@ -36,7 +48,7 @@ namespace micro_benchmark
   {
     assert (argc > 0);
     assert (argv);
-    return micro_benchmark_main (argc, argv);
+    return ::micro_benchmark_main (argc, argv);
   }
 
   void

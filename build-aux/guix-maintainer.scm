@@ -51,7 +51,7 @@
  (arguments
   (list
    #:configure-flags
-   #~(list "--enable-coverage")
+   #~(list "--enable-coverage=auto")
    #:make-flags
    #~(list (string-append "MB_MAINTAINER_ID=" #$(getenv "MB_MAINTAINER_ID")))
    #:phases
@@ -78,23 +78,20 @@
                          (find-files "."))))))
        (add-after 'check 'make-dist
          (lambda _
-           ;; TODO: Unpatch files?
            ;; TODO: Distcheck needs patch-source-shebangs again
+           ;; TODO: Unpatch files
            (invoke "make" "dist")))
        (add-after 'make-dist 'install-dist
          (lambda* (#:key outputs #:allow-other-keys)
            (let ((dist (assoc-ref outputs "dist")))
              (for-each (lambda (f)
                          (install-file f dist))
-                       (find-files "." "mbenchmark-[^\\.]+\\.[^\\.]+\\.tar\\.gz$")))))
-       (add-after 'check 'install-coverage
-         (lambda* (#:key outputs #:allow-other-keys)
-           (let ((coverage (assoc-ref outputs "coverage")))
+                       (find-files "." "mbenchmark-[^\\.]+\\.[^\\.]+\\.tar\\.gz$"))
              (for-each (lambda (f)
-                         (install-file f coverage))
-                       (find-files "." "mbenchmark-gcov,tar.gz"))))))))
+                         (install-file f dist))
+                       (find-files "build-aux" "mbenchmark-gcov.tar.gz"))))))))
  (build-system gnu-build-system)
- (outputs '("out" "dist" "coverage"))
+ (outputs '("out" "dist"))
  (inputs `(("gettext" ,gettext-minimal)
            ("guile" ,guile-3.0-latest)))
  (native-inputs `(("autoconf" , autoconf)

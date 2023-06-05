@@ -33,14 +33,14 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_TRACES],
      AC_MSG_RESULT([no])],
     [AC_MSG_RESULT([$micro_benchmark_have_traces])])
 
+  AC_MSG_CHECKING([for the library log level])
   AC_ARG_WITH([log-level],
    [AS_HELP_STRING([--with-log-level=LEVEL],
      [Select the default log level (trace, debug, info, warn, error)])],
    [micro_benchmark_default_log_level=$enableval],
    [micro_benchmark_default_log_level=default])
+  AC_MSG_RESULT([$micro_benchmark_default_log_level])
 
-  AC_MSG_CHECKING([for the library log level])
-  AC_MSG_CHECKING([$micro_benchmark_default_log_level])
   AS_IF([test "x$micro_benchmark_default_log_level" = xdefault],
     [],
     [test "x$micro_benchmark_default_log_level" = xtrace],
@@ -72,19 +72,87 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_COVERAGE],
      [Check library code coverage by the test suite])],
    [micro_benchmark_enable_coverage=$enableval],
    [micro_benchmark_enable_coverage=no])
+  dnl TODO: Disable or fail on cross-compilation
   AC_MSG_CHECKING([if the code must be compiled with coverage support])
   AC_MSG_RESULT([$micro_benchmark_enable_coverage])
+
   AS_IF([test "x$micro_benchmark_enable_coverage" != xno],
-   [AC_PATH_PROGS([GCOV], [gcov], [gcov-not-found])
+   [AC_REQUIRE([AC_PROG_FGREP])
+    AC_PATH_PROGS([GCOV], [gcov], [gcov-not-found])
     AS_IF([test "x$GCOV" = "xgcov-not-found"],
      [AC_PATH_PROGS([LLVM_COV], [llvm-cov], [llvm-cov-not-found])
-      AS_IF([test "x$LLVM_COV" = "xgcov-not-found"],
-       [AC_MSG_ERROR([neither gcov nor llvm-cov were found])])
-      GCOV="$LLVM_COV gcov"
-      AC_SUBST([GCOV], [$GCOV])
+      AS_IF([test "x$LLVM_COV" = xllvm-cov-not-found],
+       [AS_IF([test "x$micro_benchmark_enable_coverage" != xauto],
+         [AC_MSG_ERROR([Neither gcov nor llvm-cov were found])],
+         [AC_MSG_NOTICE([gcov was not found on the path])
+          micro_benchmark_enable_coverage=no
+         ])],
+       [AC_MSG_CHECKING([if $LLVM_COV supports the needed options])
+        args="--demangled-names --source-prefix /x"
+        args="$args --relative-only --preserve-paths"
+        o=`LC_ALL=C $LLVM_COV gcov $args --help 2>&1 || echo Unknown`
+        err=`echo "$o" | $FGREP Unknown`
+        AS_IF([test "x$err" = x],
+         [AC_MSG_RESULT([yes])
+          GCOV="$LLVM_COV gcov"
+          AC_SUBST([GCOV], [$GCOV])],
+         [test "x$micro_benchmark_enable_coverage" = xauto],
+         [AC_MSG_RESULT([no])
+          micro_benchmark_enable_coverage=no],
+         [AC_MSG_FAILURE([$LLVM_COV does not support the needed options])])
+       ])
      ])
-    AC_ARG_VAR([GCOV_FLAGS], [Flags used for gcov])
    ])
+
+  AS_IF([test "x$micro_benchmark_enable_coverage" != xno],
+   [AC_REQUIRE([AC_PROG_CC])
+    AC_LANG_PUSH([C])
+    oldLIBS=$LIBS
+    oldCFLAGS=$CFLAGS
+    CFLAGS="--coverage"
+    LIBS="--coverage -lgcov"
+    AC_MSG_CHECKING([if $LIBS produce valid C binaries])
+    AC_LINK_IFELSE([AC_LANG_PROGRAM([[int a;]], [[a = 1;]])],
+     [AC_MSG_RESULT([yes])],
+     [AS_IF([test "x$micro_benchmark_enable_coverage" = xauto],
+       [AC_MSG_RESULT([no])
+        micro_benchmark_enable_coverage=no],
+       [AC_MSG_FAILURE([Coverage flags break C++ compilation and/or linkage])])
+     ])
+    LIBS=$oldLIBS
+    CFLAGS=$oldCFLAGS
+    AC_LANG_POP([C])
+   ])
+
+  AS_IF([test "x$micro_benchmark_enable_coverage" != xno],
+   [AC_REQUIRE([AC_PROG_CXX])
+    AC_LANG_PUSH([C++])
+    oldLIBS=$LIBS
+    oldCXXFLAGS=$CXXFLAGS
+    CXXFLAGS="--coverage"
+    LIBS="--coverage -lgcov"
+    AC_MSG_CHECKING([if $LIBS produce valid C++ binaries])
+    AC_LINK_IFELSE([AC_LANG_PROGRAM([[int a;]], [[a = 1;]])],
+     [AC_MSG_RESULT([yes])],
+     [AS_IF([test "x$micro_benchmark_enable_coverage" = xauto],
+       [AC_MSG_RESULT([no])
+        micro_benchmark_enable_coverage=no],
+       [AC_MSG_FAILURE([Coverage flags break C++ compilation and/or linkage])])
+     ])
+    LIBS=$oldLIBS
+    CXXFLAGS=$oldCXXFLAGS
+    AC_LANG_POP([C++])
+   ])
+
+  AS_IF([test "x$micro_benchmark_enable_coverage" != xno],
+   [micro_benchmark_enable_coverage=yes
+    AC_ARG_VAR([GCOV_FLAGS], [Flags used for gcov])
+    AC_DEFINE([MB_COVERAGE_ENABLED], [1],
+     [Whether the code coverage is enabled])],
+   [AC_DEFINE([MB_COVERAGE_ENABLED], [0],
+     [Whether the code coverage is enabled])
+   ])
+
   AM_CONDITIONAL([ENABLE_COVERAGE],
    [test "x$micro_benchmark_enable_coverage" = xyes])
  ])
