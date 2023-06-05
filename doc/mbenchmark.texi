@@ -1,8 +1,10 @@
 \input texinfo
+@include version.texi
 @c %**start of header
 @settitle MicroBenchmark Reference Manual
 @setfilename mbenchmark.info
 @documentencoding UTF-8
+@c %**end of header
 
 @copying
 Copyright @copyright{} 2023 Miguel Ángel Arruga Vivas <rosen644835@@gmail.com>@*
@@ -345,7 +347,7 @@ Timer based on the @code{timer_t} API.
 @cindex timerfd_create
 @cindex timerfd_settime
 @cindex timerfd_gettime
-Timer based on the @code{timerfd} API, currently only implemented on
+Timer based on the @code{timerfd} API, currently only implemented by
 Linux kernel.
 @end itemize
 

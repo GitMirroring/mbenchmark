@@ -13,6 +13,7 @@
 /gitlog-to-changelog
 /install-sh
 /ltmain.sh
+/mdate-sh
 /missing
 /test-driver
 /test-driver.scm
