@@ -20,6 +20,7 @@
 #
 EXTRA_DIST += \
 	%D%/POTFILES.header \
+	%D%/README \
 	%D%/en@boldquot.project-header \
 	%D%/en@quot.project-header \
 	$(END)

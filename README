@@ -27,8 +27,14 @@ executed multiple times and the measurements performed are aggregated
 into a report.  These reports are accessible through the suite and can
 be printed or examined programmatically.
 
-See info -f doc/mbenchmark.info and doc/examples for more information
-regarding the library.
+See info -f doc/mbenchmark.info and doc/examples for more
+information regarding the library.
+
+MicroBenchmark is Free Software, as in Freedom, and it is distributed
+under the terms of the GNU Lesser General Public License as published
+by the Free Software Foundation; either version 3 of the License, or
+(at your option) any later version.  The file COPYING.LESSER, and
+COPYING by reference, contain the complete license text.
 
 * How to build a MicroBenchmark source tarball?
 
