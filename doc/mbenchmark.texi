@@ -660,8 +660,7 @@ Record output compatible with GNU recutils.
 @section Optimizer Tips
 
 @c TODO
-Text output.
-
+TODO
 
 
 @c ================================================================
@@ -675,7 +674,12 @@ Text output.
 @node Acknowledgments
 @chapter Acknoledgements
 
-MicroBenchmark has taken many ideas from Google Benchmark, a Free
+MicroBenchmark has to thank the @url{https://www.gnu.org,GNU project}
+their effort to provide the operating system where this document is
+written.
+
+MicroBenchmark has taken many ideas from
+@url{https://github.com/google/benchmark,Google Benchmark}, a Free
 Software micro benchmarking framework for C++ and Python.
 
 MicroBenchmark also has taken its structural concepts from Kent Beck's
