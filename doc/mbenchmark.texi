@@ -549,7 +549,8 @@ GNU Automake, GNU Autoconf, GNU libtool.
 @item Autoconf Archive: @*
 AX_CXX_COMPILE_STDCXX macro.
 @item GNU wget: @*
-To download @file{build-aux/gitlog-to-changelog}.
+To download @file{build-aux/gitlog-to-changelog} and
+@file{build-aux/test-driver.scm}.
 @item TeX Distribution: @*
 For dvi and pdf documentation.
 @item GNU indent: @*

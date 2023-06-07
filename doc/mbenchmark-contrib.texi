@@ -115,8 +115,8 @@ It also contains the main project definitions: @file{Makefile.am} and
 
 @item build-aux/ @*
 Utilities needed for the build
-process@footnote{@command{gitlog-to-changelog} is downloaded when it
-isn't found.}.
+process@footnote{@file{gitlog-to-changelog} and @file{test-driver.scm}
+are downloaded at build time when they aren't present.}.
 
 @item doc/ @*
 Documentation of the project, such as this document.
