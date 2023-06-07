@@ -21,6 +21,7 @@ Documentation License''.
 @titlepage
 @title MicroBenchmark Reference Manual
 @subtitle Measuring Performance
+@subtitle Version @value{VERSION}
 @author Miguel Ángel Arruga Vivas
 
 @page
@@ -31,10 +32,10 @@ Documentation License''.
 @ifnottex
 @node Top
 @top MicroBenchmark
-
-This document describes MicroBenchmark, a tool to measure the
-performance of code fragments.
 @end ifnottex
+
+This document describes MicroBenchmark @value{VERSION}, a library to
+measure the performance of code fragments.
 
 @c ================================================================
 @menu

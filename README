@@ -23,7 +23,7 @@ and, optionally, may contain data provided by the user, as well as
 code to set up and tear down the execution fixture.  One or more Test
 Cases compose a Suite, which is responsible for their execution
 lifecycle.  To measure the performance, the code under test is
-executed multiple times and the measurements performed are aggregated
+executed multiple times and the performed measurements are aggregated
 into a report.  These reports are accessible through the suite and can
 be printed or examined programmatically.
 
