@@ -46,7 +46,7 @@ making the project better; your help is welcome!
 @subsection Reporting Bugs
 
 @c TODO
-Please send MicroBenchmark bug reports to rosen644835@@gmail.com.
+Please send MicroBenchmark bug reports to <bug-mbenchmark@@nongnu.org>.
 
 @c ................................................................
 @node Sending Patches

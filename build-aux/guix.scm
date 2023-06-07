@@ -26,24 +26,27 @@
              (gnu packages guile)
              (gnu packages pkg-config))
 
-(define mbenchmark-url "https://www.example.org/downloads/")
-(define mbenchmark-home "https://todo.example.org")
-
 (package
   (name "mbenchmark")
   (version "0.0")
   (source
     (origin
       (method url-fetch)
-      (uri (string-append mbenchmark-url name "-" version ".tar.gz"))
+      (uri (string-append "https://download.savannah.nongnu.org/releases/"
+                          name "/" name "-" version ".tar.gz"))
       (sha256
        (base32 "0000000000000000000000000000000000000000000000000000"))))
   (build-system gnu-build-system)
   (inputs `(("gettext" ,gettext-minimal)
             ("guile" ,guile-3.0-latest)))
   (native-inputs `(("pkg-config" ,pkg-config)))
-  (home-page mbenchmark-home)
-  (synopsis "Micro-benchmark library")
-  (description "TODO: Library to ease the creation of tests to measure
-the performance of code fragments.")
-  (license license:lgpl3+))
+  (home-page "https://www.nongnu.org/mbenchmark/")
+  (synopsis "Library to measure the performance of code fragments")
+  (description "\
+MicroBenchmark is a library implemented in C99--with bindings for
+other programming languages: currently C++ and GNU Guile
+Scheme--designed to measure the performance of code fragments.  The
+comparison of these kind of measurements between different
+implementations and/or environments is usually called micro benchmark,
+hence the library name.")
+  (license (list license:lgpl3+ license:fdl1.3+)))

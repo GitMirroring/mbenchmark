@@ -18,8 +18,8 @@
 # License along with MicroBenchmark.  If not, see
 # <http://www.gnu.org/licenses/>.
 AC_PREREQ([2.69])
-AC_INIT([MicroBenchmark], [0.0], [rosen644835@gmail.com],
-  [mbenchmark], [https://todo.example.org])
+AC_INIT([MicroBenchmark], [0.0], [bug-mbenchmark@nongnu.org],
+  [mbenchmark], [https://www.nongnu.org/mbenchmark/])
 
 AC_CONFIG_AUX_DIR([build-aux])
 AC_CONFIG_SRCDIR([include/mbenchmark/all.h])

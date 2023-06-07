@@ -7,13 +7,19 @@ Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
   are permitted in any medium without royalty provided the copyright
   notice and this notice are preserved.
 
-Please send MicroBenchmark bug reports to rosen644835@gmail.com.
+Please send MicroBenchmark bug reports to <bug-mbenchmark@nongnu.org>.
 
 * TODO Version 0.1 [0/5]
-** TODO Project hosting [0%]
-   - [ ] Git repository
-   - [ ] Bug reports
-   - [ ] Web Page
+** TODO Project hosting [33%]
+   - [X] Git repository
+   - [-] Bug reports
+     - [X] Create bug-mbenchmark@nongnu.org
+     - [ ] Get access
+   - [-] Web Page
+     - [X] Access CVS
+     - [X] Push initial index.html
+     - [ ] Add info
+     - [ ] Add css
 
 ** TODO C Library [66%]
    - [X] Suite
@@ -44,15 +50,15 @@ Please send MicroBenchmark bug reports to rosen644835@gmail.com.
      - [ ] Custom Statistics
    - [X] Code Coverage Generation
 
-** TODO C++ Library [66%]
+** TODO C++ Library [83%]
    - [X] Suite
    - [-] Test Case
      - [X] Auto Test Case
      - [ ] Directed Test Case
    - [X] Test Case Constraints
-   - [-] Report
+   - [X] Report
      - [X] Report Access
-     - [ ] Exec Report Range
+     - [X] Exec Report Range
    - [X] Output Control
    - [X] Code Coverage Generation
 

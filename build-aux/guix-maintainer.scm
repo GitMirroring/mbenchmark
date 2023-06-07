@@ -43,8 +43,9 @@
  (source
   (origin
    (method git-fetch)
-   (uri (git-reference (url "https://example.org")
-                       (commit "master")))
+   (uri (git-reference
+          (url "https://git.savannah.nongnu.org/git/mbenchmark.git")
+          (commit "master")))
    (file-name (git-file-name name version))
    (sha256
     (base32 "0000000000000000000000000000000000000000000000000000"))))
@@ -111,7 +112,13 @@
                   ;; For gitlog-to-changelog
                   ("perl" ,perl)
                   ("gnulib-src" ,(package-source gnulib))))
- (home-page "https://example.org")
- (synopsis "Micro-benchmark library")
- (description "MicroBenchmark is a library to measure the performance of code.")
+ (home-page "https://download.savannah.nongnu.org/releases/mbenchmark/")
+ (synopsis "Library to measure the performance of code fragments")
+ (description "\
+MicroBenchmark is a library implemented in C99--with bindings for
+other programming languages: currently C++ and GNU Guile
+Scheme--designed to measure the performance of code fragments.  The
+comparison of these kind of measurements between different
+implementations and/or environments is usually called micro benchmark,
+hence the library name.")
  (license (list license:lgpl3+ license:fdl1.3+)))
