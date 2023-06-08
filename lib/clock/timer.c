@@ -127,33 +127,42 @@ micro_benchmark_timer_create_default (void)
   return micro_benchmark_timer_from_template (type, tmpl);
 }
 
-micro_benchmark_timer
-micro_benchmark_timer_create (micro_benchmark_clock_type type,
-                              micro_benchmark_timer_provider prov)
+static micro_benchmark_timer
+timer_template (micro_benchmark_timer_provider prov)
 {
-  micro_benchmark_timer tmpl;
   switch (prov)
     {
     default:
       handle_missing_implementation (prov);
       /*  Fallthrough  */
     case MICRO_BENCHMARK_TIMER_PROVIDER_DEFAULT:
-      tmpl = default_timer;
-      break;
+      return NULL;
 
 #ifdef HAVE_TIMER_T
     case MICRO_BENCHMARK_TIMER_PROVIDER_TIMER_T:
-      tmpl = micro_benchmark_timer_t_timer_ ();
-      break;
+      return micro_benchmark_timer_t_timer_ ();
 #endif
 
 #ifdef HAVE_TIMERFD
     case MICRO_BENCHMARK_TIMER_PROVIDER_TIMERFD:
-      tmpl = micro_benchmark_timer_timerfd_ ();
-      break;
+      return micro_benchmark_timer_timerfd_ ();
 #endif
     }
+}
 
+void
+micro_benchmark_timer_set_default_provider (micro_benchmark_timer_provider prov)
+{
+  micro_benchmark_timer_set_default (timer_template (prov));
+}
+
+micro_benchmark_timer
+micro_benchmark_timer_create (micro_benchmark_clock_type type,
+                              micro_benchmark_timer_provider prov)
+{
+  micro_benchmark_timer tmpl = timer_template (prov);
+  if (!tmpl)
+    tmpl = default_timer;
   assert (tmpl);
   return micro_benchmark_timer_from_template (type, tmpl);
 }

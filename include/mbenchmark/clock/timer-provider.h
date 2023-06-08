@@ -39,6 +39,14 @@ typedef enum micro_benchmark_timer_provider
   MICRO_BENCHMARK_TIMER_PROVIDER_USER_PROVIDED = -1
 } micro_benchmark_timer_provider;
 
+/**
+ * Set the default timer used for the time measures.
+ * \param provider Timer used by default.
+ */
+void
+micro_benchmark_timer_set_default_provider (micro_benchmark_timer_provider);
+
+
 /** Allocate new default timer. */
 micro_benchmark_timer micro_benchmark_timer_create_default (void);
 

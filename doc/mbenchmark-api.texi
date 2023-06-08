@@ -1134,6 +1134,12 @@ Check if the elapsed time while @var{timer} was running.
 Set @var{timer} as the default timer.
 @end deftypefn
 
+@deftypefn {Timer Function} void @
+  micro_benchmark_timer_set_default_provider @
+    (micro_benchmark_timer_provider @var{provider})
+Set the timer @var{provider} as the default timer.
+@end deftypefn
+
 @deftypefn {Timer Function} micro_benchmark_timer @
   micro_benchmark_timer_get_default (void)
 Retrieve the instance stored as the default timer.
