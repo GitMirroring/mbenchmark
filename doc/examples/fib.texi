@@ -19,22 +19,23 @@ Suite: fib-c (3 tests)
            Test Name	Iterations	It.Time(μ/σ)	Total Time
 ========================================================================
            Self-Test
-               empty	65536     	25.5ns/3.2ns	0.373889s
-             barrier	65536     	27.0ns/1.9ns	0.379903s
-          read+write	65536     	36.0ns/3.6ns	0.383295s
-            addition	65536     	33.9ns/1.3ns	0.381852s
-      multiplication	65536     	38.4ns/2.2ns	0.383411s
-               empty	65536     	26.8ns/1.6ns	0.379868s
+               empty	65536     	19.3ns/1.4ns	0.301151s
+             barrier	65536     	19.0ns/1.6ns	0.298294s
+          read+write	65536     	25.0ns/1.1ns	0.298553s
+            addition	65536     	27.2ns/1.1ns	0.297557s
+      multiplication	65536     	29.3ns/0.6ns	0.297051s
+               empty	65536     	18.8ns/0.3ns	0.295992s
 ------------------------------------------------------------------------
          test_fibrec
-    test_fibrec/0/10	1000000   	480.2ns/7.3ns	6.312195s
-    test_fibrec/1/10	1000000   	339.4ns/12.0ns	6.107412s
-    test_fibrec/0/30	361       	8.3ms/0.3ms	3.005573s
-    test_fibrec/1/30	535       	5.6ms/0.3ms	3.008180s
+          fibrec/-10	1000000   	396.4ns/26.0ns	4.943829s
+           fibrec/10	1000000   	284.6ns/4.5ns	4.834464s
+          fibrec/-30	490       	6.1ms/0.1ms	3.007656s
+           fibrec/30	658       	4.6ms/0.3ms	3.004390s
 ------------------------------------------------------------------------
           test_fibit
-     test_fibit/0/10	1000000   	34.2ns/3.2ns	5.578917s
-     test_fibit/1/10	1000000   	32.8ns/4.9ns	5.574088s
-     test_fibit/0/30	1000000   	44.3ns/0.9ns	5.533192s
-     test_fibit/1/30	1000000   	41.7ns/0.7ns	5.527867s
+          fibrec/-10	1000000   	23.9ns/8.0ns	4.572623s
+           fibrec/10	1000000   	24.4ns/18.8ns	4.615118s
+          fibrec/-30	1000000   	32.7ns/20.8ns	4.710218s
+           fibrec/30	1000000   	33.0ns/6.2ns	4.737269s
+------------------------------------------------------------------------
 @end example
