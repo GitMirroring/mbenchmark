@@ -146,7 +146,7 @@ Iterations to skipped.
 
 @c ................................................................
 @node C++ Test State Reference
-@subsection C++ Suite Report Reference
+@subsection C++ Test State Reference
 
 @deftp {C++ Class} state
 @c TODO

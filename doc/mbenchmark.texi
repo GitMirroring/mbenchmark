@@ -482,8 +482,9 @@ For example: @code{AC_SEARCH_LIBS([micro_benchmark_init],
 @node Other Build Systems
 @subsection Other Build Systems
 
-Experimental: @command{pkg-config} module mbenchmark
-Experimental: @command{pkg-config} module mbenchmark-c++
+@c TODO
+Experimental: @command{pkg-config} [--cflags|--libs] mbenchmark @*
+Experimental: @command{pkg-config} [--cflags|--libs] mbenchmark-c++
 
 @c ================================================================
 @node Installation

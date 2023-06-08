@@ -1,0 +1,95 @@
+/*
+ * Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+ *
+ * Permission is granted to copy, distribute and/or modify this
+ * document under the terms of the GNU Free Documentation License,
+ * Version 1.3 or any later version published by the Free Software
+ * Foundation; with no Invariant Sections, no Front-Cover Texts, and
+ * no Back-Cover Texts.  A copy of the license can be found following
+ * this link: https://www.gnu.org/licenses/fdl-1.3.html
+ */
+body {
+    background-color: #efffff;
+    margin-top: 0px;
+    padding-top: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    max-width: 800px;
+}
+
+hr {
+    visibility: hidden;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    heigth: 0px;
+}
+
+.header {
+    text-align: center;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    padding-bottom: 5px;
+    padding-top: 5px;
+
+    padding-left: 30px;
+    padding-right: 30px;
+    background-color: #dcf0f0;
+    border-style: solid;
+    border-color: #71d0d0;
+    border-width: 1px;
+    border-radius: 120px;;
+}
+
+h1 {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+h2 {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+h3 {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+p {
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+dt {
+    padding-left: 45px;
+    padding-right: 45px;
+}
+
+ul {
+    padding-left: 55px;
+    padding-right: 55px;
+}
+
+div.chapter {
+    padding-top: 0px;
+}
+
+a:link {
+    text-decoration: underline;
+    color: #000020;
+}
+
+a:visited {
+    text-decoration: none;
+    color: #000020;
+}
+
+a:hover {
+    text-decoration: none;
+    color: blue;
+}
+
+a:active {
+    text-decoration: underline;
+    color: black;
+}
