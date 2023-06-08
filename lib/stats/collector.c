@@ -447,14 +447,6 @@ increment_sample_time (micro_benchmark_clock_time *t,
     }
 }
 
-static void
-increment_sample_iterations (mbstate_constraints_ *ct)
-{
-  if (ct->max_iterations == 0
-      || ct->max_sample_iterations * 2 <= ct->max_iterations / 2)
-    ct->max_sample_iterations *= 2;
-}
-
 bool
 micro_benchmark_stats_collected_enough_ (mbstats_collector_ c,
                                          mbstate_constraints_ *ct)
@@ -474,10 +466,8 @@ micro_benchmark_stats_collected_enough_ (mbstats_collector_ c,
       push_sample (c, true);
       MB_DEBUG ("Pushed sample new sample (timer %d)\n", must_sample);
       /* TODO: Reduce overhead.  */
-      if (must_sample)
+      if (must_sample && ct->max_sample_iterations != 0)
         increment_sample_time (&c->sample_time, c->initial_sample_time);
-      else
-        increment_sample_iterations (ct);
       /* TODO: Reset timer.  */
       MB_DEBUG ("Resetting timer to %d.%09ds\n",
                 (int) c->sample_time.seconds,

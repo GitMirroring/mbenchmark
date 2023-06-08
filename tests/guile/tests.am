@@ -19,6 +19,7 @@
 # <http://www.gnu.org/licenses/>.
 #
 MB_GUILE_TESTS = \
+	%D%/test.scm \
 	%D%/suite.scm \
 	$(END)
 TESTS += $(MB_GUILE_TESTS)
