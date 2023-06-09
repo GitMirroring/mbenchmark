@@ -77,7 +77,35 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_COVERAGE],
   AC_MSG_RESULT([$micro_benchmark_enable_coverage])
 
   AS_IF([test "x$micro_benchmark_enable_coverage" != xno],
+   [AC_REQUIRE([AC_PROG_LN_S])
+    AC_CHECK_PROGS([READLINK], [readlink], [not-found])
+    AS_IF([test "x$READLINK" = "xnot-found"],
+     [AC_MSG_ERROR([readlink needed for coverage targets])],
+     [AC_MSG_CHECKING([if $READLINK -f is usable])
+      touch mbtest.a
+      $LN_S mbtest.a mbtest.b
+      v=`$READLINK -f mbtest.b`
+      rm mbtest.a mbtest.b
+      AS_IF([test "x$v" = x],
+       [AS_IF([test "x$micro_benchmark_enable_coverage" != xauto],
+         [AC_MSG_FAILURE([$READLINK -f does not work])],
+         [AC_MSG_RESULT([no])
+          micro_benchmark_enable_coverage=no])],
+       [f=`basename $v`
+        AS_IF([test "x$f" = "xmbtest.a"],
+          [AC_MSG_RESULT([yes])],
+          [test "x$micro_benchmark_enable_coverage" != xauto],
+          [AC_MSG_FAILURE([$READLINK -f does not follow links])],
+          [AC_MSG_RESULT([no])
+           micro_benchmark_enable_coverage=no
+          ])
+        ])
+     ])
+   ])
+
+  AS_IF([test "x$micro_benchmark_enable_coverage" != xno],
    [AC_REQUIRE([AC_PROG_FGREP])
+    AC_SUBST([OBJDIR], [$objdir])
     AC_PATH_PROGS([GCOV], [gcov], [gcov-not-found])
     AS_IF([test "x$GCOV" = "xgcov-not-found"],
      [AC_PATH_PROGS([LLVM_COV], [llvm-cov], [llvm-cov-not-found])
