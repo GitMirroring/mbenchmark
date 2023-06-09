@@ -82,15 +82,17 @@
            ;; TODO: Distcheck needs patch-source-shebangs again
            ;; TODO: Unpatch files
            (invoke "make" "dist")))
-       (add-after 'make-dist 'install-dist
+       (add-after 'install 'install-html
+         (lambda _
+           (invoke "make" "install-html")
+           (invoke "make" "doc/web-manual.tar.gz")))
+       (add-after 'install-html 'install-dist
          (lambda* (#:key outputs #:allow-other-keys)
            (let ((dist (assoc-ref outputs "dist")))
-             (for-each (lambda (f)
-                         (install-file f dist))
-                       (find-files "." "mbenchmark-[^\\.]+\\.[^\\.]+\\.tar\\.gz$"))
-             (for-each (lambda (f)
-                         (install-file f dist))
-                       (find-files "build-aux" "mbenchmark-gcov.tar.gz"))))))))
+             (install-file "doc/web-manual.tar.gz" dist)
+             (install-file "build-aux/mbenchmark-gcov.tar.gz" dist)
+             (install-file (string-append "mbenchmark-" #$version ".tar.gz")
+                           dist)))))))
  (build-system gnu-build-system)
  (outputs '("out" "dist"))
  (inputs `(("gettext" ,gettext-minimal)

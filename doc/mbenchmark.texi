@@ -181,6 +181,7 @@ parameter and allocates the fixture for the test code and prepares the
 environment for its execution.
 
 @item Test Stage
+
 @itemize
 @item Automatic Test @*
 @cindex test, automatic

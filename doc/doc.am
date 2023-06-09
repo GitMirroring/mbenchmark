@@ -89,7 +89,7 @@ MB_WEB_MANUAL_DEPS = %D%/mbenchmark.info
 	    html && test -f doc/$(PACKAGE).html; \
 	  mv doc/$(PACKAGE).html '$@-t/$(PACKAGE).html'; \
 	  cp '$<' '$@-t'; \
-	  tar cvf '$@' -C '$@-t' .; \
+	  tar czf '$@' -C '$@-t' .; \
 	  rm -rf '$@-t'
 
 # Local Variables:
