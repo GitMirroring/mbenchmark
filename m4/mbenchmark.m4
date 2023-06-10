@@ -116,10 +116,10 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_COVERAGE],
           micro_benchmark_enable_coverage=no
          ])],
        [AC_MSG_CHECKING([if $LLVM_COV supports the needed options])
-        args="--demangled-names --source-prefix /x"
+        args="--demangled-names --source-prefix /x --source-prefix /y"
         args="$args --relative-only --preserve-paths"
         o=`LC_ALL=C $LLVM_COV gcov $args --help 2>&1 || echo Unknown`
-        err=`echo "$o" | $FGREP Unknown`
+        err=`echo "$o" | $FGREP -e Unknown -e 'zero or one'`
         AS_IF([test "x$err" = x],
          [AC_MSG_RESULT([yes])
           GCOV="$LLVM_COV gcov"
