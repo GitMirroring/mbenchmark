@@ -77,10 +77,60 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_COVERAGE],
   AC_MSG_RESULT([$micro_benchmark_enable_coverage])
 
   AS_IF([test "x$micro_benchmark_enable_coverage" != xno],
+   [rm -f tartest.tar.gz tartest
+    : ${GNU_TAR=tar}
+    AC_ARG_VAR([GNU_TAR], [GNU tar binary used for coverage])
+    micro_benchmark_tar=${GNU_TAR:-tar}
+    AC_MSG_CHECKING([if $micro_benchmark_tar accepts czf])
+    touch tartest
+    AS_IF([$micro_benchmark_tar czf tartest.tar.gz tartest],
+      [AC_MSG_RESULT([yes])],
+      [test "x$micro_benchmark_enable_coverage" != xauto],
+      [AC_MSG_RESULT([no])
+       AC_MSG_ERROR([$micro_benchmark_tar czf does not work as needed])],
+      [micro_benchmark_enable_coverage=no
+       AC_MSG_RESULT([no])
+       rm -f tartest tartest.tar.gz
+      ])
+   ])
+
+  AS_IF([test "x$micro_benchmark_enable_coverage" != xno],
+   [AC_MSG_CHECKING([whether $micro_benchmark_tar tf works])
+    v=`$micro_benchmark_tar tf tartest.tar.gz`
+    AS_IF([test "x$v" = xtartest],
+      [AC_MSG_RESULT([yes])],
+      [test "x$micro_benchmark_enable_coverage" != xauto],
+      [AC_MSG_RESULT([no])
+       AC_MSG_ERROR([$micro_benchmark_tar tf does not work as needed])],
+      [micro_benchmark_enable_coverage=no
+       AC_MSG_RESULT([no])
+       rm -f tartest
+      ])
+    rm -f tartest.tar.gz
+   ])
+
+  AS_IF([test "x$micro_benchmark_enable_coverage" != xno],
+   [AC_MSG_CHECKING([if $micro_benchmark_tar --transform is usable])
+    $micro_benchmark_tar czf tartest.tar.gz --transform=s,tartest,a, tartest
+    v=`$micro_benchmark_tar tf tartest.tar.gz`
+    AS_IF([test "x$v" = xa],
+      [AC_MSG_RESULT([yes])
+       AC_SUBST([GNU_TAR], [$micro_benchmark_tar])],
+      [test "x$micro_benchmark_enable_coverage" != xauto],
+      [AC_MSG_RESULT([no])
+       AC_MSG_ERROR([$micro_benchmark_tar --transform does not work as needed])],
+      [micro_benchmark_enable_coverage=no
+       AC_MSG_RESULT([no])
+      ])
+    rm -f tartest tartest.tar.gz
+   ])
+
+  AS_IF([test "x$micro_benchmark_enable_coverage" != xno],
    [AC_REQUIRE([AC_PROG_LN_S])
     AC_CHECK_PROGS([READLINK], [readlink], [not-found])
     AS_IF([test "x$READLINK" = "xnot-found"],
-     [AC_MSG_ERROR([readlink needed for coverage targets])],
+     [AC_MSG_RESULT([no])
+      AC_MSG_ERROR([readlink needed for coverage targets])],
      [AC_MSG_CHECKING([if $READLINK -f is usable])
       touch mbtest.a
       $LN_S mbtest.a mbtest.b
@@ -88,14 +138,16 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_COVERAGE],
       rm mbtest.a mbtest.b
       AS_IF([test "x$v" = x],
        [AS_IF([test "x$micro_benchmark_enable_coverage" != xauto],
-         [AC_MSG_FAILURE([$READLINK -f does not work])],
+         [AC_MSG_RESULT([no])
+          AC_MSG_ERROR([$READLINK -f does not work])],
          [AC_MSG_RESULT([no])
           micro_benchmark_enable_coverage=no])],
        [f=`basename $v`
         AS_IF([test "x$f" = "xmbtest.a"],
           [AC_MSG_RESULT([yes])],
           [test "x$micro_benchmark_enable_coverage" != xauto],
-          [AC_MSG_FAILURE([$READLINK -f does not follow links])],
+          [AC_MSG_RESULT([no])
+           AC_MSG_ERROR([$READLINK -f does not follow links])],
           [AC_MSG_RESULT([no])
            micro_benchmark_enable_coverage=no
           ])
@@ -127,7 +179,8 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_COVERAGE],
          [test "x$micro_benchmark_enable_coverage" = xauto],
          [AC_MSG_RESULT([no])
           micro_benchmark_enable_coverage=no],
-         [AC_MSG_FAILURE([$LLVM_COV does not support the needed options])])
+         [AC_MSG_RESULT([no])
+          AC_MSG_ERROR([$LLVM_COV does not support the needed options])])
        ])
      ])
    ])
@@ -145,7 +198,8 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_COVERAGE],
      [AS_IF([test "x$micro_benchmark_enable_coverage" = xauto],
        [AC_MSG_RESULT([no])
         micro_benchmark_enable_coverage=no],
-       [AC_MSG_FAILURE([Coverage flags break C++ compilation and/or linkage])])
+       [AC_MSG_RESULT([no])
+        AC_MSG_ERROR([Coverage flags break C++ compilation and/or linkage])])
      ])
     LIBS=$oldLIBS
     CFLAGS=$oldCFLAGS
@@ -198,7 +252,8 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_CXX],
    [AX_CXX_COMPILE_STDCXX([14], [], [optional])
     AS_IF([test "x$HAVE_CXX14" = x0],
      [AS_IF([test "x$micro_benchmark_enable_cxx" != xcheck],
-       [AC_MSG_ERROR([C++14 compiler not found])],
+       [AC_MSG_RESULT([no])
+        AC_MSG_ERROR([C++14 compiler not found])],
        [micro_benchmark_enable_cxx=no])])
 
     AC_LANG_PUSH([C++])
@@ -259,7 +314,8 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_GUILE],
       GUILE_SCM_BASE=`echo $GUILE_SITE | $SED -e "s,^$GUILE_DATAROOTDIR/,,"`
       AS_IF([test "x$GUILE_SCM_BASE" = x],
        [AS_IF([test "x$micro_benchmark_enable_guile" != xcheck],
-         [AC_MSG_FAILURE([Empty site subdirectory])],
+         [AC_MSG_RESULT([no])
+          AC_MSG_ERROR([Empty site subdirectory])],
          [AC_MSG_RESULT([empty])
           micro_benchmark_enable_guile=no])],
        [AC_MSG_RESULT([$GUILE_SCM_BASE])])
@@ -273,7 +329,8 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_GUILE],
       GUILE_GO_BASE=`echo $GUILE_SITE_CCACHE | $SED -e "s,^$GUILE_LIBDIR/,,"`
       AS_IF([test "x$GUILE_GO_BASE" = x],
        [AS_IF([test "x$micro_benchmark_enable_guile" != xcheck],
-         [AC_MSG_FAILURE([Empty site-ccache subdirectory])],
+         [AC_MSG_RESULT([no])
+          AC_MSG_ERROR([Empty site-ccache subdirectory])],
          [AC_MSG_RESULT([empty])
           micro_benchmark_enable_guile=no])],
        [AC_MSG_RESULT([$GUILE_GO_BASE])])
@@ -283,7 +340,8 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_GUILE],
       GUILE_EXT_BASE=`echo $GUILE_EXTENSION | $SED -e "s,^$GUILE_LIBDIR/,,"`
       AS_IF([test "x$GUILE_GO_BASE" = x],
        [AS_IF([test "x$micro_benchmark_enable_guile" != xcheck],
-         [AC_MSG_FAILURE([Empty extension subdirectory])],
+         [AC_MSG_RESULT([no])
+          AC_MSG_ERROR([Empty extension subdirectory])],
          [AC_MSG_RESULT([empty])
           micro_benchmark_enable_guile=no])],
        [AC_MSG_RESULT([$GUILE_EXT_BASE])])

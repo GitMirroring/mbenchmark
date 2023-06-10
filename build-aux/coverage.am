@@ -77,7 +77,7 @@ COVERAGE_SOURCE_FILES = `$(COVERAGE_SOURCE_FILES_CMD) | sort -u`
 	  fi; \
 	  v=`find * -name '*.gcov*'`; \
 	  test -n "$$v" || { echo "No files generated!"; exit 1; }; \
-	  tar chzf '$@-t' \
+	  $(GNU_TAR) czf '$@-t' \
 	    --transform='s,$@.log,coverage.log,' \
 	    --transform='s,^\^#,,g' \
 	    --transform='s,\([^#]*\)#,\1/,g' \
