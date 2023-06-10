@@ -34,94 +34,100 @@
              (guix build-system gnu)
              (guix gexp)
              (guix git-download)
-             ((guix licenses) #:prefix license:)
+             ((guix licenses)
+              #:prefix license:)
              (guix packages))
 
 (package
- (name "mbenchmark")
- (version "0.0")
- (source
-  (origin
-   (method git-fetch)
-   (uri (git-reference
-          (url "https://git.savannah.nongnu.org/git/mbenchmark.git")
-          (commit "master")))
-   (file-name (git-file-name name version))
-   (sha256
-    (base32 "0000000000000000000000000000000000000000000000000000"))))
- (arguments
-  (list
-   #:configure-flags
-   #~(list "--enable-coverage=auto")
-   #:make-flags
-   #~(list (string-append "MB_MAINTAINER_ID=" #$(getenv "MB_MAINTAINER_ID")))
-   #:phases
-   #~(modify-phases %standard-phases
-       (add-after 'unpack 'add-external-sources
-         (lambda* (#:key inputs #:allow-other-keys)
-           (let ((guix-src (assoc-ref inputs "guix-src"))
-                 (gnulib-src (assoc-ref inputs "gnulib-src")))
-             (format #t "Copying test-driver.scm from ~a~%" guix-src)
-             (copy-file (string-append guix-src "/build-aux/test-driver.scm")
-                        "build-aux/test-driver.scm")
-             (format #t "Copying gitlog-to-changelog from ~a~%" gnulib-src)
-             (copy-file (string-append gnulib-src "/build-aux/gitlog-to-changelog")
-                        "build-aux/gitlog-to-changelog"))))
-       (add-after 'bootstrap 'gen-ChangeLog
-         (lambda _
-           ;; TODO: Retrieve git history, not only the checkout, and
-           ;; make reproducible the ChangeLog generation.
-           (call-with-output-file "ChangeLog"
-             (lambda (p)
-               (format p "doc/mbenchmark.info~%")
-               (for-each (lambda (f)
-                           (format p "~a~%" f))
-                         (find-files "."))))))
-       (add-after 'check 'make-dist
-         (lambda _
-           ;; TODO: Distcheck needs patch-source-shebangs again
-           ;; TODO: Unpatch files
-           (invoke "make" "dist")))
-       (add-after 'install 'install-html
-         (lambda _
-           (invoke "make" "install-html")
-           (invoke "make" "doc/web-manual.tar.gz")))
-       (add-after 'install-html 'install-dist
-         (lambda* (#:key outputs #:allow-other-keys)
-           (let ((dist (assoc-ref outputs "dist"))
-                 (tarball (string-append "mbenchmark-" #$version ".tar.gz")))
-             (install-file "doc/web-manual.tar.gz" dist)
-             (install-file tarball dist)
-             (when (file-exists? "build-aux/mbenchmark-gcov.tar.gz")
-               (install-file "build-aux/mbenchmark-gcov.tar.gz" dist))))))))
- (build-system gnu-build-system)
- (outputs '("out" "dist"))
- (inputs `(("gettext" ,gettext-minimal)
-           ("guile" ,guile-3.0-latest)))
- (native-inputs `(("autoconf" , autoconf)
-                  ("autoconf-archive" , autoconf-archive)
-                  ("automake" ,automake)
-                  ("glibc-locale" ,glibc-locales)
-                  ("git" ,git)
-                  ("libtool" ,libtool)
-                  ("pkg-config" ,pkg-config)
-                  ("texinfo" ,texinfo)
-                  ("texi2html" ,texi2html)
-                  ("texlive" ,texlive)
-                  ;; For indent-code.sh
-                  ("indent" ,indent)
-                  ;; For test-driver.scm
-                  ("guix-src" ,(package-source guix))
-                  ;; For gitlog-to-changelog
-                  ("perl" ,perl)
-                  ("gnulib-src" ,(package-source gnulib))))
- (home-page "https://download.savannah.nongnu.org/releases/mbenchmark/")
- (synopsis "Library to measure the performance of code fragments")
- (description "\
-MicroBenchmark is a library implemented in C99--with bindings for
+  (name "mbenchmark")
+  (version "0.0")
+  (source (origin
+            (method git-fetch)
+            (uri (git-reference
+                  (url "https://git.savannah.nongnu.org/git/mbenchmark.git")
+                  (commit "master")))
+            (file-name (git-file-name name version))
+            (sha256
+             (base32
+              "0000000000000000000000000000000000000000000000000000"))))
+  (arguments
+   (list #:configure-flags #~(list "--enable-coverage=auto")
+         #:make-flags #~(list (string-append "MB_MAINTAINER_ID="
+                                             #$(getenv "MB_MAINTAINER_ID")))
+         #:phases #~(modify-phases %standard-phases
+                      (add-after 'unpack 'add-external-sources
+                        (lambda* (#:key inputs #:allow-other-keys)
+                          (let ((guix-src (assoc-ref inputs "guix-src"))
+                                (gnulib-src (assoc-ref inputs "gnulib-src")))
+                            (format #t "Copying test-driver.scm from ~a~%"
+                                    guix-src)
+                            (copy-file (string-append guix-src
+                                        "/build-aux/test-driver.scm")
+                                       "build-aux/test-driver.scm")
+                            (format #t "Copying gitlog-to-changelog from ~a~%"
+                                    gnulib-src)
+                            (copy-file (string-append gnulib-src
+                                        "/build-aux/gitlog-to-changelog")
+                                       "build-aux/gitlog-to-changelog"))))
+                      (add-after 'bootstrap 'gen-ChangeLog
+                        (lambda _
+                          ;; TODO: Retrieve git history, not only the
+                          ;; checkout, and make reproducible the
+                          ;; ChangeLog generation.
+                          (call-with-output-file "ChangeLog"
+                            (lambda (p)
+                              (format p "doc/mbenchmark.info~%")
+                              (for-each (lambda (f)
+                                          (format p "~a~%" f))
+                                        (find-files "."))))))
+                      (add-after 'check 'make-dist
+                        (lambda _
+                          ;; TODO: Distcheck needs patch-source-shebangs again
+                          ;; TODO: Unpatch files
+                          (invoke "make" "dist")))
+                      (add-after 'install 'install-html
+                        (lambda _
+                          (invoke "make" "install-html")
+                          (invoke "make" "doc/web-manual.tar.gz")))
+                      (add-after 'install-html 'install-dist
+                        (lambda* (#:key outputs #:allow-other-keys)
+                          (let ((dist (assoc-ref outputs "dist"))
+                                (tarball (string-append "mbenchmark-"
+                                                        #$version ".tar.gz")))
+                            (install-file "doc/web-manual.tar.gz" dist)
+                            (install-file tarball dist)
+                            (when (file-exists?
+                                   "build-aux/mbenchmark-gcov.tar.gz")
+                              (install-file "build-aux/mbenchmark-gcov.tar.gz"
+                               dist))))))))
+  (build-system gnu-build-system)
+  (outputs '("out" "dist"))
+  (inputs `(("gettext" ,gettext-minimal)
+            ("guile" ,guile-3.0-latest)))
+  (native-inputs `(("autoconf" ,autoconf)
+                   ("autoconf-archive" ,autoconf-archive)
+                   ("automake" ,automake)
+                   ("glibc-locale" ,glibc-locales)
+                   ("git" ,git)
+                   ("libtool" ,libtool)
+                   ("pkg-config" ,pkg-config)
+                   ("texinfo" ,texinfo)
+                   ("texi2html" ,texi2html)
+                   ("texlive" ,texlive)
+                   ;; For indent-code.sh
+                   ("indent" ,indent)
+                   ;; For test-driver.scm
+                   ("guix-src" ,(package-source guix))
+                   ;; For gitlog-to-changelog
+                   ("perl" ,perl)
+                   ("gnulib-src" ,(package-source gnulib))))
+  (home-page "https://download.savannah.nongnu.org/releases/mbenchmark/")
+  (synopsis "Library to measure the performance of code fragments")
+  (description
+   "MicroBenchmark is a library implemented in C99--with bindings for
 other programming languages: currently C++ and GNU Guile
 Scheme--designed to measure the performance of code fragments.  The
 comparison of these kind of measurements between different
 implementations and/or environments is usually called micro benchmark,
 hence the library name.")
- (license (list license:lgpl3+ license:fdl1.3+)))
+  (license (list license:lgpl3+ license:fdl1.3+)))

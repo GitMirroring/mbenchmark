@@ -19,34 +19,35 @@
 ;; <http://www.gnu.org/licenses/>.
 
 (use-modules (guix build-system gnu)
-             ((guix licenses) #:prefix license:)
+             ((guix licenses)
+              #:prefix license:)
              (guix download)
              (guix packages)
              (gnu packages gettext)
              (gnu packages guile)
              (gnu packages pkg-config))
 
-(package
-  (name "mbenchmark")
-  (version "0.0")
-  (source
-    (origin
-      (method url-fetch)
-      (uri (string-append "https://download.savannah.nongnu.org/releases/"
-                          name "/" name "-" version ".tar.gz"))
-      (sha256
-       (base32 "0000000000000000000000000000000000000000000000000000"))))
-  (build-system gnu-build-system)
-  (inputs `(("gettext" ,gettext-minimal)
-            ("guile" ,guile-3.0-latest)))
-  (native-inputs `(("pkg-config" ,pkg-config)))
-  (home-page "https://www.nongnu.org/mbenchmark/")
-  (synopsis "Library to measure the performance of code fragments")
-  (description "\
-MicroBenchmark is a library implemented in C99--with bindings for
+(let ((base-url "https://download.savannah.nongnu.org/releases/mbenchmark"))
+  (package
+    (name "mbenchmark")
+    (version "0.0")
+    (source (origin
+              (method url-fetch)
+              (uri (string-append base-url name "-" version ".tar.gz"))
+              (sha256
+               (base32
+                "0000000000000000000000000000000000000000000000000000"))))
+    (build-system gnu-build-system)
+    (inputs `(("gettext" ,gettext-minimal)
+              ("guile" ,guile-3.0-latest)))
+    (native-inputs `(("pkg-config" ,pkg-config)))
+    (home-page "https://www.nongnu.org/mbenchmark/")
+    (synopsis "Library to measure the performance of code fragments")
+    (description
+     "MicroBenchmark is a library implemented in C99--with bindings for
 other programming languages: currently C++ and GNU Guile
 Scheme--designed to measure the performance of code fragments.  The
 comparison of these kind of measurements between different
 implementations and/or environments is usually called micro benchmark,
 hence the library name.")
-  (license (list license:lgpl3+ license:fdl1.3+)))
+    (license (list license:lgpl3+ license:fdl1.3+))))
