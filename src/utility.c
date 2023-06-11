@@ -24,6 +24,7 @@
 
 #include "mbenchmark/utility.h"
 #include "internal/suite.h"
+#include "internal/utility/intl.h"
 #include "internal/utility/log.h"
 
 #include <stdlib.h>
@@ -65,6 +66,9 @@ MICRO_BENCHMARK_CONSTRUCTOR (101) /* *INDENT-ON* */
 void
 micro_benchmark_init (void)
 {
+#if ENABLE_NLS
+  bindtextdomain (PACKAGE, LOCALEDIR);
+#endif
   micro_benchmark_log_set_output (NULL);
   const char *level = getenv ("MICRO_BENCHMARK_LOG_LEVEL");
   if (level)

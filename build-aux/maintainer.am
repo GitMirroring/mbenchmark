@@ -20,7 +20,12 @@
 #
 AM_CFLAGS = -Wall -Wextra
 AM_CXXFLAGS = -Wall -Wextra
-AM_CPPFLAGS = -I$(builddir)/include -I$(srcdir)/include
+AM_CPPFLAGS = \
+	-I$(builddir)/include \
+	-I$(srcdir)/include \
+	-DLOCALEDIR="\"$(localedir)\"" \
+	$(END)
+
 AM_LDFLAGS =
 
 BUILT_SOURCES = %D%/test-driver.scm %D%/gitlog-to-changelog

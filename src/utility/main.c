@@ -254,6 +254,10 @@ parse_args (int argc, char **argv)
 int
 micro_benchmark_main (int argc, char **argv)
 {
+#if ENABLE_NLS
+  setlocale (LC_ALL, "");
+#endif
+
   assert (argc > 0);
   assert (argv);
   parsed_args args = parse_args (argc, argv);
