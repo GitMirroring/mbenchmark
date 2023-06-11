@@ -29,7 +29,6 @@
 #include <initializer_list>
 #include <memory>
 #include <vector>
-#include <type_traits>
 #include <utility>
 
 namespace micro_benchmark
@@ -70,31 +69,16 @@ namespace micro_benchmark
 
       virtual void run_set_up (state const& state) noexcept = 0;
       virtual void run_tear_down (state const& state) noexcept = 0;
-      virtual void run_test (state const& state) const noexcept = 0;
+      virtual void run_test (state const& state) noexcept = 0;
     };
 
-    /* TODO: Directed-test.  */
-    template <typename Test, typename SetUp, typename TearDown>
-    class test_data final : public detail::test_base
+    template <typename SetUp, typename TearDown,
+              typename SetUpData = test_set_up_ret_t<SetUp>>
+    class test_data_common : public test_base
     {
-
-      Test test;
       SetUp set_up;
       TearDown tear_down;
-      using SetUpRet =
-        decltype (detail::as_ref<SetUp> () (detail::as_cref<state> ()));
-      using SetUpData = detail::value_type<SetUpRet>;
       SetUpData data;
-
-    public:
-      explicit test_data (Test t, SetUp s, TearDown td)
-        : test (std::move (t)),
-          set_up (std::move (s)),
-          tear_down (std::move (td)),
-          data ()
-      { }
-
-      ~test_data () final = default;
 
       void
       run_set_up (state const& state) noexcept final
@@ -108,12 +92,152 @@ namespace micro_benchmark
         tear_down (state, data);
       }
 
+    protected:
+      test_data_common () = delete;
+      ~test_data_common () override = default;
+
+      template <typename SU, typename TDU>
+      explicit test_data_common (SU&& s, TDU&& td)
+        : set_up (std::forward<SU> (s)),
+          tear_down (std::forward<TDU> (td)),
+          data ()
+      { }
+
+      SetUpData const&
+      get_data () const
+      {
+        return data;
+      }
+    };
+
+    template <typename SetUp, typename TearDown>
+    class test_data_common<SetUp, TearDown, void> : public test_base
+    {
+      SetUp set_up;
+      TearDown tear_down;
+
       void
-      run_test (state const& state) const noexcept final
+      run_set_up (state const& state) noexcept final
+      {
+        set_up (state);
+      }
+
+      void
+      run_tear_down (state const& state) noexcept final
+      {
+        tear_down (state);
+      }
+
+    protected:
+      test_data_common () = delete;
+      ~test_data_common () override = default;
+
+      template <typename SU, typename TDU>
+      explicit test_data_common (SU&& s, TDU&& td)
+        : set_up (std::forward<SU> (s)),
+          tear_down (std::forward<TDU> (td))
+      { }
+    };
+
+    template <typename Test, typename SetUp, typename TearDown,
+              typename = test_set_up_ret_t<SetUp>,
+              bool is_auto = is_auto_test<Test, SetUp>::value>
+    class test_data;
+
+    template <typename Test, typename SetUp, typename TearDown,
+              typename SetUpRet>
+    class test_data<Test, SetUp, TearDown, SetUpRet, false> final
+      : public test_data_common<SetUp, TearDown>
+    {
+      using base = test_data_common<SetUp, TearDown>;
+      Test test;
+
+      void
+      run_test (state const& state) noexcept final
+      {
+        test (state, this->get_data ());
+      }
+
+    public:
+      template <typename TU, typename SU, typename TDU>
+      explicit test_data (TU&& t, SU&& s, TDU&& td)
+        : base (std::forward<SU> (s), std::forward<TDU> (td)),
+          test (std::forward<TU> (t))
+      { }
+
+      ~test_data () final = default;
+    };
+
+    template <typename Test, typename SetUp, typename TearDown>
+    class test_data<Test, SetUp, TearDown, void, false> final
+      : public test_data_common<SetUp, TearDown>
+    {
+      using base = test_data_common<SetUp, TearDown>;
+      Test test;
+
+      void
+      run_test (state const& state) noexcept final
+      {
+        test (state);
+      }
+
+    public:
+      template <typename TU, typename SU, typename TDU>
+      explicit test_data (TU&& t, SU&& s, TDU&& td)
+        : base (std::forward<SU> (s), std::forward<TDU> (td)),
+          test (std::forward<TU> (t))
+      { }
+
+      ~test_data () final = default;
+    };
+
+    template <typename Test, typename SetUp, typename TearDown,
+              typename SetUpData>
+    class test_data<Test, SetUp, TearDown, SetUpData, true> final
+      : public test_data_common<SetUp, TearDown>
+    {
+      using base = test_data_common<SetUp, TearDown>;
+      Test test;
+
+      void
+      run_test (state const& state) noexcept final
       {
         while (state.keep_running ())
-          test (data);
+          test (this->get_data ());
       }
+
+    public:
+      template <typename TU, typename SU, typename TDU>
+      explicit test_data (TU&& t, SU&& s, TDU&& td)
+        : base (std::forward<SU> (s), std::forward<TDU> (td)),
+          test (std::forward<TU> (t))
+      { }
+
+      ~test_data () final = default;
+    };
+
+    template <typename Test, typename SetUp, typename TearDown>
+    class test_data<Test, SetUp, TearDown, void, true> final
+      : public test_data_common<SetUp, TearDown>
+    {
+      using base = test_data_common<SetUp, TearDown>;
+      Test test;
+
+      void
+      run_test (state const& state) noexcept final
+      {
+        while (state.keep_running ())
+          test ();
+      }
+
+    public:
+      template <typename TU, typename SU, typename TDU>
+      explicit test_data (TU&& t, SU&& s, TDU&& td)
+        : base (std::forward<SU> (s), std::forward<TDU> (td)),
+          test (std::forward<TU> (t))
+      { }
+
+      ~test_data () final = default;
     };
 
     template <typename T>

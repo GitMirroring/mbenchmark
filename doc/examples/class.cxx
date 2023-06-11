@@ -27,69 +27,95 @@
 #include <iostream>
 #include <thread>
 
-class test_functor
+/* TODO: Separate examples.  */
+namespace micro_benchmark_test
 {
-  using ms = std::chrono::milliseconds;
-public:
-  static void
-  constraints (micro_benchmark::test_case& test)
+  // Common base without state
+  class functor_base
   {
-    test.add_dimension ({100, 200, 300});
-  }
+  protected:
+    using ms = std::chrono::milliseconds;
 
-  ms
-  set_up (micro_benchmark::state const& v) const
+  public:
+    static void
+    constraints (micro_benchmark::test_case& test)
+    { test.add_dimension ({100, 200, 300}); }
+
+    ms
+    set_up (micro_benchmark::state const& v) const
+    { return ms{v.sizes ().front ()}; }
+
+    void
+    tear_down (micro_benchmark::state const&, ms const& s) const
+    { std::cout << "Tear down test with " << s.count () << "ms\n"; }
+  };
+
+  // Common base with state
+  class void_base
   {
-    auto sizes = v.sizes ();
-    return ms{sizes.front ()};
-  }
+  protected:
+    using ms = std::chrono::milliseconds;
+    ms value = ms{1000};
 
-  void
-  tear_down (micro_benchmark::state const&, ms const& s) const
+  public:
+    static void
+    constraints (micro_benchmark::test_case& test)
+    { test.add_dimension ({100, 200, 300}); }
+
+    void
+    set_up (micro_benchmark::state const& v)
+    { value = ms{v.sizes ().front ()}; }
+
+    void
+    tear_down (micro_benchmark::state const&)
+    { std::cout << "Tear down test with " << value.count () << "ms\n"; }
+  };
+
+  // Automatic test, object without state.
+  struct auto_functor : functor_base
   {
-    std::cout << "Tear down test with " << s.count () << "ms\n";
-  }
+    void
+    operator() (ms t) const
+    { std::this_thread::sleep_for (t); }
 
-  void
-  operator() (ms t) const
+  };
+
+  // Automatic test, object with state.
+  struct auto_void : void_base
   {
-    std::this_thread::sleep_for (t);
-  }
-} fun;
+    void
+    operator() () const
+    { std::this_thread::sleep_for (value); }
+  };
 
-auto rfunctor = micro_benchmark::register_class("functor", fun);
 
-class test_void
-{
-  using ms = std::chrono::milliseconds;
-  ms value = ms{1000};
-public:
-  static void
-  constraints (micro_benchmark::test_case& test)
+  // Directed test, object without state.
+  struct test_functor : functor_base
   {
-    test.add_dimension ({100, 200, 300});
-  }
+    void
+    operator() (micro_benchmark::state const&, ms t) const
+    { std::this_thread::sleep_for (t); }
+  };
 
-  void
-  set_up (micro_benchmark::state const& v)
+  // Directed test, object with state.
+  struct test_void : void_base
   {
-    auto sizes = v.sizes ();
-    value = ms{sizes.front ()};
-  }
+    void
+    operator() (micro_benchmark::state const&) const
+    { std::this_thread::sleep_for (value); }
+  };
 
-  void
-  tear_down (micro_benchmark::state const&)
-  {
-    std::cout << "Tear down test with " << value.count () << "ms\n";
-  }
+  // Declare test objects
+  constexpr auto_functor auto_fun{};
+  constexpr test_functor test_fun{};
+  constexpr auto_void auto_void{};
+  constexpr test_void test_void{};
 
-  void
-  operator() () const
-  {
-    std::this_thread::sleep_for (value);
-  }
-} object;
-
-auto rvoid = micro_benchmark::register_class("void", object);
+  // Register tests.
+  auto afunctor = micro_benchmark::register_class("auto-functor", auto_fun);
+  auto dfunctor = micro_benchmark::register_class("directed-functor", test_fun);
+  auto avoid = micro_benchmark::register_class("auto-object", auto_void);
+  auto dvoid = micro_benchmark::register_class("directed-object", test_void);
+}
 
 MICRO_BENCHMARK_MAIN ();

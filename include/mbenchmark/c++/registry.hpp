@@ -69,6 +69,7 @@ namespace micro_benchmark
       using micro_benchmark::detail::has_tear_down;
       using micro_benchmark::detail::set_up_ret_t;
       using micro_benchmark::detail::value_type;
+      using micro_benchmark::detail::is_auto_class;
 
       // Register entry
       struct entry
@@ -190,7 +191,11 @@ namespace micro_benchmark
       struct tear_down_maker<T, true, false> : non_void_tear_down_maker
       { };
 
-      struct void_test_maker
+      template<bool is_auto>
+      struct void_test_maker;
+
+      template<>
+      struct void_test_maker<true>
       {
         template <typename T>
         constexpr auto
@@ -204,7 +209,26 @@ namespace micro_benchmark
         }
       };
 
-      struct non_void_test_maker
+      template<>
+      struct void_test_maker<false>
+      {
+        template <typename T>
+        constexpr auto
+        operator() (T&&) const
+        {
+          return [] (state const& s, auto&& ptr)
+          {
+            assert (ptr);
+            (*ptr) (s);
+          };
+        }
+      };
+
+      template<bool is_auto>
+      struct non_void_test_maker;
+
+      template<>
+      struct non_void_test_maker<true>
       {
         template <typename T>
         constexpr auto
@@ -220,12 +244,31 @@ namespace micro_benchmark
         }
       };
 
-      template <typename T, bool = std::is_same<set_up_ret_t<T>, void>::value>
-      struct test_maker : non_void_test_maker
+      template<>
+      struct non_void_test_maker<false>
+      {
+        template <typename T>
+        constexpr auto
+        operator() (T&&) const
+        {
+          return [] (state const& s, auto&& t)
+          {
+            auto ptr = std::get<0> (t);
+            auto& data = std::get<1> (t);
+            assert (ptr);
+            (*ptr) (s, data);
+          };
+        }
+      };
+
+      template <typename T,
+                bool is_auto = is_auto_class<T>::value,
+                bool = std::is_same<set_up_ret_t<T>, void>::value>
+      struct test_maker : non_void_test_maker<is_auto>
       { };
 
-      template <typename T>
-      struct test_maker<T, true> : void_test_maker
+      template <typename T, bool is_auto>
+      struct test_maker<T, is_auto, true> : void_test_maker<is_auto>
       { };
 
       template <typename T, typename = void>

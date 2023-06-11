@@ -9,7 +9,7 @@ Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
 
 Please send MicroBenchmark bug reports to <bug-mbenchmark@nongnu.org>.
 
-* TODO Version 0.1 [0/5]
+* TODO Version 0.1 [1/5]
 ** TODO Project hosting [33%]
    - [X] Git repository
    - [-] Bug reports
@@ -50,11 +50,11 @@ Please send MicroBenchmark bug reports to <bug-mbenchmark@nongnu.org>.
      - [ ] Custom Statistics
    - [X] Code Coverage Generation
 
-** TODO C++ Library [83%]
+** DONE C++ Library [100%]
    - [X] Suite
-   - [-] Test Case
+   - [X] Test Case
      - [X] Auto Test Case
-     - [ ] Directed Test Case
+     - [X] Directed Test Case
    - [X] Test Case Constraints
    - [X] Report
      - [X] Report Access

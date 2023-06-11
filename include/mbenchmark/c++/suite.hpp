@@ -85,7 +85,7 @@ namespace micro_benchmark
   public:
     template<typename StringLike>
     explicit
-    suite (StringLike name)
+    suite (StringLike const& name)
       : impl (std::make_shared<detail::c_suite> (name.c_str ()))
     { }
 
@@ -166,6 +166,22 @@ namespace micro_benchmark
       constexpr reg do_it{};
       return do_it (f, std::forward<Test> (t));
     }
+
+    template <typename StringLike, typename Test>
+    test_case
+    register_class (StringLike const& name, Test&& t)
+    {
+      auto f = [name, this] (auto&& t, auto&& s, auto&& td)
+      {
+        return this->register_test (name.c_str (), std::forward<decltype(t)> (t),
+                                    std::forward<decltype(s)> (s),
+                                    std::forward<decltype(td)> (td));
+      };
+      using reg = typename detail::class_register<Test>;
+      constexpr reg do_it{};
+      return do_it (f, std::forward<Test> (t));
+    }
+
 
     char const* name () const;
     report stored_report () const;
