@@ -58,8 +58,8 @@ typedef struct micro_benchmark_meter_data
  * \param data Instance data pointer.
  * \param extra_data Extra data provided to the initialization.
  */
-typedef void (*micro_benchmark_meter_init_fun_) (micro_benchmark_meter_data *,
-                                                 const void *);
+typedef void (*micro_benchmark_meter_init_fun) (micro_benchmark_meter_data *,
+                                                const void *);
 
 /**
  * Release the internal data of the meter.
@@ -67,33 +67,33 @@ typedef void (*micro_benchmark_meter_init_fun_) (micro_benchmark_meter_data *,
  * \param data Instance data pointer.
  */
 typedef void
-  (*micro_benchmark_meter_cleanup_fun_) (const micro_benchmark_meter_data *);
+  (*micro_benchmark_meter_cleanup_fun) (const micro_benchmark_meter_data *);
 
 /**
  * Start the measuring process.
  *
  * \param ptr Instance pointer.
  */
-typedef void (*micro_benchmark_meter_start_fun_) (void *);
+typedef void (*micro_benchmark_meter_start_fun) (void *);
 
 /**
  * Stop the measuring process.
  * \param ptr Instance pointer.
  */
-typedef void (*micro_benchmark_meter_stop_fun_) (void *);
+typedef void (*micro_benchmark_meter_stop_fun) (void *);
 
 /**
  * Restart the measuring process.
  * \param ptr Instance pointer.
  */
-typedef void (*micro_benchmark_meter_restart_fun_) (void *);
+typedef void (*micro_benchmark_meter_restart_fun) (void *);
 
 /**
  * Retrieve the measured data.
  * \param ptr Instance pointer.
  */
 typedef micro_benchmark_stats_meter_sample
-  (*micro_benchmark_meter_get_sample_fun_) (void *);
+  (*micro_benchmark_meter_get_sample_fun) (void *);
 
 /** Definition of a generic measure device.  */
 typedef struct micro_benchmark_meter_definition
@@ -101,17 +101,17 @@ typedef struct micro_benchmark_meter_definition
   /** Instance data.  */
   micro_benchmark_meter_data data;
 
-  micro_benchmark_meter_init_fun_ init;
+  micro_benchmark_meter_init_fun init;
 
-  micro_benchmark_meter_cleanup_fun_ cleanup;
+  micro_benchmark_meter_cleanup_fun cleanup;
 
-  micro_benchmark_meter_start_fun_ start;
+  micro_benchmark_meter_start_fun start;
 
-  micro_benchmark_meter_stop_fun_ stop;
+  micro_benchmark_meter_stop_fun stop;
 
-  micro_benchmark_meter_restart_fun_ restart;
+  micro_benchmark_meter_restart_fun restart;
 
-  micro_benchmark_meter_get_sample_fun_ get_sample;
+  micro_benchmark_meter_get_sample_fun get_sample;
 
 } micro_benchmark_meter_definition;
 

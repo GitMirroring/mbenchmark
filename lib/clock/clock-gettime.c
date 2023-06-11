@@ -182,12 +182,12 @@ mb_chrono_get_sample (data *d)
 const impl mbchrono_clock_gettime_tmpl_ = {
   {NULL, MICRO_BENCHMARK_SUBMODULE "-template", MICRO_BENCHMARK_SAMPLE_TIME,
    {}, {}},
-  (micro_benchmark_meter_init_fun_) mb_chrono_init,
+  (micro_benchmark_meter_init_fun) mb_chrono_init,
   mb_chrono_cleanup,
-  (micro_benchmark_meter_start_fun_) mb_chrono_start,
-  (micro_benchmark_meter_stop_fun_) mb_chrono_stop,
-  (micro_benchmark_meter_restart_fun_) mb_chrono_restart,
-  (micro_benchmark_meter_get_sample_fun_) mb_chrono_get_sample,
+  (micro_benchmark_meter_start_fun) mb_chrono_start,
+  (micro_benchmark_meter_stop_fun) mb_chrono_stop,
+  (micro_benchmark_meter_restart_fun) mb_chrono_restart,
+  (micro_benchmark_meter_get_sample_fun) mb_chrono_get_sample,
 };
 
 micro_benchmark_timer

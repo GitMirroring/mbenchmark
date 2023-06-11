@@ -201,13 +201,13 @@ mb_timer_elapsed (data *d)
 const impl mbtimer_chrono_adapter_tmpl_ = {
   {NULL, MICRO_BENCHMARK_SUBMODULE "-template",
    MICRO_BENCHMARK_DEFAULT_CHRONO_ADAPTER_TYPE, {}},
-  (micro_benchmark_timer_init_fun_) mb_timer_init,
+  (micro_benchmark_timer_init_fun) mb_timer_init,
   mb_timer_cleanup,
-  (micro_benchmark_timer_start_fun_) mb_timer_start,
-  (micro_benchmark_timer_stop_fun_) mb_timer_stop,
-  (micro_benchmark_timer_restart_fun_) mb_timer_restart,
-  (micro_benchmark_timer_running_fun_) mb_timer_is_running,
-  (micro_benchmark_timer_elapsed_fun_) mb_timer_elapsed
+  (micro_benchmark_timer_start_fun) mb_timer_start,
+  (micro_benchmark_timer_stop_fun) mb_timer_stop,
+  (micro_benchmark_timer_restart_fun) mb_timer_restart,
+  (micro_benchmark_timer_running_fun) mb_timer_is_running,
+  (micro_benchmark_timer_elapsed_fun) mb_timer_elapsed
 };
 
 micro_benchmark_timer

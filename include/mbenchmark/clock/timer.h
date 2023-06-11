@@ -54,9 +54,9 @@ typedef struct micro_benchmark_timer_data
  * \param type Type of the clock
  * \param extra Extra data provided to the constructor.
  */
-typedef void (*micro_benchmark_timer_init_fun_) (micro_benchmark_timer_data *,
-                                                 micro_benchmark_clock_type,
-                                                 const void *);
+typedef void (*micro_benchmark_timer_init_fun) (micro_benchmark_timer_data *,
+                                                micro_benchmark_clock_type,
+                                                const void *);
 
 /**
  * Release the internal data of the meter.
@@ -64,7 +64,7 @@ typedef void (*micro_benchmark_timer_init_fun_) (micro_benchmark_timer_data *,
  * \param data this pointer.
  */
 typedef void
-  (*micro_benchmark_timer_cleanup_fun_) (const micro_benchmark_timer_data *);
+  (*micro_benchmark_timer_cleanup_fun) (const micro_benchmark_timer_data *);
 
 /**
  * Start the timer.
@@ -72,27 +72,27 @@ typedef void
  * \param ptr Pointer stored on data.
  * \param deadline Total amount of time to be running.
  */
-typedef void (*micro_benchmark_timer_start_fun_) (void *,
-                                                  micro_benchmark_clock_time);
+typedef void (*micro_benchmark_timer_start_fun) (void *,
+                                                 micro_benchmark_clock_time);
 
 /**
  * Stop the timer.
  * \param ptr Pointer stored on data.
  */
-typedef void (*micro_benchmark_timer_stop_fun_) (void *);
+typedef void (*micro_benchmark_timer_stop_fun) (void *);
 
 /**
  * Restarts the timer from the .
  * \param ptr Pointer stored on data.
  */
-typedef void (*micro_benchmark_timer_restart_fun_) (void *);
+typedef void (*micro_benchmark_timer_restart_fun) (void *);
 
 /**
  * Check if the timer has expired.
  * \param ptr Pointer stored on data.
  * \return true if the timer has not expired yet.
  */
-typedef bool (*micro_benchmark_timer_running_fun_) (void *);
+typedef bool (*micro_benchmark_timer_running_fun) (void *);
 
   /**
    * Total time elapsed.
@@ -100,7 +100,7 @@ typedef bool (*micro_benchmark_timer_running_fun_) (void *);
    * \return Timer accumulated while the timer was running.
    */
 typedef micro_benchmark_clock_time
-  (*micro_benchmark_timer_elapsed_fun_) (void *);
+  (*micro_benchmark_timer_elapsed_fun) (void *);
 
 typedef struct micro_benchmark_timer_definition
 {
@@ -108,25 +108,25 @@ typedef struct micro_benchmark_timer_definition
   micro_benchmark_timer_data data;
 
   /** Instance initialization.  */
-  micro_benchmark_timer_init_fun_ init;
+  micro_benchmark_timer_init_fun init;
 
   /** Instance release.  */
-  micro_benchmark_timer_cleanup_fun_ cleanup;
+  micro_benchmark_timer_cleanup_fun cleanup;
 
   /** Start the timer.  */
-  micro_benchmark_timer_start_fun_ start;
+  micro_benchmark_timer_start_fun start;
 
   /** Stop the timer.  */
-  micro_benchmark_timer_stop_fun_ stop;
+  micro_benchmark_timer_stop_fun stop;
 
   /** Restart the timer.  */
-  micro_benchmark_timer_restart_fun_ restart;
+  micro_benchmark_timer_restart_fun restart;
 
   /** Check timer expiration.  */
-  micro_benchmark_timer_running_fun_ is_running;
+  micro_benchmark_timer_running_fun is_running;
 
   /** Check elapsed time.  */
-  micro_benchmark_timer_elapsed_fun_ elapsed;
+  micro_benchmark_timer_elapsed_fun elapsed;
 
 } micro_benchmark_timer_definition;
 
