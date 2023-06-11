@@ -81,10 +81,10 @@ tear_down (micro_benchmark_test_state s, int *ptr)
   char buf[100];
   const char *name = micro_benchmark_state_get_name (s);
   if (strcmp (name, "test_fibit") == 0)
-    snprintf (buf, sizeof(buf) - 1, "fibit/%d", *ptr);
+    snprintf (buf, sizeof (buf) - 1, "fibit/%d", *ptr);
   else
-    snprintf (buf, sizeof(buf) - 1, "fibrec/%d", *ptr);
-  buf[sizeof(buf) - 1] = '\0';
+    snprintf (buf, sizeof (buf) - 1, "fibrec/%d", *ptr);
+  buf[sizeof (buf) - 1] = '\0';
   micro_benchmark_state_set_name (s, buf);
 }
 

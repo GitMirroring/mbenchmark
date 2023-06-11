@@ -151,9 +151,9 @@ timer_template (micro_benchmark_timer_provider prov)
 }
 
 void
-micro_benchmark_timer_set_default_provider (micro_benchmark_timer_provider prov)
+micro_benchmark_timer_set_default_provider (micro_benchmark_timer_provider p)
 {
-  micro_benchmark_timer_set_default (timer_template (prov));
+  micro_benchmark_timer_set_default (timer_template (p));
 }
 
 micro_benchmark_timer
