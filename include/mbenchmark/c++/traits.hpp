@@ -76,7 +76,7 @@ namespace micro_benchmark
 
     template <typename T>
     struct has_set_up<
-      T, void_t<decltype (as_ref<T> ().set_up (as_cref<state> ()))>>
+      T, void_t<decltype (as_ref<T> ().set_up (as_ref<state> ()))>>
       : std::true_type
     { };
 
@@ -89,7 +89,7 @@ namespace micro_benchmark
     template <typename T>
     struct set_up_ret<T, true>
     {
-      using type = decltype (as_ref<T> ().set_up (as_cref<state const&> ()));
+      using type = decltype (as_ref<T> ().set_up (as_ref<state> ()));
     };
 
     template <typename T>
@@ -103,14 +103,14 @@ namespace micro_benchmark
 
     template <typename T, typename Data>
     struct has_tear_down<T, Data,
-      void_t<decltype (as_ref<T> ().tear_down (as_cref<state> (),
+      void_t<decltype (as_ref<T> ().tear_down (as_ref<state> (),
                                                as_ref<Data> ()))>>
       : std::true_type
     { };
 
     template <typename T>
     struct has_tear_down<T, void,
-      void_t<decltype (as_ref<T> ().tear_down (as_cref<state> ()))>>
+      void_t<decltype (as_ref<T> ().tear_down (as_ref<state> ()))>>
       : std::true_type
     { };
 
@@ -122,13 +122,13 @@ namespace micro_benchmark
 
     template <typename Test>
     struct is_auto_class<Test, true,
-      void_t<decltype(as_ref<Test> () (as_cref<state> ()))>>
+      void_t<decltype(as_ref<Test> () (as_ref<state> ()))>>
       : std::false_type
     { };
 
     template <typename Test>
     struct is_auto_class<Test, false,
-      void_t<decltype(as_ref<Test> () (as_cref<state> (),
+      void_t<decltype(as_ref<Test> () (as_ref<state> (),
                                        as_cref<set_up_ret_t<Test>> ()))>>
       : std::false_type
     { };
@@ -136,7 +136,7 @@ namespace micro_benchmark
     template <typename SetUp>
     struct test_set_up_ret
     {
-      using return_type = decltype (as_ref<SetUp> () (as_cref<state> ()));
+      using return_type = decltype (as_ref<SetUp> () (as_ref<state> ()));
       using type = value_type<return_type>;
     };
 
@@ -149,14 +149,14 @@ namespace micro_benchmark
 
     template <typename Test, typename SetUpRet>
     struct is_auto_test_base<Test, SetUpRet,
-      void_t<decltype(as_ref<Test> () (as_cref<state> (),
+      void_t<decltype(as_ref<Test> () (as_ref<state> (),
                                         as_cref<SetUpRet> ()))>>
       : std::false_type
     { };
 
     template <typename Test>
     struct is_auto_test_base<Test, void,
-      void_t<decltype(as_ref<Test> () (as_cref<state> ()))>>
+      void_t<decltype(as_ref<Test> () (as_ref<state> ()))>>
       : std::false_type
     { };
 

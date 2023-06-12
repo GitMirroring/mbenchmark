@@ -44,6 +44,7 @@ namespace micro_benchmark
         return state.sizes ();
       }
     };
+
     constexpr default_set_up set_up{};
 
     struct default_tear_down
@@ -54,8 +55,11 @@ namespace micro_benchmark
       {
       }
     };
+
     constexpr default_tear_down tear_down{};
 
+    /*  TODO: Provide the erasure as the constructor, like the correct
+        pattern (e.g. std::function).  */
     class test_base
     {
     protected:
@@ -67,9 +71,9 @@ namespace micro_benchmark
       test_base (test_base&&) = delete;
       test_base& operator= (test_base&&) = delete;
 
-      virtual void run_set_up (state const& state) noexcept = 0;
-      virtual void run_tear_down (state const& state) noexcept = 0;
-      virtual void run_test (state const& state) noexcept = 0;
+      virtual void run_set_up (state& state) noexcept = 0;
+      virtual void run_tear_down (state& state) noexcept = 0;
+      virtual void run_test (state& state) noexcept = 0;
     };
 
     template <typename SetUp, typename TearDown,
@@ -81,15 +85,15 @@ namespace micro_benchmark
       SetUpData data;
 
       void
-      run_set_up (state const& state) noexcept final
+      run_set_up (state& s) noexcept final
       {
-        data = set_up (state);
+        data = set_up (s);
       }
 
       void
-      run_tear_down (state const& state) noexcept final
+      run_tear_down (state& s) noexcept final
       {
-        tear_down (state, data);
+        tear_down (s, data);
       }
 
     protected:
@@ -117,15 +121,15 @@ namespace micro_benchmark
       TearDown tear_down;
 
       void
-      run_set_up (state const& state) noexcept final
+      run_set_up (state& s) noexcept final
       {
-        set_up (state);
+        set_up (s);
       }
 
       void
-      run_tear_down (state const& state) noexcept final
+      run_tear_down (state& s) noexcept final
       {
-        tear_down (state);
+        tear_down (s);
       }
 
     protected:
@@ -153,7 +157,7 @@ namespace micro_benchmark
       Test test;
 
       void
-      run_test (state const& state) noexcept final
+      run_test (state& state) noexcept final
       {
         test (state, this->get_data ());
       }
@@ -176,7 +180,7 @@ namespace micro_benchmark
       Test test;
 
       void
-      run_test (state const& state) noexcept final
+      run_test (state& state) noexcept final
       {
         test (state);
       }
@@ -200,7 +204,7 @@ namespace micro_benchmark
       Test test;
 
       void
-      run_test (state const& state) noexcept final
+      run_test (state& state) noexcept final
       {
         while (state.keep_running ())
           test (this->get_data ());
@@ -224,7 +228,7 @@ namespace micro_benchmark
       Test test;
 
       void
-      run_test (state const& state) noexcept final
+      run_test (state& state) noexcept final
       {
         while (state.keep_running ())
           test ();

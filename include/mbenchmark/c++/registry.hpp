@@ -92,7 +92,7 @@ namespace micro_benchmark
         operator() (T&& test) const
         {
           using Test = value_type<T>;
-          return [t = Test{std::forward<T> (test)}] (state const& s) mutable
+          return [t = Test{std::forward<T> (test)}] (state& s) mutable
           {
             return std::make_tuple (std::addressof (t), s.sizes ());
           };
@@ -106,7 +106,7 @@ namespace micro_benchmark
         operator() (T&& test) const
         {
           using Test = value_type<T>;
-          return [t = Test{std::forward<T> (test)}] (state const& s) mutable
+          return [t = Test{std::forward<T> (test)}] (state& s) mutable
           {
             t.set_up (s);
             return std::addressof (t);
@@ -121,7 +121,7 @@ namespace micro_benchmark
         operator() (T&& test) const
         {
           using Test = value_type<T>;
-          return [t = Test{std::forward<T> (test)}] (state const& s) mutable
+          return [t = Test{std::forward<T> (test)}] (state& s) mutable
           {
             return std::make_tuple (std::addressof (t), t.set_up (s));
           };
@@ -147,7 +147,7 @@ namespace micro_benchmark
         constexpr auto
         operator() (T&&) const
         {
-          return [] (state const&, auto&&) { };
+          return [] (state&, auto&&) { };
         }
       };
 
@@ -157,7 +157,7 @@ namespace micro_benchmark
         constexpr auto
         operator() (T&&) const
         {
-          return [] (state const& s, auto&& ptr)
+          return [] (state& s, auto&& ptr)
           {
             assert (ptr);
             ptr->tear_down (s);
@@ -171,7 +171,7 @@ namespace micro_benchmark
         constexpr auto
         operator() (T&&) const
         {
-          return [] (state const& s, auto&& t)
+          return [] (state& s, auto&& t)
           {
             std::get<0> (t)->tear_down (s, std::get<1> (t));
           };

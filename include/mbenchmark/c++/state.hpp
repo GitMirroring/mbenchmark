@@ -47,16 +47,16 @@ namespace micro_benchmark
     state& operator= (state&&) = default;
 
     char const* get_name () const;
-    void set_name (char const* name) const;
+    void set_name (char const* name);
 
     template <typename StringLike>
     void
-    set_name (StringLike const& name) const
+    set_name (StringLike const& name)
     {
       set_name (name.c_str ());
     }
 
-    bool keep_running () const;
+    bool keep_running ();
     std::vector<std::size_t> sizes () const;
   };
   MICRO_BENCHMARK_END_VERSION_NAMESPACE

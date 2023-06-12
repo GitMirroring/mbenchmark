@@ -36,7 +36,7 @@ namespace micro_benchmark
   }
 
   bool
-  state::keep_running () const
+  state::keep_running ()
   {
     micro_benchmark_test_state state = as<micro_benchmark_test_state> ();
     return micro_benchmark_state_keep_running (state);
@@ -55,7 +55,7 @@ namespace micro_benchmark
   }
 
   void
-  state::set_name (char const* name) const
+  state::set_name (char const* name)
   {
     micro_benchmark_test_state state = as<micro_benchmark_test_state> ();
     micro_benchmark_state_set_name (state, name);
