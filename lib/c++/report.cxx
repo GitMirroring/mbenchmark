@@ -23,8 +23,8 @@
 #endif
 
 #include "mbenchmark/c++/report.hpp"
-
 #include "mbenchmark/report.h"
+#include <iostream>
 
 namespace micro_benchmark
 {
@@ -127,6 +127,21 @@ namespace micro_benchmark
           return ::MICRO_BENCHMARK_TEXT_OUTPUT;
         }
     }
+
+    template <typename F>
+    std::string
+    adapt_file (F&& f) noexcept
+    {
+      char *text = NULL;
+      size_t size = 0;
+      FILE *out = open_memstream (&text, &size);
+      std::forward<F> (f) (out);
+      fflush (out);
+      fclose (out);
+      std::string ret{text, size};
+      std::free (text);
+      return ret;
+    }
   }
 
   std::chrono::nanoseconds
@@ -194,7 +209,7 @@ namespace micro_benchmark
     return ::micro_benchmark_exec_report_total_iterations (rep);
   }
 
-  std::chrono::nanoseconds
+  detail::total_time_type
   exec_report::total_time () const
   {
     using s = std::chrono::seconds;
@@ -202,7 +217,7 @@ namespace micro_benchmark
     ::micro_benchmark_exec_report rep = as<::micro_benchmark_exec_report> ();
     ::micro_benchmark_clock_time elapsed =
         ::micro_benchmark_exec_report_total_time (rep);
-    return s (elapsed.seconds) + ns (elapsed.nanoseconds);
+    return {s{elapsed.seconds}, ns{elapsed.nanoseconds}};
   }
 
   std::vector<time_sample>
@@ -326,11 +341,23 @@ namespace micro_benchmark
   }
 
   void
+  report::print (io::output_type type) const
+  {
+    print (stdout, type);
+  }
+
+  void
   report::print (io::output_values const& values) const
   {
     ::micro_benchmark_report rep = as<::micro_benchmark_report> ();
     ::micro_benchmark_output_values v = to_c_values (values);
     ::micro_benchmark_print_custom_report (rep, &v);
+  }
+
+  void
+  report::print (std::FILE* out) const
+  {
+    print (out, io::output_type::console);
   }
 
   void
@@ -353,6 +380,40 @@ namespace micro_benchmark
     ::micro_benchmark_report rep = as<::micro_benchmark_report> ();
     ::micro_benchmark_output_values v = to_c_values (values);
     ::micro_benchmark_write_custom_report (rep, out, to_c_type (type), &v);
+  }
+
+  void
+  report::print (std::ostream& out) const
+  {
+    print (out, io::output_type::console);
+  }
+
+  void
+  report::print (std::ostream& out, io::output_type type) const
+  {
+    ::micro_benchmark_report rep = as<::micro_benchmark_report> ();
+    auto t = to_c_type (type);
+    out << adapt_file ([&] (FILE* f)
+    { ::micro_benchmark_write_report (rep, f, t); });
+    out.flush ();
+  }
+
+  void
+  report::print (std::ostream& out, io::output_values const& values) const
+  {
+    print (out, io::output_type::console, values);
+  }
+
+  void
+  report::print (std::ostream& out, io::output_type type,
+                 io::output_values const& values) const
+  {
+    ::micro_benchmark_report rep = as<::micro_benchmark_report> ();
+    ::micro_benchmark_output_values v = to_c_values (values);
+    auto t = to_c_type (type);
+    out << adapt_file ([&] (FILE* f)
+    { ::micro_benchmark_write_custom_report (rep, f, t, &v); });
+    out.flush ();
   }
 
   io::output_values
