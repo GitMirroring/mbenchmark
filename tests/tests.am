@@ -30,6 +30,7 @@ MB_TESTS = \
 	%D%/alloc \
 	%D%/chrono-adapter \
 	%D%/clock-t \
+	%D%/error \
 	%D%/iterations \
 	%D%/sizes \
 	%D%/suite \
@@ -70,6 +71,10 @@ TESTS += $(MB_TESTS)
 %C%_clock_t_SOURCES = %D%/clock-t.c
 %C%_clock_t_CFLAGS = $(AM_CFLAGS)
 %C%_clock_t_LDADD = $(MB_LIB_NAME)
+
+%C%_error_SOURCES = %D%/error.c
+%C%_error_CFLAGS = $(AM_CFLAGS)
+%C%_error_LDADD = $(MB_LIB_NAME)
 
 %C%_gettimeofday_SOURCES = %D%/gettimeofday.c
 %C%_gettimeofday_CFLAGS = $(AM_CFLAGS)

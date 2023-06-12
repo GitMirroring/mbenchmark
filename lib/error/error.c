@@ -30,10 +30,19 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+static void (*error_handler) (void) = abort;
+
+void
+micro_benchmark_set_error_handler (void (*hnd) (void))
+{
+  assert (hnd);
+  error_handler = hnd;
+}
+
 void
 micro_benchmark_handle_error_ (const char *msgid)
 {
   assert (msgid);
   perror (_(msgid));
-  abort ();
+  error_handler ();
 }
