@@ -252,6 +252,10 @@ namespace micro_benchmark
       using type = T (*) (Args...);
     };
 
+    template <typename T>
+    using add_pointer_to_function_t =
+      typename add_pointer_to_function<T>::type;
+
     test_case make_test_case (void*, c_suite_ptr const&);
 
     template <typename Test, typename SetUp, typename TearDown>
@@ -259,13 +263,13 @@ namespace micro_benchmark
     make_test_data (Test&& test, SetUp&& set_up, TearDown&& tear_down)
     {
       using VT = typename detail::value_type<Test>;
-      using T = typename add_pointer_to_function<VT>::type;
+      using T = add_pointer_to_function_t<VT>;
 
       using VS = typename detail::value_type<SetUp>;
-      using S = typename add_pointer_to_function<VS>::type;
+      using S = add_pointer_to_function_t<VS>;
 
       using VD = typename detail::value_type<TearDown>;
-      using D = typename add_pointer_to_function<VD>::type;
+      using D = add_pointer_to_function_t<VD>;
 
       using type = test_data<T, S, D>;
       using ptr_type = std::unique_ptr<test_base>;

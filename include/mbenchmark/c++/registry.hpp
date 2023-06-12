@@ -313,19 +313,19 @@ namespace micro_benchmark
     token
     register_test (char const* name, Test&& t, SetUp&& s, TearDown&& td)
     {
-      using micro_benchmark::detail::add_pointer_to_function;
+      using micro_benchmark::detail::add_pointer_to_function_t;
       using micro_benchmark::detail::value_type;
       using micro_benchmark::detail::test_base;
       using micro_benchmark::detail::test_data;
 
       using VT = value_type<Test>;
-      using T = typename add_pointer_to_function<VT>::type;
+      using T = add_pointer_to_function_t<VT>;
 
       using VS = value_type<SetUp>;
-      using S = typename add_pointer_to_function<VS>::type;
+      using S = add_pointer_to_function_t<VS>;
 
       using VD = value_type<TearDown>;
-      using D = typename add_pointer_to_function<VD>::type;
+      using D = add_pointer_to_function_t<VD>;
 
       using type = test_data<T, S, D>;
       using ptr_type = std::unique_ptr<test_base>;
