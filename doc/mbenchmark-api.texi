@@ -10,1366 +10,157 @@
 @c
 @c A copy of the GNU Free Documentation License along with
 @c MicroBenchmark. If not, see <http://www.gnu.org/licenses/>.
-@c
-@node API Reference
-@chapter API Reference
-
-@c TODO: More detailed description, move generic concepts to
-@c MicroBenchmark Concepts
-The top level object is called a suite (@pxref{Suite Reference}) which
-is composed by one or more tests.
-
-Tests (@pxref{Test Reference}) are defined by the @code{struct
-micro_benchmark_test_definition}.  These definitions can registered
-onto the suite.
-
-Each test execution is controlled through a state object (@pxref{State
-Reference}), where statistics are collected.
-
-A report with the results (@pxref{Report Reference}) is available once
-the execution has finished.
-
-In addition to these interfaces, utility macros and functions are
-provided (@pxref{Utilities Reference}) to reduce the boilerplate.
-Also, compilers sometimes need hints to not opmitize away code under
-test (@pxref{Optimization Utilities Reference}.)
-
-@c TODO WARNING
-MicroBenchmark is on an early stage of development.  The API might
-change in future versions.
-
-@node Suite Reference
-@section Suite Reference
-
-@c TODO: Update Suite API
-The suite is represented by the following type:
-
-@deftp {Data Type} micro_benchmark_suite
-Opaque pointer type.
-@end deftp
-
-@deftypefn {Suite Function} micro_benchmark_suite @
-  micro_benchmark_suite_create (const char *@var{name})
-Creates a new suite with @var{name} as its name.
-@end deftypefn
-
-@deftypefn {Suite Function} void @
-  micro_benchmark_suite_release (micro_benchmark_suite @var{suite})
-Releases the resources of the @var{suite} provided.
-@end deftypefn
-
-@deftypefn {Suite Function} {const char *} @
-  micro_benchmark_suite_get_name (micro_benchmark_suite @var{suite})
-Name given to the suite at construction time.
-@end deftypefn
-
-@deftypefn {Suite Function} micro_benchmark_test_case @
-  micro_benchmark_suite_register_test (micro_benchmark_suite @var{suite},@
-                                       const char *@var{name},@
-                                       micro_benchmark_test @var{test})
-Add the @var{test} to the @var{suite} registered with @var{name}.
-@end deftypefn
-
-@deftypefn {Suite Function} size_t @
-  micro_benchmark_suite_get_number_of_tests (micro_benchmark_suite @var{suite})
-The number of tests registered on the suite, including the internal
-test used to calculate the overhead of the framework.
-@end deftypefn
-
-@deftypefn {Suite Function} micro_benchmark_test_case @
-  micro_benchmark_suite_get_test @
-    (micro_benchmark_suite @var{suite}, size_t @var{pos})
-Return a referene to the test stored onto @var{suite} at @var{pos}.
-@end deftypefn
-
-@deftypefn {Suite Function} void @
-  micro_benchmark_suite_run (micro_benchmark_suite @var{suite})
-Run the tests contained on @var{suite} and store their results.
-@end deftypefn
-
-@deftypefn {Suite Function} micro_benchmark_report @
-  micro_benchmark_suite_get_report (micro_benchmark_suite @var{suite})
-Retrieve the execution report stored on the @var{suite}.
-@end deftypefn
-
-@c ----------------------------------------------------------------
-@node Test Reference
-@section Test Reference
-
-@c TODO: Update Test API
-@deftp {Function Type} micro_benchmark_set_up_fun
-Its prototype is @code{void *(*) (micro_benchmark_test_state)}.
-@end deftp
-
-@deftp {Function Type} micro_benchmark_tear_down_fun
-Its prototype is @code{void (*) (micro_benchmark_test_state, void *)}.
-@end deftp
-
-@deftp {Function Type} micro_benchmark_auto_test_fun
-Its prototype is @code{void (*) (void *)}.
-@end deftp
-
-@deftp {Function Type} micro_benchmark_test_fun
-Its prototype is @code{void (*) (micro_benchmark_test_state)}.
-@end deftp
-
-@deftp {Data Type} micro_benchmark_test_definition @{ @
-  @code{bool} is_auto, @
-  @code{micro_benchmark_set_up_fun} set_up, @
-  @code{micro_benchmark_tear_down_fun} tear_down, @
-  @code{micro_benchmark_auto_test_fun} auto_test, @
-  @code{micro_benchmark_test_fun} test @}
-Definition of a test case.
-@end deftp
-
-@deftp {Data Type} micro_benchmark_test_case_definition
-Internal type of a registered test case.
-@end deftp
-
-@deftp {Data Type} micro_benchmark_test_case
-Opaque pointer to a registered test case.
-@end deftp
-
-@deftypefn {Test Function} {const char *} @
-  micro_benchmark_test_case_get_name (micro_benchmark_test_case @var{test})
-Name used to register the test case.
-@end deftypefn
-
-@deftypefn {Test Function} micro_benchmark_test @
-  micro_benchmark_test_case_get_definition (micro_benchmark_test_case @var{test})
-Definition of the test case.
-@end deftypefn
-
-@deftypefn {Test Function} void @
-  micro_benchmark_test_case_set_enabled @
-    (micro_benchmark_test_case @var{test}, bool @var{enabled})
-Enable or disable @var{test} as specified by the boolean value
-@var{enabled}.
-@end deftypefn
-
-@deftypefn {Test Function} void @
-  micro_benchmark_test_case_set_data (micro_benchmark_test_case @var{test}, @
-                                      void *@var{data}, @
-                                      void (*@var{cleanup}) (void *))
-
-Provide @var{datæ} to @var{test}.  @var{cleanup} will be called with
-@var{data} as its parameter to release its resources.
-@end deftypefn
-
-@deftypefn {Test Function} {void *} @
-  micro_benchmark_test_case_get_data (micro_benchmark_test_case @var{test})
-Data pointer provided by the user for @var{test}.
-@end deftypefn
-
-@c ----------------------------------------------------------------
-@node Test Constraints Reference
-@subsection Test Constraints Reference
-
-@c TODO: Update Test Constraints API
-This subsection contains the different static constraints that can be
-applied to a test case.
-
-@cindex constraints, test case
-@cindex execution constraints
-The following functions modify the constraints applied to the test
-case execution:
-
-@deftypefn {Test Constraints Function} void @
-  micro_benchmark_test_case_add_dimension @
-  (micro_benchmark_test_case @var{test}, @
-   size_t @var{num_sizes}, @
-   const size_t *sizes)
-Provide sizes for a new dimension of the input provided to the test.
-@end deftypefn
-
-@deftypefn {Test Constraints Function} size_t @
-  micro_benchmark_test_case_dimensions @
-    (micro_benchmark_test_case @var{test})
-Number of dimensions of the input provided to the test.
-@end deftypefn
-
-@deftypefn {Test Constraints Function} void @
-  micro_benchmark_test_case_get_dimension @
-    (micro_benchmark_test_case @var{test},
-    size_t @var{dimension}, @
-    size_t *@var{n_sizes}, @
-    const size_t **@var{sizes})
-Dimension constraints.
-@end deftypefn
-
-@deftypefn {Test Constraints Function} void @
-  micro_benchmark_test_case_skip_iterations @
-    (micro_benchmark_test_case @var{test}, @
-     size_t @var{number})
-Perform @var{number} iterations before start taking measures.
-@end deftypefn
-
-@deftypefn {Test Constraints Function} size_t @
-  micro_benchmark_test_case_iterations_to_skip @
-    (micro_benchmark_test_case @var{test})
-Number of iterations not taken into account.
-@end deftypefn
-
-
-@deftypefn {Test Constraints Function} void @
-  micro_benchmark_test_case_limit_iterations @
-    (micro_benchmark_test_case @var{test}, @
-     size_t @var{min_iterations}, @
-     size_t @var{max_iterations})
-Limit the total number of iterations performed, without taking into
-account the iterations skipped.
-@end deftypefn
-
-@deftypefn {Test Constraints Function} size_t @
-  micro_benchmark_test_case_max_iterations @
-    (micro_benchmark_test_case @var{test})
-Maximum number of iterations performed.
-@end deftypefn
-
-@deftypefn {Test Constraints Function} size_t @
-  micro_benchmark_test_case_min_iterations @
-    (micro_benchmark_test_case @var{test})
-Minimum number of iterations performed.
-@end deftypefn
-
-@deftypefn {Test Constraints Function} void @
-  micro_benchmark_test_case_limit_samples @
-    (micro_benchmark_test_case @var{test}, @
-     size_t @var{min_iterations}, @
-     size_t @var{max_iterations})
-Limit the total number of iterations performed on each sample.
-@end deftypefn
-
-@deftypefn {Test Constraints Function} size_t @
-  micro_benchmark_test_case_min_sample_iterations @
-    (micro_benchmark_test_case @var{test})
-Minimum number of iterations per sample.
-@end deftypefn
-
-@deftypefn {Test Constraints Function} size_t @
-  micro_benchmark_test_case_max_sample_iterations @
-    (micro_benchmark_test_case @var{test})
-Maximum number of iterations per sample.
-@end deftypefn
-
-@deftypefn {Test Constraints Function} void @
-  micro_benchmark_test_case_set_max_time @
-    (micro_benchmark_test_case @var{test},
-     micro_benchmark_clock_time @var{deadline})
-End @var{test} after @var{deadline}.
-@end deftypefn
-
-@deftypefn {Test Constraints Function} micro_benchmark_clock_time @
-  micro_benchmark_test_case_get_max_time @
-    (micro_benchmark_test_case @var{test})
-Time to execute the test.
-@end deftypefn
-
-@deftypefn {Test Constraints Function} void @
-  micro_benchmark_test_case_set_chrono @
-    (micro_benchmark_test_case @var{test},
-     micro_benchmark_clock_type @var{type},
-     micro_benchmark_chronometer_provider @var{provider})
-Set the chronometer used.
-@end deftypefn
-
-@deftypefn {Test Constraints Function} void @
-  micro_benchmark_test_case_set_custom_chrono @
-    (micro_benchmark_test_case @var{test}, @
-     micro_benchmark_clock_type @var{type}, @
-     micro_benchmark_meter @var{meter})
-Set the custom chronometer used.
-@end deftypefn
-
-@deftypefn {Test Constraints Function} void @
-  micro_benchmark_test_case_set_calculator @
-    (micro_benchmark_test_case @var{test}, @
-     micro_benchmark_custom_time_calculator @var{calculator})
-Set custom statistical @var{calculator} for @var{test}.
-@end deftypefn
-
-@deftp {Data Type} micro_benchmark_custom_meter @{ @
-  @code{micro_benchmark_meter} meter, @
-  @code{micro_benchmark_custom_sample_collector} collector @}
-Custom meter definition.
-@end deftp
-
-@deftypefn {Test Constraints Function} void @
-  micro_benchmark_test_case_add_meter @
-    (micro_benchmark_test_case @var{test}, @
-     micro_benchmark_custom_meter @var{meter})
-Add custom @var{meter} to @var{test}.
-Data pointer provided by the user for @var{test}.
-@end deftypefn
-
-@c ----------------------------------------------------------------
-@node State Reference
-@section State Reference
-
-@c TODO: Enhance doc...
-This section documents of the execution state.
-
-@deftp {Data Type} micro_benchmark_test_state
-This opaque type represents the internal state of the test execution.
-@end deftp
-
-@deftypefn {Test State Function} bool @
-  micro_benchmark_state_keep_running (micro_benchmark_test_state @var{state})
-Main driver of the benchmark.  Performs the data collection on
-@var{state} and determines if the test code must be executed again.
-@end deftypefn
-
-@deftypefn {Test State Function} size_t @
-  micro_benchmark_state_get_dimensions (micro_benchmark_test_state @var{state})
-Number of dimensions for the test execution provided by @var{state}.
-@end deftypefn
-
-@deftypefn {Test State Function} size_t @
-micro_benchmark_state_get_size (micro_benchmark_test_state @var{state}, @
-                                size_t @var{dimension})
-Size stored on @var{state} at the provided @var{dimension}.  The
-return value is 0 when the dimension size has not been provided on the
-test.
-@end deftypefn
-
-@deftypefn {Test State Function} {void *} @
-  micro_benchmark_state_get_data (micro_benchmark_test_state @var{state})
-Data returned by the set_up function.
-@end deftypefn
-
-@deftypefn {Test State Function} {const char *} @
-  micro_benchmark_state_get_name (micro_benchmark_test_state @var{state})
-Name of the test execution directed by @var{state}.
-@end deftypefn
-
-@deftypefn {Test State Function} void @
-  micro_benchmark_state_set_name (micro_benchmark_test_state @var{state}, @
-    const char *@var{name})
-New name of the test execution directed by @var{state}.
-@end deftypefn
-
-@c ----------------------------------------------------------------
-@node Report Reference
-@section Report Reference
-
-@c TODO
-This section documents the report generated by a suite execution, the
-report of each test contained on the suite (@pxref{Test Report
-Reference}) and the report of each execution of a test case
-(@pxref{Test Execution Report}.)
-
-@cindex report, suite
-@c TODO
-
-@deftp {Data Type} micro_benchmark_report
-This opaque type contains the information collected by the suite
-execution.
-@end deftp
-
-@deftypefn {Report Function} {const char *} @
-  micro_benchmark_report_get_name @
-    (micro_benchmark_report @var{report})
-Name of the suite associated to the @var{report}.
-@end deftypefn
-
-@deftypefn {Report Function} size_t @
-  micro_benchmark_report_get_number_of_tests @
-    (micro_benchmark_report @var{report})
-Number of tests contained in the report.
-@end deftypefn
-
-@deftypefn {Report Function} micro_benchmark_test_report @
-  micro_benchmark_report_get_test_report @
-    (micro_benchmark_report @var{report}, size_t @var{pos})
-Information regarding the execution number @var{pos} stored on the
-@var{report}.  @var{pos} must be less than
-@code{micro_benchmark_report_get_number_of_tests (@var{report})}.
-@end deftypefn
-
-@node Test Report Reference
-@subsection Test Report Reference
-
-@cindex report, test
-This section documents the reported data from a provided test case.
-@c TODO
-
-@deftp {Data Type} micro_benchmark_test_report
-This opaque type contains the information collected from a test case.
-@end deftp
-
-@deftypefn {Report Function} {const char *} @
-  micro_benchmark_test_report_get_name @
-    (micro_benchmark_test_report @var{report})
-Name of the test associated to @var{report}.
-@end deftypefn
-
-@deftypefn {Report Function} size_t @
-  micro_benchmark_test_report_get_num_executions @
-    (micro_benchmark_test_report @var{report})
-Number of test executions associated to @var{report}.
-@end deftypefn
-
-@deftypefn {Report Function} micro_benchmark_exec_report @
-  micro_benchmark_test_report_get_exec_report @
-    (micro_benchmark_test_report @var{report}, @
-     size_t @var{pos})
-Access the information regarding the execution number @var{pos}
-stored on the @var{report}.  @var{pos} must be less than
-@code{micro_benchmark_test_report_get_num_executions (@var{report})}.
-@end deftypefn
-
-@node Test Execution Report
-@subsection Test Execution Report
-
-@cindex report, test execution
-@c TODO
-This section documents the reported data from an execution of a
-provided test.
-
-@deftp {Data Type} micro_benchmark_exec_report
-Opaque representation of the collected data from a test case execution.
-@end deftp
-
-@deftypefn {Report Function} {const char *} @
-  micro_benchmark_exec_report_get_name@
-    (micro_benchmark_exec_report @var{report})
-Name of the test execution associated to @var{report}, either provided
-through the state object at its execution, generated from the test
-name and its constraints or the test case name.
-@end deftypefn
-
-@deftypefn {Report Function} void @
-  micro_benchmark_exec_report_get_sizes @
-    (micro_benchmark_exec_report @var{report}, @
-     const size_t **@var{sizes}, @
-     size_t *@var{dimensions})
-Vector of sizes and the number of dimensions stored on
-@var{report} through the valid pointers @var{sizes} and
-@var{dimensions}.
-@end deftypefn
-
-@deftypefn {Report Function} size_t @
-  micro_benchmark_exec_report_num_time_samples @
-    (micro_benchmark_exec_report @var{report})
-Number of time samples stored on @var{report}.
-@end deftypefn
-
-@deftypefn {Report Function} micro_benchmark_time_sample @
-  micro_benchmark_exec_report_get_time_sample @
-    (micro_benchmark_exec_report @var{report}, size_t @var{pos})
-Retrieve the time sample @var{pos} stored on @var{report}.  @var{pos}
-must be less than the value returned by
-@code{micro_benchmark_exec_report_get_num_time_samples}.
-@end deftypefn
-
-@cindex report, aggregated data
-
-@deftypefn {Report Function} size_t @
-  micro_benchmark_exec_report_get_iterations @
-    (micro_benchmark_exec_report @var{report})
-Number of iterations performed over the tested code stored on
-@var{report}.
-@end deftypefn
-
-@deftypefn {Report Function} size_t @
-  micro_benchmark_exec_report_total_iterations @
-    (micro_benchmark_exec_report @var{report})
-Total number of iterations performed for the generation of
-@var{report}.
-@end deftypefn
-
-@deftypefn {Report Function} micro_benchmark_clock_time @
-  micro_benchmark_exec_report_total_time @
-    (micro_benchmark_exec_report @var{report})
-Total time elapsed during the generation of @var{report}.
-@end deftypefn
-
-@deftypefn {Report Function} size_t @
-  micro_benchmark_exec_report_total_samples @
-    (micro_benchmark_exec_report @var{report})
-Total samples collected during the generation of @var{report}.
-@end deftypefn
-
-@deftypefn {Report Function} size_t @
-  micro_benchmark_exec_report_used_samples @
-    (micro_benchmark_exec_report @var{report})
-Number of samples used for the aggregated data in @var{report}.
-@end deftypefn
-
-@deftypefn {Report Function} micro_benchmark_stats_value @
-  micro_benchmark_exec_report_iteration_time @
-    (micro_benchmark_exec_report @var{report})
-Statistical values for the iteration time of @var{report}.
-@end deftypefn
-
-@deftypefn {Report Function} micro_benchmark_stats_value @
-  micro_benchmark_exec_report_sample_time @
-    (micro_benchmark_exec_report @var{report})
-Statistical values for the sample time of @var{report}.
-@end deftypefn
-
-@deftypefn {Report Function} micro_benchmark_stats_value @
-  micro_benchmark_exec_report_sample_iterations @
-    (micro_benchmark_exec_report @var{report})
-Statistical values for the sample iterations of @var{report}.
-@end deftypefn
-
-@cindex report, additional data
-The report can contain additional data collected during the test
-execution (@pxref{Custom Data Collection Reference}.)
-
-@deftp {Data Type} micro_benchmark_report_extra_data @{ @
-  @code{const char *}name, @
-  @code{size_t} size, @
-  @code{const char **}keys, @
-  @code{const char **}values @}
-@c TODO: Define memory management (point to meter collection?)
-Additional data collected.  @code{name} identifies the data.  The
-length of @code{keys} and @code{values} must be greater or equal than
-@code{size}.
-@end deftp
-
-@deftp {Function Type} micro_benchmark_report_extractor_fun
-Extract a printable representation of the collected data.  Its
-prototype is @code{micro_benchmark_report_extra_data (*) (void *)}.
-@end deftp
-
-@deftypefn {Report Function} size_t @
-  micro_benchmark_exec_report_number_of_meters @
-    (micro_benchmark_exec_report @var{report})
-Return the number of custom meters whose data has been collected onto
-@var{report}.
-@end deftypefn
-
-@deftypefn {Report Function} size_t @
-  micro_benchmark_exec_report_meter_num_samples @
-    (micro_benchmark_exec_report @var{report}, size_t @var{meter})
-Return the number of samples collected by @var{meter} onto
-@var{report}.  @var{meter} must be less than the value returned by
-@code{micro_benchmark_exec_report_number_of_meters}.
-@end deftypefn
-
-@deftypefn {Report Function} micro_benchmark_stats_sample_type @
-  micro_benchmark_exec_report_meter_sample_type @
-    (micro_benchmark_exec_report @var{report}, size_t @var{meter})
-Return the type of samples collected by @var{meter} onto @var{report}.
-@var{meter} must be less than the value returned by
-@code{micro_benchmark_exec_report_number_of_meters}.
-@end deftypefn
-
-@deftypefn {Report Function} micro_benchmark_stats_generic_sample @
-  micro_benchmark_exec_report_meter_get_sample @
-    (micro_benchmark_exec_report @var{report}, @
-     size_t @var{meter}, @
-     size_t @var{pos}))
-Return the sample @var{pos} collected by @var{meter} onto
-@var{report}.  @var{meter} must be less than the value returned by
-@code{micro_benchmark_exec_report_number_of_meters} and @var{pos} must
-be less than the value returned by
-@code{micro_benchmark_exec_report_meter_num_samples}.
-@end deftypefn
-
-@deftypefn {Report Function} micro_benchmark_report_extra_data @
-  micro_benchmark_exec_report_get_extra_data @
-    (micro_benchmark_exec_report @var{report}, size_t @var{pos})
-Extract the custom data stored on @var{report} from meter @var{pos}.
-@end deftypefn
-
-@c ................................................................
-@node Output Reference
-@subsection Output Reference
-
-@cindex report, output
-@cindex output
-@c TODO
-This section documents the output of the reported data.
-
-@deftp {Data Type} micro_benchmark_output_type @{ @
-  @code{MICRO_BENCHMARK_CONSOLE_OUTPUT},
-  @code{MICRO_BENCHMARK_TEXT_OUTPUT},
-  @code{MICRO_BENCHMARK_LISP_OUTPUT} @}
-Provided output formats.
-@end deftp
-
-@deftp {Data Type} micro_benchmark_output_stat @{ @
-  @code{MICRO_BENCHMARK_STAT_NONE}, @
-  @code{MICRO_BENCHMARK_STAT_MEAN}, @
-  @code{MICRO_BENCHMARK_STAT_VARIANCE}, @
-  @code{MICRO_BENCHMARK_STAT_STD_DEVIATION}, @
-  @code{MICRO_BENCHMARK_STAT_BASIC}, @
-  @code{MICRO_BENCHMARK_STAT_ALL} @}
-Provided statistical values.  The values can be joined with @code{|}.
-@code{MICRO_BENCHMARK_STAT_BASIC} is equivalent to as @code{MBS_MEAN |
-MBS_STD_DEVIATION}.  @code{MICRO_BENCHMARK_STAT_ALL} is the same as
-@code{MBS_MEAN | MBS_VARIANCE | MBS_STD_DEVIATION}.
-@end deftp
-
-@deftp {Data Type} micro_benchmark_output_values @{ @
-  @code{bool} self_test, @
-  @code{bool} size_constraints, @
-  @code{bool} total_time, @
-  @code{bool} total_iterations, @
-  @code{bool} iterations, @
-  @code{bool} total_samples, @
-  @code{bool} samples, @
-  @code{bool} extra_data, @
-  @code{micro_benchmark_output_stat} iteration_times, @
-  @code{micro_benchmark_output_stat} sample_times, @
-  @code{micro_benchmark_output_stat} batch_stats  @}
-Values from the report emitted to the output.
-@end deftp
-
-@deftypefn {Report Function} micro_benchmark_output_values @
-  micro_benchmark_get_default_output_values (void)
-Default values emitted from a report.
-@end deftypefn
-
-@deftypefn {Output Function} void @
-  micro_benchmark_set_default_output_values (micro_benchmark_output_values)
-Change the default values emitted from a report.
-@end deftypefn
-
-@deftypefn {Output Function} void @
-  micro_benchmark_write_report (micro_benchmark_report @var{report}, @
-                                FILE *@var{out}, @
-                                micro_benchmark_output_type @var{type})
-Write the default values from @var{report} on @var{out} using the
-output format @var{type}.
-@end deftypefn
-
-@deftypefn {Output Function} void @
-  micro_benchmark_write_custom_report @
-    (micro_benchmark_report @var{report}, @
-     FILE *@var{out}, @
-     micro_benchmark_output_type @var{type}, @
-     const micro_benchmark_output_values *@var{values})
-Write the provided @var{values} from @var{report} on @var{out} using the
-output format @var{type}.
-@end deftypefn
-
-@deftypefn {Report Function} void @
-  micro_benchmark_print_report (micro_benchmark_report @var{report})
-
-Print the default values from @var{report} using the console format on
-the standard output.
-@end deftypefn
-
-@deftypefn {Output Function} void @
-  micro_benchmark_print_custom_report @
-    (micro_benchmark_report @var{report}, @
-     const micro_benchmark_output_values *@var{values})
-Printthe provided @var{values} from @var{report} using the console
-format on the standard output.
-@end deftypefn
-
-@c ----------------------------------------------------------------
-@node Data Collection Reference
-@section Data Collection reference
-
-@cindex data collection
-@cindex statistics
-@cindex report, statistics
-This section details the data collected and reported by
-MicroBenchmark.
-
-@deftp {Data Type} micro_benchmark_stats_sample_type @{ @
-  @code{MICRO_BENCHMARK_SAMPLE_INT64}, @
-  @code{MICRO_BENCHMARK_SAMPLE_UINT64}, @
-  @code{MICRO_BENCHMARK_SAMPLE_DOUBLE}, @
-  @code{MICRO_BENCHMARK_SAMPLE_TIME}, @
-  @code{MICRO_BENCHMARK_SAMPLE_SMALL_BUFFER}, @
-  @code{MICRO_BENCHMARK_SAMPLE_USER_PROVIDED} @}
-Type of data collected.
-@end deftp
-
-@deftp {Data Type} micro_benchmark_stats_meter_sample @{ @
-  @code{int64_t} integer,
-  @code{uint64_t} modular,
-  @code{double} floating_point,
-  @code{micro_benchmark_clock_time} time,
-  @code{unsigned char} buffer@code{[MICRO_BENCHMARK_SAMPLE_SB_SIZE]};
-  @code{void *}user_provided @}
-Union of the data collection types.
-@end deftp
-
-@deftp {Data Type} micro_benchmark_stats_generic_sample_data @{ @
-  @code{bool} discarded,
-  @code{size_t} iterations,
-  @code{micro_benchmark_stats_meter_sample} value @}
-Generic data sampled on a test execution.
-@end deftp
-
-@deftp {Data Type} micro_benchmark_stats_generic_sample
-Pointer to a collected sample.
-@end deftp
-
-@deftp {Data Type} micro_benchmark_stats_generic_samples
-Pointer to an array of samples.  It is effectively the same type as
-@code{micro_benchmark_stats_generic_sample} and it's meant for
-clarification purposes.
-@end deftp
-
-@c ................................................................
-@node Custom Data Collection Reference
-@subsection Custom Data Collection Reference
-
-@cindex custom data collection
-@cindex data collection, custom
-@cindex statistics, custom data collection
-
-@deftp {Function Type} micro_benchmark_custom_sample_create_data_fun
-Its prototype is @code{void *(*) (void)}.
-@end deftp
-
-@deftp {Function Type} micro_benchmark_custom_sample_release_data_fun
-Its prototype is @code{void (*) (void *)};
-@end deftp
-
-@deftp {Function Type} micro_benchmark_custom_sample_collector_fun
-Its prototype is @code{void (*) (void *, size_t,
-micro_benchmark_stats_generic_samples)}.
-@end deftp
-
-@deftp {Data Type} micro_benchmark_custom_sample_collector @{ @
-  micro_benchmark_custom_sample_create_data_fun create_data, @
-  micro_benchmark_custom_sample_release_data_fun release_data, @
-  micro_benchmark_custom_sample_collector_fun parse_samples, @
-  micro_benchmark_report_extractor_fun get_data @}
-Custom data collection.
-@end deftp
-
-@deftp {Function Type} micro_benchmark_custom_time_calculator
-Its prototype is @code{micro_benchmark_time_stats_values (*) (size_t,
-micro_benchmark_time_samples)}
-@end deftp
-
-@c ................................................................
-@node Meter Reference
-@subsection Meter Reference
-
-@cindex meter
-A meter is an device that produces measurement samples.
-
-@c TODO
-Currently, the only meters provide by the library are chronometers
-(@pxref{Chronometer Reference}.)
-
-@deftp {Data Type} micro_benchmark_meter_data @{ @
-  @code{void *}ptr, @
-  @code{const char *}name, @
-  @code{micro_benchmark_stats_sample_type} sample_type, @
-  @code{micro_benchmark_stats_meter_sample} min_resolution, @
-  @code{micro_benchmark_stats_meter_sample} max_resolution @}
-Data of a meter implementation.  @code{ptr} is the instance data that
-is provided to the meter functions.  @code{sample_type} represents the
-active union field from the samples produced by the meter, as well as
-@code{min_resolution} and @code{max_resolution} fields.
-@end deftp
-
-@deftp {Function Type} micro_benchmark_meter_init_fun_
-Function to initialize a meter instance.  Its prototype is @code{void
-(*) (micro_benchmark_meter_data *, const void *)}.
-@end deftp
-
-@deftp {Function Type} micro_benchmark_meter_cleanup_fun_
-Function to release a meter instance.  Its prototype is @code{void
-(*) (const micro_benchmark_meter_data *)}.
-@end deftp
-
-@deftp {Function Type} micro_benchmark_meter_start_fun_
-Start the measuring process of a meter instance.  Its prototype is
-@code{void (*) (void *)}.
-@end deftp
-
-@deftp {Function Type} micro_benchmark_meter_stop_fun_
-Stop the measuring process of a meter instance.  Its prototype is
-@code{void (*) (void *)}.
-@end deftp
-
-@deftp {Function Type} micro_benchmark_meter_restart_fun_
-Restart the measuring process of a meter instance.  Its prototype is
-@code{void (*) (void *)}.
-@end deftp
-
-@deftp {Function Type} micro_benchmark_meter_get_sample_fun_
-Extract the measure performed by the meter.  Its prototype is
-@code{micro_benchmark_stats_meter_sample (*) (void *)}.
-@end deftp
-
-@deftp {Data Type} micro_benchmark_meter_definition @{ @
-  @code{micro_benchmark_meter_data} data, @
-  @code{micro_benchmark_meter_init_fun_} init, @
-  @code{micro_benchmark_meter_cleanup_fun_} cleanup, @
-  @code{micro_benchmark_meter_start_fun_} start, @
-  @code{micro_benchmark_meter_stop_fun_} stop, @
-  @code{micro_benchmark_meter_restart_fun_} restart, @
-  @code{micro_benchmark_meter_get_sample_fun_} get_sample @}
-Meter definition.
-@end deftp
-
-@deftp {Data Type} micro_benchmark_meter
-@c TODO Explain better
-Pointer to a constant micro_benchmark_meter_definition object.
-@end deftp
-
-@deftypefn {Meter Function} void @
-  micro_benchmark_stats_meter_init @
-    (micro_benchmark_meter_definition *@var{meter})
-Initialize @var{meter} data.
-@end deftypefn
-
-@deftypefn {Meter Function} void @
-  micro_benchmark_stats_meter_init_with_data @
-    (micro_benchmark_meter_definition *@var{meter}, @
-     const void *@var{extra_data})
-Initialize @var{meter} with the provided data through
-@var{extra_data}.
-@end deftypefn
-
-@deftypefn {Meter Function} void @
-  micro_benchmark_stats_meter_cleanup (micro_benchmark_meter @var{meter})
-Release @var{meter} data.
-@end deftypefn
-
-@deftypefn {Meter Function} void @
-  micro_benchmark_stats_meter_start (micro_benchmark_meter @var{meter})
-Start @var{meter}.
-@end deftypefn
-
-@deftypefn {Meter Function} void @
-  micro_benchmark_stats_meter_stop (micro_benchmark_meter @var{meter})
-Stop @var{meter}.
-@end deftypefn
-
-@deftypefn {Meter Function} void @
-  micro_benchmark_stats_meter_restart (micro_benchmark_meter @var{meter})
-Restart @var{meter}.
-@end deftypefn
-
-@deftypefn {Meter Function} micro_benchmark_stats_meter_sample @
-  micro_benchmark_stats_meter_get_sample (micro_benchmark_meter @var{meter})
-Retrieve the sample stored on @var{meter}.
-@end deftypefn
-
-@deftypefn {Meter Function} {const char *} @
-  micro_benchmark_stats_meter_get_name (micro_benchmark_meter @var{meter})
-Name of @var{meter}.
-@end deftypefn
-
-@deftypefn {Meter Function} micro_benchmark_stats_sample_type @
-  micro_benchmark_stats_meter_get_sample_type (micro_benchmark_meter @var{meter})
-Retrieve the sample type produced and/or stored on @var{meter}.
-@end deftypefn
-
-@deftypefn {Meter Function} micro_benchmark_stats_meter_sample @
-  micro_benchmark_stats_meter_get_min_resolution (micro_benchmark_meter @var{meter})
-Minimum resolution of @var{meter}.
-@end deftypefn
-
-@deftypefn {Meter Function} micro_benchmark_stats_meter_sample @
-  micro_benchmark_stats_meter_get_max_resolution_benchmark_meter @var{meter})
-Maximum resolution of @var{meter}.
-@end deftypefn
-
-@c ----------------------------------------------------------------
-@node Time Reference
-@subsection Time Reference
-
-@cindex elapsed time
-@cindex time, elapsed
-@cindex time from clock
-
-@deftp {Data Type} micro_benchmark_clock_time @{ @
-  @code{int32_t} seconds, @code{int32_t} nanoseconds @}
-Structure used by the framework for time measuring.
-@end deftp
-
-@deftp {Data Type} micro_benchmark_clock_type @{ @
-  @code{MICRO_BENCHMARK_CLOCK_REALTIME}, @
-  @code{MICRO_BENCHMARK_CLOCK_MONOTONIC}, @
-  @code{MICRO_BENCHMARK_CLOCK_PROCESS}, @
-  @code{MICRO_BENCHMARK_CLOCK_THREAD}  @}
-Clock type enumeration (@pxref{Predefined Clocks}.)
-@end deftp
-
-@deftp {Data Type} micro_benchmark_time_sample_ @{ @
-  @code{bool} discarded, @
-  @code{size_t} iterations, @
-  @code{micro_benchmark_clock_time} elapsed @}
-Time sample value.
-@end deftp
-
-@deftp {Data Type} micro_benchmark_time_sample
-Pointer to a collected @code{micro_benchmark_time_sample_} value.
-@end deftp
-
-@deftp {Data Type} micro_benchmark_time_samples
-Pointer to an array of collected @code{micro_benchmark_time_sample_}
-values.
-@end deftp
-
-@deftp {Data Type} micro_benchmark_stats_unit @{ @
-  @code{MICRO_BENCHMARK_STATS_UNIT_NONE}, @
-  @code{MICRO_BENCHMARK_STATS_ITERATIONS}, @
-  @code{MICRO_BENCHMARK_STATS_TIME_MIN}, @
-  @code{MICRO_BENCHMARK_STATS_TIME_S}, @
-  @code{MICRO_BENCHMARK_STATS_TIME_MS}, @
-  @code{MICRO_BENCHMARK_STATS_TIME_US}, @
-  @code{MICRO_BENCHMARK_STATS_TIME_NS} @}
-Unit of the measure.
-@end deftp
-
-@deftp {Data Type} micro_benchmark_stats_value @{ @
-  @code{micro_benchmark_stats_unit} unit, @
-  @code{double} mean,
-  @code{double} variance,
-  @code{double} std_deviation @}
-Aggregated statistical values.
-@end deftp
-
-@deftp {Data Type} micro_benchmark_time_stats_values @{ @
-  @code{size_t} total_samples, @
-  @code{size_t} samples, @
-  @code{size_t} iterations, @
-  @code{micro_benchmark_stats_value} iteration_time, @
-  @code{micro_benchmark_stats_value} sample_time, @
-  @code{micro_benchmark_stats_value} sample_iterations @}
-@c TODO
-Aggregated statistical values from the information sampled during a
-test case execution.
-@end deftp
-
-@c ................................................................
-@node Chronometer Reference
-@subsection Chronometer Reference
-
-@cindex chronomenter
-A @dfn{chronometer} is a specialization of a meter that measures time
-duration.
-
-@deftp {Data Type} micro_benchmark_chronometer_provider @{ @
-  @code{MICRO_BENCHMARK_CHRONO_PROVIDER_DEFAULT}, @
-  @code{MICRO_BENCHMARK_CHRONO_PROVIDER_TIME_T}, @
-  @code{MICRO_BENCHMARK_CHRONO_PROVIDER_CLOCK_T}, @
-  @code{MICRO_BENCHMARK_CHRONO_PROVIDER_GETTIMEOFDAY}, @
-  @code{MICRO_BENCHMARK_CHRONO_PROVIDER_CLOCK_GETTIME}, @
-  @code{MICRO_BENCHMARK_CHRONO_PROVIDER_USER_PROVIDED} @}
-Chronometer type (@pxref{Predefined Chronometers}.)
-@end deftp
-
-@deftypefn {Chronometer Function} micro_benchmark_meter @
-  micro_benchmark_chronometer_create_default (void)
-Create an instance of the default chronometer.  The returned object
-must be released after its use with
-@code{micro_benchmark_chronomenter_release}-
-@end deftypefn
-
-@deftypefn {Chronometer Function} micro_benchmark_meter @
-  micro_benchmark_chronometer_create @
-    (micro_benchmark_clock_type @var{type}, @
-     micro_benchmark_chronometer_provider @var{provider})
-Create an instance of the chronometer indicated by @var{provider} with
-the clock type @var{type}.  The returned object must be released after
-its use with @code{micro_benchmark_chronomenter_release}-
-@end deftypefn
-
-@deftypefn {Chronometer Function} micro_benchmark_meter @
-  micro_benchmark_chronometer_from_meter @
-    (micro_benchmark_clock_type @var{type}, @
-     micro_benchmark_meter @var{base})
-Create an instance of the chornometer @var{base} provided as template.
-The returned object must be released after its use with
-@code{micro_benchmark_chronomenter_release}-
-@end deftypefn
-
-@deftypefn {Chronometer Function} void @
-  micro_benchmark_chronometer_release (micro_benchmark_meter @var{meter})
-Release the chronometer instance @var{meter}.
-@end deftypefn
-
-@deftypefn {Chronometer Function} void @
-  micro_benchmark_chronometer_set_default @
-    (micro_benchmark_meter @var{meter})
-Set @var{meter} as the default chronometer.
-@end deftypefn
-
-@deftypefn {Chronometer Function} micro_benchmark_meter @
-  micro_benchmark_chronometer_get_default (void)
-Retieve the instance stored as the default chronometer.
-@end deftypefn
-
-@c ----------------------------------------------------------------
-@node Timer Reference
-@section Timer Reference
-
-@c TODO
-Timers are devices triggered after some time.
-
-@deftp {Data Type} micro_benchmark_timer_data @{ @
-  void *@var{ptr}, const char *@var{name}, @
-  micro_benchmark_clock_type @var{type}, @
-  micro_benchmark_clock_time @var{resolution} @}
-Timer instance data.
-@end deftp
-
-@deftp {Function Type} micro_benchmark_timer_init_fun_
-@c TODO
-Its prototype is @code{void (*) (micro_benchmark_timer_data *,
-micro_benchmark_clock_type, const void *)}.
-@end deftp
-
-@deftp {Function Type} micro_benchmark_timer_cleanup_fun_
-
-@c TODO
-Its prototype is @code{void (*) (const micro_benchmark_timer_data *)}.
-@end deftp
-
-@deftp {Function Type} micro_benchmark_timer_start_fun_
-@c TODO
-Its prototype is @code{void (*) (void *, micro_benchmark_clock_time)}.
-@end deftp
-
-@deftp {Function Type} micro_benchmark_timer_stop_fun_
-@c TODO
-Its prototype is @code{void (*) (void *)}.
-@end deftp
-
-@deftp {Function Type} micro_benchmark_timer_restart_fun_
-@c TODO
-Its prototype is @code{void (*) (void *)}.
-@end deftp
-
-@deftp {Function Type} micro_benchmark_timer_running_fun_
-@c TODO
-Its prototype is @code{bool (*) (void *)}.
-@end deftp
-
-@deftp {Function Type} micro_benchmark_timer_elapsed_fun_
-@c TODO
-Its prototype is @code{micro_benchmark_clock_time (*) (void *)}.
-@end deftp
-
-@deftp {Data Type} micro_benchmark_timer_definition @{ @
-  @code{micro_benchmark_timer_data} data, @
-  @code{micro_benchmark_timer_init_fun_} init, @
-  @code{micro_benchmark_timer_cleanup_fun_} release, @
-  @code{micro_benchmark_timer_start_fun_} start, @
-  @code{micro_benchmark_timer_stop_fun_} stop, @
-  @code{micro_benchmark_timer_restart_fun_} restart, @
-  @code{micro_benchmark_timer_running_fun_} is_running, @
-  @code{micro_benchmark_timer_elapsed_fun_} elapsed @}
-Timer definition.
-@end deftp
-
-@deftp {Data Type} micro_benchmark_timer
-Pointer to a timer instance.
-@end deftp
-
-@deftypefn {Timer Function} void @
-  micro_benchmark_timer_init @
-    (micro_benchmark_timer_definition *@var{timer}, @
-     micro_benchmark_clock_type @var{type})
-Initialize the @var{timer} instance data to use the provided clock
-@var{type}.
-@end deftypefn
-
-@deftypefn {Timer Function} void @
-  micro_benchmark_timer_init_with_extra @
-    (micro_benchmark_timer_definition *@var{timer}, @
-     micro_benchmark_clock_type @var{type},
-     const void *@var{extra})
-Initialize the @var{timer} instance data to use the provided clock
-@var{type} with the provided data @var{extra} specific of this type.
-@end deftypefn
-
-@deftypefn {Timer Function} void @
-  micro_benchmark_timer_cleanup (micro_benchmark_timer @var{timer})
-Release the instance data of @var{timer}.
-@end deftypefn
-
-
-@deftypefn {Timer Function} micro_benchmark_clock_type @
-  micro_benchmark_timer_get_type (micro_benchmark_timer @var{timer})
-Clock type of the instance @var{timer}.
-@end deftypefn
-
-@deftypefn {Timer Function} {const char *} @
-  micro_benchmark_timer_get_name (micro_benchmark_timer @var{timer})
-Name of the instance @var{timer}.
-@end deftypefn
-
-@deftypefn {Timer Function} micro_benchmark_clock_time @
-  micro_benchmark_timer_get_resolution (micro_benchmark_timer @var{timer})
-Resolution of the instance @var{timer}.
-@end deftypefn
-
-@deftypefn {Timer Function} void @
-  micro_benchmark_timer_start (micro_benchmark_timer @var{timer}, @
-                               micro_benchmark_clock_time @var{deadline})
-Start @var{timer} with the provided @var{deadline}.
-@end deftypefn
-
-@deftypefn {Timer Function} void @
-  micro_benchmark_timer_stop (micro_benchmark_timer @var{timer})
-Stop @var{timer}.
-@end deftypefn
-
-@deftypefn {Timer Function} void @
-  micro_benchmark_timer_restart (micro_benchmark_timer @var{timer})
-Restart @var{timer}.
-@end deftypefn
-
-@deftypefn {Timer Function} bool @
-  micro_benchmark_timer_is_running (micro_benchmark_timer @var{timer})
-Check if the deadline provided @var{timer} has expired.
-@end deftypefn
-
-@deftypefn {Timer Function} micro_benchmark_clock_time @
-  micro_benchmark_timer_elapsed (micro_benchmark_timer @var{timer})
-Check if the elapsed time while @var{timer} was running.
-@end deftypefn
-
-@deftypefn {Timer Function} void @
-  micro_benchmark_timer_set_default (micro_benchmark_timer @var{timer})
-Set @var{timer} as the default timer.
-@end deftypefn
-
-@deftypefn {Timer Function} void @
-  micro_benchmark_timer_set_default_provider @
-    (micro_benchmark_timer_provider @var{provider})
-Set the timer @var{provider} as the default timer.
-@end deftypefn
-
-@deftypefn {Timer Function} micro_benchmark_timer @
-  micro_benchmark_timer_get_default (void)
-Retrieve the instance stored as the default timer.
-@end deftypefn
-
-@c ................................................................
-@node Timer Provider Reference
-@subsection Timer Provider Reference
-
-@deftp {Data Type} micro_benchmark_timer_provider @{ @
-  @code{MICRO_BENCHMARK_TIMER_PROVIDER_DEFAULT}, @
-  @code{MICRO_BENCHMARK_TIMER_PROVIDER_TIMER_T}, @
-  @code{MICRO_BENCHMARK_TIMER_PROVIDER_TIMERFD}, @
-  @code{MICRO_BENCHMARK_TIMER_PROVIDER_FROM_METER}, @
-  @code{MICRO_BENCHMARK_TIMER_PROVIDER_USER_PROVIDED} @}
-Timer type (@pxref{Predefined Timers}.)
-@end deftp
-
-@deftypefn {Timer Function} micro_benchmark_timer @
-  micro_benchmark_timer_create_default (void)
-Create an instance of the default timer.  The returned object must be
-released after its use with @code{micro_benchmark_timer_release}-
-@end deftypefn
-
-@deftypefn {Timer Function} micro_benchmark_timer @
-  micro_benchmark_timer_create @
-    (micro_benchmark_clock_type @var{type}, @
-     micro_benchmark_timer_provider @var{provider})
-Create an instance of the timer indicated by @var{provider} with the
-clock type @var{type}.  The returned object must be released after its
-use with @code{micro_benchmark_timer_release}-
-@end deftypefn
-
-@deftypefn {Timer Function} micro_benchmark_timer @
-  micro_benchmark_timer_from_meter @
-    (micro_benchmark_clock_type @var{type}, @
-     micro_benchmark_chronometer_provider @var{provider})
-Create an instance of a timer adapting the chronometer indicated by
-@var{provider} with the clock type @var{type}.  The returned object
-must be released after its use with
-@code{micro_benchmark_timer_release}-
-@end deftypefn
-
-@deftypefn {Timer Function} micro_benchmark_timer @
-  micro_benchmark_timer_from_provided_meter @
-    (micro_benchmark_clock_type @var{type}, @
-     micro_benchmark_meter @var{base})
-Create an instance of a timer adapting the chronometer @var{base} with
-the clock type @var{type}.  The returned object must be released after
-its use with @code{micro_benchmark_timer_release}-
-@end deftypefn
-
-@deftypefn {Timer Function} micro_benchmark_timer @
-  micro_benchmark_timer_from_template @
-    (micro_benchmark_clock_type @var{type}, @
-     micro_benchmark_meter @var{base})
-Create an instance of a timer based on @var{base} with the provided
-clock @var{type}.  The returned object must be released after its use
-with @code{micro_benchmark_timer_release}-
-@end deftypefn
-
-@deftypefn {Timer Function} void @
-  micro_benchmark_timer_release (micro_benchmark_timer @var{timer})
-Release the timer instance @var{timer}.
-@end deftypefn
-
-@c ----------------------------------------------------------------
-@node Utilities Reference
-@section Utilities Reference
-
-@cindex macros
-@cindex registration, macros
-@c TODO: Update Utilities API
-These are some utilities to make quick and easy a test with
-MicroBenchmark.
-
-@deffn {Utility Macros} MICRO_BENCHMARK_REGISTER_TEST @var{test}
-Register the directed @var{test}.  @code{#@var{test}} will be used as
-the registration name.
+@c ________________________________________________________________
+
+@c C Language Concept
+@defcodeindex clc
+@c C++ Language Concept
+@defcodeindex cpplc
+@c Guile Language Concept
+@defcodeindex glc
+
+@c Macros for arguments
+@macro argzero{}
+()
+@end macro
+@macro argn{a}
+(\a\)
+@end macro
+@c @end macro
+
+@c Macros for disjoint members
+@macro memn{a}
+@{ \a\ @}
+@end macro
+
+@c Macros for disjoint members
+@macro dmem{a}
+@{ \a\ @}
+@end macro
+
+@c Macros for template arguments
+@macro targzero{a}
+<>
+@end macro
+@macro targn{a}
+<\a\>
+@end macro
+
+@c Macro for requisite titles
+@ifnotinfo
+@macro reqtit{a}
+@emph{\a\}
+@end macro
+@end ifnotinfo
+@ifinfo
+@macro reqtit{a}
+\a\
+@end macro
+@end ifinfo
+
+
+@node Common API Concepts
+@unnumbered Common API Concepts
+
+@c TODO: References, format
+The functions of this reference are specified using Floyd-Hoare logic,
+as @emph{P@{Q@}R}, where:
+@itemize
+@item @strong{P} is equivalent to @emph{Preconditions}.
+@item @strong{Q} is equivalent to @emph{Effects}.
+@item @strong{R} is equivalent to @emph{Postconditions}.
+@end itemize
+
+The following order is imposed between these elements:
+@enumerate
+@item Preconditions must be met at the call point.
+@item Effects take place.
+@item Postconditions are guaranteed at the return point.
+@end enumerate
+
+
+The following examples showcase the format used by the API Reference:
+
+@example
+@c *********************************************************************
+@c                   Complex function example
+@c *********************************************************************
+@deftypefn {[Lang] Example Function} {return type} @
+  function_example @argn{@var{ParamType} @var{value}, @dots{}} @
+    @code{extra_qualifiers}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Conditions to be met at the call point.
+@item
+<-- This number is for reference purposes, all preconditions must be
+met at the call point.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Effect produced by the call.
+@item
+Another effect produced by the call when @var{value} has the special
+value @code{foobar}.
+@item
+<-- This number is for reference purposes.  It does not impose an
+order on the effects unless specified otherwise.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+Condition provided after the call.
+@item
+Another condition provided after the call when @var{ParamType} is
+something.
+@item
+<-- This number is for reference purposes, all postconditions must be
+provided at the return point.
+@end enumerate
+
+General comments regarding the function come after the formal
+definition.
+@sp 2
+@end deftypefn
+@c *********************************************************************
+@end example
+
+@example
+@c *********************************************************************
+@deffn {[Lang] Example Function} dynamic_example @var{param} @dots{}
+
+@reqtit{Preconditions}:
+@dots{}
+@sp 2
 @end deffn
+@c *********************************************************************
+@end example
 
-@deffn {Utility Macros} MICRO_BENCHMARK_REGISTER_FULL_TEST @
-  @var{setup} @var{test} @var{teardown}
-Register the directed @var{test} with @var{setup} and @var{teardown}
-for its fixture preparation.  @code{#@var{test}} will be used as the
-registration name.
-@end deffn
+@strong{Note}:
+@itemize
+@item
+The rules of each language apply either implicitly to the definitions
+provided on such language---e.g. @code{NULL} doesn't point to a valid
+object in C.
+@item
+General rules for a language binding may be specified at the start of
+each chapter or section.
+@item
+A type definition may include general rules for the usage of such
+type.
+@end itemize
 
-@deffn {Utility Macros} MICRO_BENCHMARK_REGISTER_NAMED_TEST @
-  @var{name} @var{setup} @var{test} @var{teardown}
-Register the directed @var{test} with @var{setup} and @var{teardown}
-for its fixture preparation.  @var{name} will be used as the
-registration name.
-@end deffn
+@c ================================================================
+@c Chapters separated on specific files.
+@include mbenchmark-c.texi
+@include mbenchmark-c++.texi
+@include mbenchmark-guile.texi
 
-@deffn {Utility Macros} MICRO_BENCHMARK_REGISTER_SIMPLE_TEST @
-  @var{setup} @var{test} @var{teardown}
-
-Register the automatic @var{test} without fixture preparation.
-@code{#@var{test}} will be used as the registration name.
-@end deffn
-
-@deffn {Utility Macros} MICRO_BENCHMARK_REGISTER_AUTO_TEST @
-  @var{setup} @var{test} @var{teardown}
-Register the automatic @var{test} with @var{setup} and @var{teardown}
-for its fixture preparation.  @code{#@var{test}} will be used as the
-registration name.
-@end deffn
-
-@deffn {Utility Macros} MICRO_BENCHMARK_REGISTER_NAMED_AUTO_TEST @
-  @var{name} @var{setup} @var{test} @var{teardown}
-Register the automatic @var{test} with @var{setup} and @var{teardown}
-for its fixture preparation.  @var{name} will be used as the
-registration name.
-@end deffn
-
-@cindex registration, constraints
-@deftp {Function Type} micro_benchmark_static_constraint
-
-Its prototype is @code{void (*) (micro_benchmark_test_case)}.
-@end deftp
-
-@cindex macros, constraints
-@deffn {Utility Macros} MICRO_BENCHMARK_CONSTRAINT_TEST @var{name} @var{fun}
-Call @var{fun}, whose type must be
-@code{micro_benchmark_static_constraint}, to modify the constraints
-of the test case @var{name} before registering it.
-@end deffn
-
-@cindex macros, main
-@cindex main
-@deffn {Utility Macros} MICRO_BENCHMARK_MAIN
-Declare @code{int main (int, char **)}, call
-@code{micro_benchmark_main} and return its value.
-@end deffn
-
-@deftypefn {Utility Function} void @
-  micro_benchmark_main (int @var{argc}, char **@var{argv})
-Main function for test execution.  Parses the arguments, creates a
-suite with the registered tests, executes it and prints its results.
-@end deftypefn
-
-@cindex registration, helper functions
-The following functions are used to implement the registration macros:
-
-@deftypefn {Utility Function} void @
-  micro_benchmark_register_static_test (const char *@var{name}, @
-    micro_benchmark_test @var{test})
-Register @var{test} as @var{name} for its execution through
-@code{micro_benchmark_main}.
-@end deftypefn
-
-@deftypefn {Utility Function} void @
-  micro_benchmark_register_static_constraint (const char *@var{name}, @
-    micro_benchmark_static_constraint @var{const})
-Register the function @var{const} to constraint the test registered as
-@var{name}.
-@end deftypefn
-
-@deftypefn {Utility Function} void @
-  micro_benchmark_init (void)
-Initialize library data; called when the library is loaded.
-@end deftypefn
-
-@deftypefn {Utility Function} void @
-  micro_benchmark_cleanup (void)
-Cleanup library data; called when the library is unloaded.
-@end deftypefn
-
-@node Library Log Reference
-@subsection Library Log Reference
-
-@c TODO: Better doc
-@cindex log
-The library produce messages at different levels of verbosity.
-
-@deftp {Enum Type} micro_benchmark_log_level @{
-  @code{MICRO_BENCHMARK_ERROR_LEVEL}, @
-  @code{MICRO_BENCHMARK_WARNING_LEVEL}, @
-  @code{MICRO_BENCHMARK_INFO_LEVEL}, @
-  @code{MICRO_BENCHMARK_DEBUG_LEVEL}, @
-  @code{MICRO_BENCHMARK_TRACE_LEVEL} @}
-Levels used by the library.
-@end deftp
-
-The following functions control the logging output generated by the
-library:
-
-@deftypefn {Library Log Function} void @
-  micro_benchmark_log_set_output (FILE *@var{out})
-Write log messages to @var{out}.  The default output file is
-@code{stderr}, it is selected if @var{out} is @code{NULL}.
-@end deftypefn
-
-
-@deftypefn {Library Log Function} void @
-  micro_benchmark_set_log_level (micro_benchmark_log_level @var{level})
-Write to the selected output messages with level greater or equal to
-@var{level}.
-@end deftypefn
-
-@deftypefn {Library Log Function} void @
-  micro_benchmark_set_module_log_level @
-    (const char *@var{module}, @
-     micro_benchmark_log_level @var{level})
-Write to the selected output messages from @var{module} with level
-greater or equal to @var{level}.
-@end deftypefn
-
-@node Optimization Utilities Reference
-@subsection Optimization Utilities Reference
-
-TODO
-
-@deffn {Utility Macros} MICRO_BENCHMARK_DO_NOT_OPTIMIZE(@var{lvalue})
-
-Intruct to the compiler to not throw away the contents of @var{lvalue}.
-@end deffn
-
-@deffn {Utility Macros} MICRO_BENCHMARK_COMPILER_BARRIER()
-
-TODO
-@end deffn
-
-@deftypefn {Utility Function} void @
-  micro_benchmark_do_not_optimize (const void *@var{dummy})
-
-TODO
-@end deftypefn
-
+@c ________________________________________________________________
 @c Local Variables:
 @c mode: texinfo
 @c ispell-local-dictionary: "american"

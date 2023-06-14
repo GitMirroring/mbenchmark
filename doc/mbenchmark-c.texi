@@ -1,0 +1,4955 @@
+@c Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+@c
+@c This file is part of MicroBenchmark.
+@c
+@c Permission is granted to copy, distribute and/or modify this
+@c document under the terms of the GNU Free Documentation License,
+@c Version 1.3 or any later version published by the Free Software
+@c Foundation; with no Invariant Sections, no Front-Cover Texts, and
+@c no Back-Cover Texts.
+@c
+@c A copy of the GNU Free Documentation License along with
+@c MicroBenchmark. If not, see <http://www.gnu.org/licenses/>.
+@c ________________________________________________________________
+
+@c -------------------
+@c   C opaque types
+@c -------------------
+@macro clctype{x}
+@clcindex \x\
+@deftp {C Data Type} \x\
+@end macro
+@macro endclctype
+@sp 1
+@end deftp
+@end macro
+
+@c -------------------
+@c      C types
+@c -------------------
+@macro clcdata{x, m}
+@clcindex \x\
+@deftp {C Data Type} \x\ \m\
+@end macro
+@macro endclcdata
+@sp 1
+@end deftp
+@end macro
+
+@c -------------------
+@c   C function-ptr
+@c -------------------
+@macro clcfunp{x}
+@clcindex \x\
+@deftp {C Function Type} \x\
+@end macro
+@macro endclcfunp
+@sp 1
+@end deftp
+@end macro
+
+@c -------------------
+@c     C function
+@c -------------------
+@macro clcfunction{i, r, n, a}
+@clcindex \n\
+@deftypefn {C \i\} {\r\} \n\ \a\
+@end macro
+@macro endclcfunction
+@sp 2
+@end deftypefn
+@end macro
+
+@c -------------------
+@c     C macro
+@c -------------------
+@macro clcmacro{i, n, a}
+@clcindex \n\
+@deffn {C \i\} \n\ \a\
+@end macro
+@macro endclcmacro
+@sp 2
+@end deffn
+@end macro
+
+@c ________________________________________________________________
+@c C Reference
+@node C API Reference
+@chapter C API Reference
+
+@c TODO: More detailed description, move generic concepts to
+@c MicroBenchmark Concepts
+The top level object is called a suite (@pxref{Suite Reference}) which
+is composed by one or more tests.
+
+Tests (@pxref{Test Reference}) are defined by the @code{struct
+micro_benchmark_test_definition}.  These definitions can registered
+onto the suite.
+
+Each test execution is controlled through a state object (@pxref{State
+Reference}), where statistics are collected.
+
+A report with the results (@pxref{Report Reference}) is available once
+the execution has finished.
+
+In addition to these interfaces, utility macros and functions are
+provided (@pxref{Utilities Reference}) to reduce the boilerplate.
+Also, compilers sometimes need hints to not optimize away code under
+test (@pxref{Optimization Utilities Reference}.)
+
+@c TODO WARNING
+MicroBenchmark is on an early stage of development.  The API might
+change in future versions.
+
+@node Suite Reference
+@section Suite Reference
+
+@c TODO: Update Suite API
+The suite is represented by the following type:
+
+@c *********************************************************************
+@clctype{micro_benchmark_suite}
+
+Opaque pointer type.  This object controls the lifetime of their
+derived objects, so all references obtained using an object of this
+type are bound to the lifetime of that object.
+@endclctype
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Suite Function, micro_benchmark_suite,
+micro_benchmark_suite_create, @argn{const char *@var{name}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{name} must point to a valid, zero-ended array of characters.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Creation of a new suite with @var{name} as its name.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is not @code{NULL}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Suite Function, void, micro_benchmark_suite_release,
+@argn{micro_benchmark_suite @var{suite}}}
+
+@reqtit{Precondition}s
+@enumerate
+@item
+@var{suite} has been obtained through
+@code{micro_benchmark_suite_create}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The resources associated to @var{suite} are released.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+Any object pointer obtained through @var{suite}, including
+@var{suite}, is invalidated.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Suite Function, const char *,
+micro_benchmark_suite_get_name,
+@argn{micro_benchmark_suite @var{suite}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{suite} has been obtained through
+@code{micro_benchmark_suite_create}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is equivalent to the one provided @ to the call of
+@code{micro_benchmark_suite_create} that originated this @var{suite}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Suite Function, micro_benchmark_test_case,
+micro_benchmark_suite_register_test,
+@argn{micro_benchmark_suite @var{suite},
+const char *@var{name}, micro_benchmark_test @var{test}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{suite} has been obtained through
+@code{micro_benchmark_suite_create}.
+@item
+@var{name} must point to a valid, zero-ended array of characters.
+@item
+@var{test} must point to a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+@var{test} is added as @var{name} to the test set that @var{suite}
+will run.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is not @code{NULL}.
+@item
+The returned value points to the registered test is enabled.
+@item
+The registered test is enabled.
+@item
+The registered test contains a disjoint copy of @var{test}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Suite Function, size_t,
+micro_benchmark_suite_get_number_of_tests,
+@argn{micro_benchmark_suite @var{suite}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{suite} has been obtained through
+@code{micro_benchmark_suite_create}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The number of tests registered on @var{suite}, including the internal
+test used to calculate the overhead of the framework.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The suite is not modified.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+Note that no interface to retrieve tests by name is provided, as
+several tests might be registered under the same name.
+
+@c *********************************************************************
+@clcfunction{Suite Function, micro_benchmark_test_case,
+micro_benchmark_suite_get_test,
+@argn{micro_benchmark_suite @var{suite}, size_t @var{pos}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{suite} has been obtained through
+@code{micro_benchmark_suite_create}.
+@item
+@var{pos} is less than the value returned by
+@code{micro_benchmark_suite_get_number_of_tests}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The suite is not modified.
+@item
+The return value is a reference to the test case at @var{pos} from
+@var{suite}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Suite Function, void, micro_benchmark_suite_run,
+@argn{micro_benchmark_suite @var{suite}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{suite} has been obtained through
+@code{micro_benchmark_suite_create}.
+@c TODO: Remove this requirement?
+@item
+@code{micro_benchmark_suite_run (@var{suite})} has not been called.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The tests registered on @var{suite} whose status is enabled are run.
+@item
+The tests registered on @var{suite} whose status is not enabled are
+not run.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+A report is available through @code{micro_benchmark_suite_get_report}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Suite Function, micro_benchmark_report,
+micro_benchmark_suite_get_report,
+@argn{micro_benchmark_suite @var{suite}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{suite} has been obtained through
+@code{micro_benchmark_suite_create}.
+@item
+@code{micro_benchmark_suite_run (@var{suite})} has been called.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is not @code{NULL}.
+@item
+The returned value is eport stored on @var{suite}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+@c ----------------------------------------------------------------
+@node Test Reference
+@section Test Reference
+
+@c TODO: Text
+This section shows the types and functions related to the test
+functionality.
+
+The main types is:
+@c *********************************************************************
+@clctype{micro_benchmark_test_case}
+
+Representation of a registered test case.
+@endclctype
+@c *********************************************************************
+
+The following sections explain in depth the definiton of test cases
+and how to associate constraints to their execution.
+
+
+@c ----------------------------------------------------------------
+@node Test Definition Reference
+@subsection Test Definition Reference
+
+@c *********************************************************************
+@clcfunp{micro_benchmark_set_up_fun}
+
+Its prototype is @code{void *(*) (micro_benchmark_test_state)}.
+@endclcfunp
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunp{micro_benchmark_tear_down_fun}
+
+Its prototype is @code{void (*) (micro_benchmark_test_state, void *)}.
+@endclcfunp
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunp{micro_benchmark_auto_test_fun}
+
+Its prototype is @code{void (*) (void *)}.
+@endclcfunp
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunp{micro_benchmark_test_fun}
+
+Its prototype is @code{void (*) (micro_benchmark_test_state)}.
+@endclcfunp
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcdata{micro_benchmark_test_definition, @memn{@code{bool} is_auto,
+@code{micro_benchmark_set_up_fun} set_up,
+@code{micro_benchmark_tear_down_fun} tear_down,
+@code{micro_benchmark_auto_test_fun} auto_test,
+@code{micro_benchmark_test_fun} test}}
+
+Definition of a test case.
+@endclcdata
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clctype{micro_benchmark_test_case_definition}
+
+Opaque type of a registered test case.
+@endclctype
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Test Function, const char *,
+micro_benchmark_test_case_get_name,
+@argn{micro_benchmark_test_case @var{test}}}
+
+@reqtit{Preconditions}
+@enumerate
+@item
+Either:
+@itemize
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_register_test},
+@code{micro_benchmark_suite_get_test} and the associated
+@code{micro_benchmark_suite} is still valid.
+@item
+@var{test} has been received as a parameter on a constraint definition
+and the scope of the function call is still active.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is not @code{NULL}.
+@item
+The returned value is the name used to register the test case.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Test Function, micro_benchmark_test,
+micro_benchmark_test_case_get_definition,
+@argn{micro_benchmark_test_case @var{test}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Either:
+@itemize
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_register_test},
+@code{micro_benchmark_suite_get_test} and the associated
+@code{micro_benchmark_suite} is still valid.
+@item
+@var{test} has been received as a parameter on a constraint definition
+and the scope of the function call is still active.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is not @code{NULL}.
+@item
+The @code{micro_benchmark_test_definition} pointed by the returned
+value contains the same values as the one the provided to
+@code{micro_benchmark_suite_register_test} or
+@code{MICRO_BENCHMARK_REGISTER_} macro family.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Test Function, void,
+micro_benchmark_test_case_set_enabled,
+@argn{micro_benchmark_test_case @var{test}, bool @var{enabled}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Either:
+@itemize
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_register_test},
+@code{micro_benchmark_suite_get_test} and the associated
+@code{micro_benchmark_suite} is still valid.
+@item
+@var{test} has been received as a parameter on a constraint definition
+and the scope of the function call is still active.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Activate the execution of @var{test} if @var{enabled} is @code{true}.
+@item
+Deactivate the execution of @var{test} otherwise.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is not @code{NULL}.
+@item
+The @code{micro_benchmark_test_definition} pointed by the returned
+value contains the same values as the one the provided to
+@code{micro_benchmark_suite_register_test} or
+@code{MICRO_BENCHMARK_REGISTER_} macro family.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Test Function, void, micro_benchmark_test_case_set_data,
+@argn{micro_benchmark_test_case @var{test}, void *@var{data},
+void (*@var{cleanup}) (void *)}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Either:
+@itemize
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_register_test},
+@code{micro_benchmark_suite_get_test} and the associated
+@code{micro_benchmark_suite} is still valid.
+@item
+@var{test} has been received as a parameter on a constraint definition
+and the scope of the function call is still active.
+@end itemize
+@item
+@var{data} points to a valid object.
+@item
+@var{cleanup} points to a valid function for this signature.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+@var{data} is stored on the test case.
+@item
+@var{cleanup} is stored on the test case.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{cleanup} will be called with @var{data} as its parameter at the
+end of @var{test} lifetime.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Test Function, void *,
+micro_benchmark_test_case_get_data,
+@argn{micro_benchmark_test_case @var{test}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Either:
+@itemize
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_register_test},
+@code{micro_benchmark_suite_get_test} and the associated
+@code{micro_benchmark_suite} is still valid.
+@item
+@var{test} has been received as a parameter on a constraint definition
+and the scope of the function call is still active.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the object pointer provided to
+@code{micro_benchmark_test_case_set_data} or @code{NULL} if
+@code{micro_benchmark_test_case_set_data} has not been called.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c ----------------------------------------------------------------
+@node Test Constraints Reference
+@subsection Test Constraints Reference
+
+@c TODO: Update Test Constraints API
+This subsection contains the different static constraints that can be
+applied to a test case.
+
+@cindex test case @subentry constraints
+The following functions modify the constraints applied to the test
+case execution:
+
+@c *********************************************************************
+@clcfunction{Test Function, void,
+micro_benchmark_test_case_add_dimension,
+@argn{micro_benchmark_test_case @var{test}, size_t @var{num_sizes},
+const size_t *@var{sizes}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Either:
+@itemize
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_register_test},
+@code{micro_benchmark_suite_get_test} and the associated
+@code{micro_benchmark_suite} is still valid.
+@item
+@var{test} has been received as a parameter on a constraint definition
+and the scope of the function call is still active.
+@end itemize
+@item
+@var{sizes} points to a valid object or an array of them.
+@item
+@var{num_sizes} is greater than 0.
+@item
+@var{num_sizes} less or equal to the number of elements pointed by
+@var{sizes}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The test will be executed as many times as needed to explore all the
+possible combinations of the values pointed by @var{sizes} and all the
+previously stored combinations.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{test} contains a disjoint copy of the values pointed by
+@var{sizes}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Test Function, size_t,
+micro_benchmark_test_case_dimensions,
+@argn{micro_benchmark_test_case @var{test}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Either:
+@itemize
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_register_test},
+@code{micro_benchmark_suite_get_test} and the associated
+@code{micro_benchmark_suite} is still valid.
+@item
+@var{test} has been received as a parameter on a constraint definition
+and the scope of the function call is still active.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The test will be executed as many times as needed to explore all the
+possible combinations of the values pointed by @var{sizes} and all the
+previously stored combinations.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the number of dimensions provided to @var{test}
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Test Function, void,
+micro_benchmark_test_case_get_dimension,
+@argn{micro_benchmark_test_case @var{test}, size_t @var{dimension},
+size_t *@var{n_sizes}, const size_t **@var{sizes}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Either:
+@itemize
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_register_test},
+@code{micro_benchmark_suite_get_test} and the associated
+@code{micro_benchmark_suite} is still valid.
+@item
+@var{test} has been received as a parameter on a constraint definition
+and the scope of the function call is still active.
+@end itemize
+@item
+@var{dimension} is less than the value returned by
+@code{micro_benchmark_test_case_dimensions}.
+@item
+@var{n_sizes} points to a valid object.
+@item
+@var{sizes} points to a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Write on the object pointed by @var{n_sizes}.
+@item
+Write on the object pointed by @var{sizes}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The object pointed by @var{sizes} point to a valid array.
+@item
+The object pointed by @var{n_sizes} contains the size of the array
+pointed by @code{*}@var{sizes}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Test Function, void,
+micro_benchmark_test_case_skip_iterations,
+@argn{micro_benchmark_test_case @var{test}, size_t @var{number}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Either:
+@itemize
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_register_test},
+@code{micro_benchmark_suite_get_test} and the associated
+@code{micro_benchmark_suite} is still valid.
+@item
+@var{test} has been received as a parameter on a constraint definition
+and the scope of the function call is still active.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+@var{test} is modified.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{test} execution will perform @var{number} iterations before start
+taking performance measurements.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Test Function, size_t,
+micro_benchmark_test_case_iterations_to_skip,
+@argn{micro_benchmark_test_case @var{test}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Either:
+@itemize
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_register_test},
+@code{micro_benchmark_suite_get_test} and the associated
+@code{micro_benchmark_suite} is still valid.
+@item
+@var{test} has been received as a parameter on a constraint definition
+and the scope of the function call is still active.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the number of iterations that @var{test} will
+performed before start taking performance measurements of its
+execution.
+@item
+If @code{micro_benchmark_test_case_skip_iterations} has been called
+with @var{test} as its parameter, the returned value is the one
+provided to @code{micro_benchmark_test_case_skip_iterations}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@cindex test case @subentry iteration limits
+The following functions control the number of iterations performed by
+the code under test.
+
+@c *********************************************************************
+@clcfunction{Test Function, void,
+micro_benchmark_test_case_limit_iterations,
+@argn{micro_benchmark_test_case @var{test},
+size_t @var{min_iterations}, size_t @var{max_iterations}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Either:
+@itemize
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_register_test},
+@code{micro_benchmark_suite_get_test} and the associated
+@code{micro_benchmark_suite} is still valid.
+@item
+@var{test} has been received as a parameter on a constraint definition
+and the scope of the function call is still active.
+@end itemize
+@item
+Either:
+@itemize
+@item
+@var{max_iterations} is zero.
+@item
+@var{max_iterations} is greater or equal than @var{min_iterations}.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+@var{test} is modified.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The total number of iterations performed on each execution of
+@var{test}, without taking into account the iterations skipped, will
+be greater or equal than @var{min_iterations}.
+@item
+If @var{max_iterations} is greater than 0, the total number@ of
+iterations performed on each execution of @var{test}, without taking
+into account the iterations skipped, will be less or equal than
+@var{max_iterations}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Test Function, size_t,
+micro_benchmark_test_case_max_iterations,
+@argn{micro_benchmark_test_case @var{test}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Either:
+@itemize
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_register_test},
+@code{micro_benchmark_suite_get_test} and the associated
+@code{micro_benchmark_suite} is still valid.
+@item
+@var{test} has been received as a parameter on a constraint definition
+and the scope of the function call is still active.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the maximum iterations performed on each
+execution of @var{test}, without taking into account the iterations
+skipped.  A value of 0 means no limit on the number of iterations.
+@item
+If @code{micro_benchmark_test_case_limit_iterations} was called and
+the parameter @var{max_iterations} was not zero, the returned value is
+the parameter provided to that call.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Test Function, size_t,
+micro_benchmark_test_case_min_iterations,
+@argn{micro_benchmark_test_case @var{test}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Either:
+@itemize
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_register_test},
+@code{micro_benchmark_suite_get_test} and the associated
+@code{micro_benchmark_suite} is still valid.
+@item
+@var{test} has been received as a parameter on a constraint definition
+and the scope of the function call is still active.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the minimum iterations performed on each
+execution of @var{test}, without taking into account the iterations
+skipped.
+@item
+If @code{micro_benchmark_test_case_limit_iterations} was called, the
+returned value is the value provided by the parameter
+@var{min_iterations} to that call.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@cindex test case @subentry sample limits
+The following functions limit of iterations performed on each
+measurement sample taken, or query these limits.
+
+@c *********************************************************************
+@clcfunction{Test Function, void,
+micro_benchmark_test_case_limit_samples,
+@argn{micro_benchmark_test_case @var{test},
+size_t @var{min_iterations}, size_t @var{max_iterations}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Either:
+@itemize
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_register_test}.
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_get_test}.
+@item
+@var{test} has been received as a parameter on a constraint definition
+and the scope of that function call is still active.
+@end itemize
+@item
+The suite associated to @var{test} is still valid.
+@item
+Either:
+@itemize
+@item
+@var{max_iterations} is zero.
+@item
+@var{max_iterations} is greater or equal than @var{min_iterations}.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+@var{test} sample limits are modified, previous values provided to
+this functions stop taking effect.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The total number of iterations performed on each measurement sample
+interval during the next execution of @var{test} will be greater or
+equal than @var{min_iterations}.
+@item
+The total number of iterations performed on each measurement sample
+interval during the next execution of @var{test} will be less or equal
+than @var{max_iterations}, if @var{max_iterations} is a positive,
+non-zero value.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Test Function, size_t,
+micro_benchmark_test_case_min_sample_iterations,
+@argn{micro_benchmark_test_case @var{test}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Either:
+@itemize
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_register_test},
+@code{micro_benchmark_suite_get_test} and the associated
+@code{micro_benchmark_suite} is still valid.
+@item
+@var{test} has been received as a parameter on a constraint definition
+and the scope of the function call is still active.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the minimum number of iterations performed on
+each measurement sample taken during @var{test} execution.
+@item
+If @code{micro_benchmark_test_case_limit_sample_iterations} was
+called, the returned value is the value provided by the parameter
+@var{min_iterations} to that call.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Test Function, size_t,
+micro_benchmark_test_case_max_sample_iterations,
+@argn{micro_benchmark_test_case @var{test}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Either:
+@itemize
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_register_test},
+@code{micro_benchmark_suite_get_test} and the associated
+@code{micro_benchmark_suite} is still valid.
+@item
+@var{test} has been received as a parameter on a constraint definition
+and the scope of the function call is still active.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the maximum number of iterations performed on
+each measurement sample taken during @var{test} execution.
+@item
+If @code{micro_benchmark_test_case_limit_sample_iterations} was
+called, the returned value is the value provided by the parameter
+@var{max_iterations} to that call.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@cindex test case @subentry time limits
+The following functions control the maximum time spent executing of
+test code.
+
+@c *********************************************************************
+@clcfunction{Test Function, void,
+micro_benchmark_test_case_set_max_time,
+@argn{micro_benchmark_test_case @var{test},
+micro_benchmark_clock_time @var{deadline}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Either:
+@itemize
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_register_test},
+@code{micro_benchmark_suite_get_test} and the associated
+@code{micro_benchmark_suite} is still valid.
+@item
+@var{test} has been received as a parameter on a constraint definition
+and the scope of the function call is still active.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+@var{test} is modified.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+If @var{deadline} is non-zero, the test state will not request more
+iterations once the time spent on the test execution is greater or
+equal to the provided @var{deadline} and the minimum number of
+iterations has been reached.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Test Function, void,
+micro_benchmark_test_case_set_chrono,
+@argn{micro_benchmark_test_case @var{test},
+micro_benchmark_clock_type @var{type},
+micro_benchmark_chronometer_provider @var{provider}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Either:
+@itemize
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_register_test},
+@code{micro_benchmark_suite_get_test} and the associated
+@code{micro_benchmark_suite} is still valid.
+@item
+@var{test} has been received as a parameter on a constraint definition
+and the scope of the function call is still active.
+@end itemize
+@item
+@var{provider} is not
+@code{MICRO_BENCHMARK_CHRONO_PROVIDER_USER_PROVIDED}.
+@item
+@var{provider} is available for the system.
+@item
+@var{type} is available for @var{provider}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+@var{test} is modified.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The clock represented by @var{type}/@var{provider} will be used to
+perform time measurements during @var{test} execution.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Test Function, void,
+micro_benchmark_test_case_set_custom_chrono,
+@argn{micro_benchmark_test_case @var{test},
+micro_benchmark_clock_type @var{type},
+micro_benchmark_meter @var{meter}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Either:
+@itemize
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_register_test},
+@code{micro_benchmark_suite_get_test} and the associated
+@code{micro_benchmark_suite} is still valid.
+@item
+@var{test} has been received as a parameter on a constraint definition
+and the scope of the function call is still active.
+@end itemize
+@item
+@var{meter} is a chronometer.
+@item
+@var{meter} implements @var{type}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+A disjoint copy of the object pointed by @var{meter} is stored into
+@var{test} and initialized with @var{type}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+An instance similar to @var{meter} will be used to perform time
+measurements during @var{test} execution.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Test Function, void,
+micro_benchmark_test_case_set_calculator,
+@argn{micro_benchmark_test_case @var{test},
+micro_benchmark_custom_time_calculator @var{calculator}}}
+
+@c TODO
+Set custom statistical @var{calculator} for @var{test}.
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcdata{micro_benchmark_custom_meter,
+@memn{@code{micro_benchmark_meter} meter,
+@code{micro_benchmark_custom_sample_collector} collector}}
+
+@c TODO
+Custom meter definition.
+@endclcdata
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Test Function, void, micro_benchmark_test_case_add_meter,
+@argn{micro_benchmark_test_case @var{test},
+micro_benchmark_custom_meter @var{meter}}}
+
+Add custom @var{meter} to @var{test}.  Data pointer provided by the
+user for @var{test}.
+@endclcfunction
+@c *********************************************************************
+
+@c ----------------------------------------------------------------
+@node State Reference
+@section State Reference
+
+@c TODO: Enhance doc...
+Note: the lifetime of test state objects is semantically bound to the
+call where it is received as parameter.  Once the scope of the
+function call ends, the object is not considered valid
+anymore@footnote{This includes using the reference obtained at the set
+up stage during the test or tear down stages, or the reference
+obtained at the test stage during tear down.} and any usage of its
+value is undefined.
+
+
+@c *********************************************************************
+@clctype{micro_benchmark_test_state}
+
+Opaque type, representation of the internal state of the test
+execution.
+@endclctype
+@c *********************************************************************
+
+
+@cindex keep running?
+The following function is the main driver of the benchmark.  It
+performs the data collection and determines if the test code must be
+executed again.
+
+@c *********************************************************************
+@clcfunction{Test State Function, bool,
+micro_benchmark_state_keep_running,
+@argn{micro_benchmark_test_state @var{state}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{state} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Performance measurements are performed and stored on @var{state}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is @code{true} if the test should perform at least
+one iteration more according to its constraints.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Test State Function, size_t,
+micro_benchmark_state_get_dimensions,
+@argn{micro_benchmark_test_state @var{state}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{state} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the number of dimensions provided to the test
+associated to @var{state}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Test State Function, size_t,
+micro_benchmark_state_get_size,
+@argn{micro_benchmark_test_state @var{state}, size_t @var{dimension}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{state} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+If @code{micro_benchmark_test_case_add_dimension} was called at least
+@var{dimension}+1 times, the returned value is one of the values
+provided @ call number @var{dimension}, starting from 0, to
+@code{micro_benchmark_test_case_add_dimension} to the test associated
+to @var{state}.
+@item
+The value returned is zero when
+@code{micro_benchmark_test_case_add_dimension} was called less than
+@var{dimension}+1 times.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Test State Function, void *,
+micro_benchmark_state_get_data,
+@argn{micro_benchmark_test_state @var{state}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{state} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+During the set up stage, the value returned is @code{NULL} unless
+@code{micro_benchmark_test_case_set_data} was called.  In the latter
+case, the value of the object pointer provided to
+@code{micro_benchmark_test_case_set_data} is returned.
+@item
+During the tear down and test stages, the value returned is undefined
+unless @code{micro_benchmark_test_case_set_data} was called.  In the
+latter case, the value of the object pointer provided to
+@code{micro_benchmark_test_case_set_data} is returned.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Test State Function, void,
+micro_benchmark_state_set_name,
+@argn{micro_benchmark_test_state @var{state}, const char *@var{name}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{state} is a valid object.
+@item
+@var{name} must point to a valid, zero-ended array of characters.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+A disjoint copy of the characters pointed by @var{name} is stored by
+@var{state}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The last value provided to this call is used as name for the test
+execution report of the execution associated to @var{state}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Test State Function, const char *,
+micro_benchmark_state_get_name,
+@argn{micro_benchmark_test_state @var{state}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{state} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned points to a valid, zero-ended array of characters.
+@item
+If @code{micro_benchmark_state_set_name} was called, the value
+returned is equivalent to the value provided to
+@code{micro_benchmark_state_set_name}.
+@item
+If @code{micro_benchmark_state_set_name} was not called, the value
+returned is equivalent to the value provided to
+@code{micro_benchmark_suite_register_test}.
+@item
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c ----------------------------------------------------------------
+@node Report Reference
+@section Report Reference
+
+@c TODO
+This section documents the report generated by a suite execution
+(@pxref{Suite Report Reference}), the report of each test contained on
+the suite (@pxref{Test Report Reference}) and the report of each
+execution of a test case (@pxref{Test Execution Report}.)  The last
+section contains useful functionality to print the data stored into
+reports with predefined formats (@pxref{Output Reference}).
+
+@c ----------------------------------------------------------------
+@node Suite Report Reference
+@subsection Suite Report Reference
+@cindex suite report
+@cindex report @subentry suite
+@c TODO
+
+@c *********************************************************************
+@clctype{micro_benchmark_report}
+
+Opaque representation of the information collected by the suite
+execution.
+
+The lifetime of these objects is bound to the suite that generated
+them.  Calling @code{micro_benchmark_suite_release} ends the lifetime
+of all reports associated to that suite.
+@endclctype
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, const char *,
+micro_benchmark_report_get_name,
+@argn{micro_benchmark_report @var{report}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} must have been obtained as the return value of a call to
+@code{micro_benchmark_suite_get_report}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned points to a valid, zero-ended array of characters.
+@item
+The value returned is equivalent to the value provided to the call of
+@code{micro_benchmark_suite_create} that returned the suite associated
+to @var{report}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, size_t,
+micro_benchmark_report_get_number_of_tests,
+@argn{micro_benchmark_report @var{report}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} must have been obtained as the return value of a call to
+@code{micro_benchmark_suite_get_report}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the number of test cases executed by the suite
+associated to @var{report}.
+@item
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, micro_benchmark_test_report,
+micro_benchmark_report_get_test_report,
+@argn{micro_benchmark_report @var{report}, size_t @var{number}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} must have been obtained as the return value of a call to
+@code{micro_benchmark_suite_get_report}.
+@item
+@var{number} is less than the value returned by
+@code{micro_benchmark_report_get_number_of_tests (@var{report})}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is a valid object.
+@item
+The returned value contains the results of the test case @var{number}
+stored on @var{report}, counting from zero.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+@c ................................................................
+@node Test Report Reference
+@subsection Test Report Reference
+
+@cindex test report
+@cindex report @subentry test
+@c TODO
+This section documents the reported data from a provided test case.
+
+@c *********************************************************************
+@clctype{micro_benchmark_test_report}
+
+Opaque representation of the information collected from a test case.
+
+The lifetime of these objects is bound to the suite that generated
+them.  Calling @code{micro_benchmark_suite_release} ends the lifetime
+of all reports associated to that suite.
+@endclctype
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, const char *,
+micro_benchmark_test_report_get_name,
+@argn{micro_benchmark_test_report @var{report}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} must have been obtained as the return value of a call to
+@code{micro_benchmark_report_get_test_report}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned points to a valid, zero-ended array of characters.
+@item
+The value returned is equivalent to the value provided at the
+@code{micro_benchmark_suite_register_test} call.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, size_t,
+micro_benchmark_test_report_get_num_executions,
+@argn{micro_benchmark_test_report @var{report}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} must have been obtained as the return value of a call to
+@code{micro_benchmark_suite_get_report}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the number of executions performed of the test
+case associated to @var{report}.
+@item
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, micro_benchmark_exec_report,
+micro_benchmark_test_report_get_exec_report,
+@argn{micro_benchmark_test_report @var{report}, size_t @var{number}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} must have been obtained as the return value of a call to
+@code{micro_benchmark_report_get_test_report}.
+@item
+@var{number} is less than the value returned by
+@code{micro_benchmark_test_report_get_num_executions (@var{report})}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+
+@item
+The returned value is a valid object.
+@item
+The returned value contains the results of the test execution
+@var{number} stored on @var{report}, counting from zero.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+@node Test Execution Report
+@subsection Test Execution Report
+
+@cindex test execution report
+@cindex report @subentry test execution
+@c TODO
+This section documents the reported data from an execution of a
+provided test.
+
+@c *********************************************************************
+@clctype{micro_benchmark_exec_report}
+
+Opaque representation of the information collected from a test case
+execution.  Certain constraints, such as size dimensions, require
+several executions of the same test case.
+
+The lifetime of these objects is bound to the suite that generated
+them.  Calling @code{micro_benchmark_suite_release} ends the lifetime
+of all reports associated to that suite.
+@endclctype
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, const char *,
+micro_benchmark_exec_report_get_name,
+@argn{micro_benchmark_exec_report @var{report}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} must have been obtained as the return value of a call to
+@code{micro_benchmark_test_report_get_exec_report}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned points to a valid, zero-ended array of characters,
+representing the name of this test execution.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, void,
+micro_benchmark_exec_report_get_sizes,
+@argn{micro_benchmark_exec_report @var{report},
+const size_t **@var{sizes}, size_t *@var{dimensions}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} must have been obtained as the return value of a call to
+@code{micro_benchmark_test_report_get_exec_report}.
+@item
+@var{sizes} must point to a valid object.
+@item
+@var{dimensions} must point to a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The object pointed by @var{dimensions} contains the size of the array
+pointed by @var{sizes}, or zero.
+@item
+If @var{dimensions} is zero, the value of the object pointed by
+@var{sizes} is not changed.  When @var{dimensions} is greater than
+zero, The object pointed by @var{sizes} points to an array of @
+objects whose values are equivalent to the ones provided for the test
+execution associated to @var{report}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, size_t,
+micro_benchmark_exec_report_num_time_samples,
+@argn{micro_benchmark_exec_report @var{report}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} must have been obtained as the return value of a call to
+@code{micro_benchmark_test_report_get_exec_report}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The number of time samples stored on @var{report}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, micro_benchmark_time_sample,
+micro_benchmark_exec_report_get_time_sample,
+@argn{micro_benchmark_exec_report @var{report}, size_t @var{n}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} must have been obtained as the return value of a call to
+@code{micro_benchmark_test_report_get_exec_report}.
+@item
+@var{n} is less than the value returned by
+@code{micro_benchmark_exec_report_get_num_time_samples
+(@var{report})}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned is the the time sample @var{n} collected by the
+test case execution associated to @var{report}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@cindex test execution report @subentry aggregated data
+@cindex aggregated data
+@c TODO
+The following functions access to the aggregated statistical data of
+the test execution report.
+
+@c *********************************************************************
+@clcfunction{Report Function, size_t,
+micro_benchmark_exec_report_get_iterations,
+@argn{micro_benchmark_exec_report @var{report}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} must have been obtained as the return value of a call to
+@code{micro_benchmark_test_report_get_exec_report}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned is the number of sampled iterations by the test
+case execution associated to @var{report}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, size_t,
+micro_benchmark_exec_report_total_iterations,
+@argn{micro_benchmark_exec_report @var{report}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} must have been obtained as the return value of a call to
+@code{micro_benchmark_test_report_get_exec_report}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned is the total number of iterations performed by the
+test case execution associated to @var{report}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, micro_benchmark_clock_time,
+micro_benchmark_exec_report_total_time,
+@argn{micro_benchmark_exec_report @var{report}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} must have been obtained as the return value of a call to
+@code{micro_benchmark_test_report_get_exec_report}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned is the total time, including library overhead,
+spent on the test case execution associated to @var{report}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, size_t,
+micro_benchmark_exec_report_total_samples,
+@argn{micro_benchmark_exec_report @var{report}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} must have been obtained as the return value of a call to
+@code{micro_benchmark_test_report_get_exec_report}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned is the total number of samples collected by the
+test case execution associated to @var{report}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, size_t,
+micro_benchmark_exec_report_used_samples,
+@argn{micro_benchmark_exec_report @var{report}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} must have been obtained as the return value of a call to
+@code{micro_benchmark_test_report_get_exec_report}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned is the number of samples used for the statistical
+data aggregation of the test case execution associated to
+@var{report}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, micro_benchmark_stats_value,
+micro_benchmark_exec_report_iteration_time,
+@argn{micro_benchmark_exec_report @var{report}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} must have been obtained as the return value of a call to
+@code{micro_benchmark_test_report_get_exec_report}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned contains the statistical values calculated with
+regard of the time elapsed per iteration of the test case execution
+associated to @var{report}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, micro_benchmark_stats_value,
+micro_benchmark_exec_report_sample_time,
+@argn{micro_benchmark_exec_report @var{report}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} must have been obtained as the return value of a call to
+@code{micro_benchmark_test_report_get_exec_report}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned contains the statistical values calculated with
+regard of the sample time of the test case execution associated to
+@var{report}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, micro_benchmark_stats_value,
+micro_benchmark_exec_report_sample_iterations,
+@argn{micro_benchmark_exec_report @var{report}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} must have been obtained as the return value of a call to
+@code{micro_benchmark_test_report_get_exec_report}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned contains the statistical values calculated with
+regard of the iterations per sample of the test case execution
+associated to @var{report}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@cindex test execution report @subentry additional data
+@cindex additional data
+The report can contain additional data collected during the test
+execution (@pxref{Custom Data Collection Reference}.)
+
+Note: This API is still on a very early stage, expect changes.
+
+
+@c *********************************************************************
+@clcdata{micro_benchmark_report_extra_data,
+@memn{@code{const char*}name,
+@code{size_t} size,
+@code{const char **}keys,
+@code{const char**}values}}
+
+@c TODO: Define memory management (point to meter collection?)
+Additional data collected.  @code{name} identifies the data.  The
+length of @code{keys} and @code{values} must be greater or equal than
+@code{size}.
+@endclcdata
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunp{micro_benchmark_report_extractor_fun}
+
+Extract a printable representation of the collected data.  Its
+prototype is @code{micro_benchmark_report_extra_data (*) (void *)}.
+@endclcfunp
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, size_t,
+micro_benchmark_exec_report_number_of_meters,
+@argn{micro_benchmark_exec_report @var{report}}}
+
+Note: Not specified yet.
+
+Return the number of custom meters whose data has been collected onto
+@var{report}.
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, size_t,
+micro_benchmark_exec_report_meter_num_samples,
+@argn{micro_benchmark_exec_report @var{report}, size_t @var{meter}}}
+
+Note: Not specified yet.
+
+Return the number of samples collected by @var{meter} onto
+@var{report}.  @var{meter} must be less than the value returned by
+@code{micro_benchmark_exec_report_number_of_meters}.
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, micro_benchmark_stats_sample_type,
+micro_benchmark_exec_report_meter_sample_type,
+@argn{micro_benchmark_exec_report @var{report}, size_t @var{meter}}}
+
+Note: Not specified yet.
+
+Return the type of samples collected by @var{meter} onto @var{report}.
+@var{meter} must be less than the value returned by
+@code{micro_benchmark_exec_report_number_of_meters}.
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, micro_benchmark_stats_generic_sample,
+micro_benchmark_exec_report_meter_get_sample,
+@argn{micro_benchmark_exec_report @var{report}, size_t @var{meter},
+size_t @var{pos}}}
+
+Note: Not specified yet.
+
+Return the sample @var{pos} collected by @var{meter} onto
+@var{report}.  @var{meter} must be less than the value returned by
+@code{micro_benchmark_exec_report_number_of_meters (@var{report})} and
+@var{pos} must be less than the value returned by
+@code{micro_benchmark_exec_report_meter_num_samples}.
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, micro_benchmark_report_extra_data,
+micro_benchmark_exec_report_get_extra_data,
+@argn{micro_benchmark_exec_report @var{report}, size_t @var{pos}}}
+
+Note: Not specified yet.
+
+Extract the custom data stored on @var{report} from meter @var{pos}.
+@endclcfunction
+@c *********************************************************************
+
+@c ................................................................
+@node Output Reference
+@subsection Output Reference
+
+@cindex report @subentry output
+@cindex report output
+@cindex suite output
+@c TODO
+This section documents the output of the reported data.
+
+@c *********************************************************************
+@clcdata{micro_benchmark_output_type,
+@dmem{@code{MICRO_BENCHMARK_CONSOLE_OUTPUT},
+@code{MICRO_BENCHMARK_TEXT_OUTPUT},
+@code{MICRO_BENCHMARK_LISP_OUTPUT}}}
+
+Predefined output formats:
+@itemize
+@item
+@xref{Console Output} for a more detailed description of the format
+produced by @code{MICRO_BENCHMARK_CONSOLE_OUTPUT}.
+@item
+@xref{Text Output} for a more detailed description of the format
+produced by @code{MICRO_BENCHMARK_TEXT_OUTPUT}.
+@item
+@xref{Lisp Output} for a more detailed description of the format
+produced by @code{MICRO_BENCHMARK_LISP_OUTPUT}.
+@end itemize
+@endclcdata
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcdata{micro_benchmark_output_stat,
+@dmem{@code{MICRO_BENCHMARK_STAT_NONE},
+@code{MICRO_BENCHMARK_STAT_MEAN},
+@code{MICRO_BENCHMARK_STAT_VARIANCE},
+@code{MICRO_BENCHMARK_STAT_STD_DEVIATION},
+@code{MICRO_BENCHMARK_STAT_BASIC}, @code{MICRO_BENCHMARK_STAT_ALL}}}
+
+Provided statistical values.
+
+@itemize
+@item
+The values can be joined with @code{|} to select both values.
+@item
+The value @code{BASIC} is equivalent to @code{MEAN | STD_DEVIATION}.
+@item
+The value @code{ALL} is is equivalent to @code{MEAN | VARIANCE |
+STD_DEVIATION}.
+@end itemize
+@endclcdata
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcdata{micro_benchmark_output_values, @memn{@code{bool} self_test,
+@code{bool} size_constraints, @code{bool} total_time, @code{bool}
+total_iterations, @code{bool} iterations, @code{bool} total_samples,
+@code{bool} samples, @code{bool} extra_data,
+@code{micro_benchmark_output_stat} iteration_times,
+@code{micro_benchmark_output_stat} sample_times,
+@code{micro_benchmark_output_stat} batch_stats}}
+
+Each field determines the output of a value of the report.
+@endclcdata
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, micro_benchmark_output_values,
+micro_benchmark_get_default_output_values, @argzero{}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+No additional precondition.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+If @code{micro_benchmark_set_default_output_values} was called, the
+returned value is equivalent to the parameter provided to the last
+call in effect of @code{micro_benchmark_set_default_output_values}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Output Function, void,
+micro_benchmark_set_default_output_values,
+@argn{micro_benchmark_output_values @var{new_values}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+No additional precondition.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Change default output values.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The output functions that do not accept a parameter of type
+@code{micro_benchmark_output_values} will use the values provided by
+@var{new_values} to the last call of this function.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Output Function, void, micro_benchmark_write_report,
+@argn{micro_benchmark_report @var{report}, FILE *@var{out},
+micro_benchmark_output_type @var{type}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} must have been obtained as the return value of a call to
+@code{micro_benchmark_test_report_get_exec_report}.
+@item
+@var{out} is ready to receive an indeterminate number of characters.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Write the values from @var{report} determined by
+@code{micro_benchmark_get_default_output_values} on @var{out} with
+output format @var{type}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{out} has successfully received the formatted data stored on
+@var{report}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Output Function, void,
+micro_benchmark_write_custom_report, @argn{micro_benchmark_report
+@var{report}, FILE *@var{out}, micro_benchmark_output_type @var{type},
+const micro_benchmark_output_values *@var{values}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} must have been obtained as the return value of a call to
+@code{micro_benchmark_test_report_get_exec_report}.
+@item
+@var{out} is ready to receive an indeterminate number of characters.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Write the values from @var{report} determined by @var{values} on
+@var{out} with the output format @var{type}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{out} has successfully received the formatted data stored on
+@var{report}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Report Function, void, micro_benchmark_print_report,
+@argn{micro_benchmark_report @var{report}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} must have been obtained as the return value of a call to
+@code{micro_benchmark_test_report_get_exec_report}.
+@item
+The standard output is ready to receive an indeterminate number of
+characters.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Write the values from @var{report} determined by
+@code{micro_benchmark_get_default_output_values} on the standard
+output with the console format.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The standard output has successfully received the formatted data
+stored on @var{report}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Output Function, void,
+micro_benchmark_print_custom_report,
+@argn{micro_benchmark_report @var{report},
+const micro_benchmark_output_values *@var{values}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} must have been obtained as the return value of a call to
+@code{micro_benchmark_test_report_get_exec_report}.
+@item
+The standard output is ready to receive an indeterminate number of
+characters.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Write the values from @var{report} determined by @var{values} on
+@var{out} with the console output format.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The standard output has successfully received the formatted data
+stored on @var{report}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c ----------------------------------------------------------------
+@node Data Collection Reference
+@section Data Collection reference
+
+@cindex data collection
+@cindex statistics
+@cindex report @subentry statistics
+This section details the data collected and reported by
+MicroBenchmark.
+
+@c *********************************************************************
+@clcdata{micro_benchmark_stats_sample_type,
+@dmem{@code{MICRO_BENCHMARK_SAMPLE_INT64},
+@code{MICRO_BENCHMARK_SAMPLE_UINT64},
+@code{MICRO_BENCHMARK_SAMPLE_DOUBLE},
+@code{MICRO_BENCHMARK_SAMPLE_TIME},
+@code{MICRO_BENCHMARK_SAMPLE_SMALL_BUFFER},
+@code{MICRO_BENCHMARK_SAMPLE_USER_PROVIDED}}}
+
+Type of data collected.
+@endclcdata
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcdata{micro_benchmark_stats_meter_sample, @dmem{@code{int64_t}
+integer, @code{uint64_t} modular, @code{double} floating_point,
+@code{micro_benchmark_clock_time} time, @code{unsigned char}
+buffer@code{[MICRO_BENCHMARK_SAMPLE_SB_SIZE]}, @code{void
+*}user_provided}}
+
+Union of the data collection types.
+@endclcdata
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcdata{micro_benchmark_stats_generic_sample_data, @memn{@code{bool}
+discarded, @code{size_t} iterations,
+@code{micro_benchmark_stats_meter_sample} value}}
+
+Generic data sampled on a test execution.
+@endclcdata
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clctype{micro_benchmark_stats_generic_sample}
+
+Pointer to a collected sample.
+@endclctype
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clctype{micro_benchmark_stats_generic_samples}
+
+Pointer to an array of samples.  It is effectively the same type as
+@code{micro_benchmark_stats_generic_sample} and it's meant for
+documentation purposes only.
+@endclctype
+@c *********************************************************************
+
+@c ................................................................
+@node Custom Data Collection Reference
+@subsection Custom Data Collection Reference
+
+@cindex custom data collection
+@cindex data collection @subentry custom
+@cindex stats @subentry custom data collection
+
+@c *********************************************************************
+@clcfunp{micro_benchmark_custom_sample_create_data_fun}
+
+Its prototype is @code{void *(*) (void)}.
+@endclcfunp
+@c *********************************************************************
+
+@c *********************************************************************
+@clcfunp{micro_benchmark_custom_sample_release_data_fun}
+
+Its prototype is @code{void (*) (void *)};
+@endclcfunp
+@c *********************************************************************
+
+@c *********************************************************************
+@clcfunp{micro_benchmark_custom_sample_collector_fun}
+
+Its prototype is @code{void (*) (void *, size_t,
+micro_benchmark_stats_generic_samples)}.
+@endclcfunp
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcdata{micro_benchmark_custom_sample_collector,
+@memn{@code{micro_benchmark_custom_sample_create_data_fun}
+create_data, @code{micro_benchmark_custom_sample_release_data_fun}
+release_data, @code{micro_benchmark_custom_sample_collector_fun}
+parse_samples, @code{micro_benchmark_report_extractor_fun} get_data}}
+
+Custom data collection.
+@endclcdata
+@c *********************************************************************
+
+@c *********************************************************************
+@clcfunp{micro_benchmark_custom_time_calculator}
+
+Its prototype is @code{micro_benchmark_time_stats_values (*) (size_t,
+micro_benchmark_time_samples)}
+@endclcfunp
+@c *********************************************************************
+
+@c ................................................................
+@node Meter Reference
+@subsection Meter Reference
+
+@cindex meter
+A meter is an device that produces measurement samples.
+
+@c TODO
+Currently, the only meters provide by the library are chronometers
+(@pxref{Chronometer Reference}.)
+
+@c *********************************************************************
+@clcdata{micro_benchmark_meter_data, @memn{@code{void *}ptr,
+@code{const char *}name, @code{micro_benchmark_stats_sample_type}
+sample_type, @code{micro_benchmark_stats_meter_sample} min_resolution,
+@code{micro_benchmark_stats_meter_sample} max_resolution}}
+
+Data of a meter implementation.
+
+@code{ptr} is the instance data that is provided to the meter
+functions.  @code{sample_type} represents the active union field from
+the samples produced by the meter, as well as @code{min_resolution}
+and @code{max_resolution} fields.
+@endclcdata
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunp{micro_benchmark_meter_init_fun}
+
+Function to initialize a meter instance.  Its prototype is @code{void
+(*) (micro_benchmark_meter_data *, const void *)}.
+@endclcfunp
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunp{micro_benchmark_meter_cleanup_fun}
+
+Function to release a meter instance.  Its prototype is @code{void (*)
+(const micro_benchmark_meter_data *)}.
+@endclcfunp
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunp{micro_benchmark_meter_start_fun}
+
+Start the measuring process of a meter instance.  Its prototype is
+@code{void (*) (void *)}.
+@endclcfunp
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunp{micro_benchmark_meter_stop_fun}
+
+Stop the measuring process of a meter instance.  Its prototype is
+@code{void (*) (void *)}.
+@endclcfunp
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunp{micro_benchmark_meter_restart_fun}
+
+Restart the measuring process of a meter instance.  Its prototype is
+@code{void (*) (void *)}.
+@endclcfunp
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunp{micro_benchmark_meter_get_sample_fun}
+
+Extract the measure performed by the meter.  Its prototype is
+@code{micro_benchmark_stats_meter_sample (*) (void *)}.
+@endclcfunp
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcdata{micro_benchmark_meter_definition,
+@memn{@code{micro_benchmark_meter_data} data,
+@code{micro_benchmark_meter_init_fun} init,
+@code{micro_benchmark_meter_cleanup_fun} cleanup,
+@code{micro_benchmark_meter_start_fun} start,
+@code{micro_benchmark_meter_stop_fun} stop,
+@code{micro_benchmark_meter_restart_fun} restart,
+@code{micro_benchmark_meter_get_sample_fun} get_sample}}
+
+Meter definition.
+@endclcfunp
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clctype{micro_benchmark_meter}
+
+@c TODO: Better explanation
+Pointer to a constant micro_benchmark_meter_definition object.
+@endclctype
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Meter Function, void, micro_benchmark_stats_meter_init,
+@argn{micro_benchmark_meter_definition *@var{meter}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{meter} points to a valid object.
+@item
+@var{meter}->init points to a valid function.
+@item
+The value @var{meter} is not valid.  This means one of the following
+conditions:
+@itemize
+@item
+No value equivalent to @var{meter} has been provided as a parameter to
+@code{micro_benchmark_stats_meter_init} or
+@code{micro_benchmark_stats_meter_init_with_data}.
+@item
+Each call to @code{micro_benchmark_stats_meter_init} or
+@code{micro_benchmark_stats_meter_init_with_data} with a value
+equivalent to @var{meter} as its parameter has been followed by a call
+to @code{micro_benchmark_stats_meter_cleanup} with a value equivalent
+to @var{meter} as its parameter.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Call @code{@var{meter}->init (@var{meter}->data, NULL)}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value @var{meter} is valid.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Meter Function, void,
+micro_benchmark_stats_meter_init_with_data,
+@argn{micro_benchmark_meter_definition *@var{meter},
+const void *@var{extra_data}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{meter} points to a valid object.
+@item
+@var{meter}->init points to a valid function.
+@item
+The value @var{meter} is not valid.  This means one of the following
+conditions:
+@itemize
+@item
+The value @var{meter} has not been provided as a parameter to
+@code{micro_benchmark_stats_meter_init} or
+@code{micro_benchmark_stats_meter_init_with_data}.
+@item
+Each call to @code{micro_benchmark_stats_meter_init} or
+@code{micro_benchmark_stats_meter_init_with_data} with the value of
+@var{meter} as its parameter has been followed by a call to
+@code{micro_benchmark_stats_meter_cleanup} with the value of
+@var{meter} as its parameter.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Call @code{@var{meter}->init (@var{meter}->data, @var{extra_data})}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value @var{meter} is valid.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Meter Function, void,
+micro_benchmark_stats_meter_cleanup,
+@argn{micro_benchmark_meter @var{meter}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{meter} points to a valid object.
+@item
+@var{meter}->cleanup points to a valid function.
+@item
+The value @var{meter} is valid.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Call @code{@var{meter}->cleanup}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value @var{meter} is not valid.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Meter Function, void, micro_benchmark_stats_meter_start,
+@argn{micro_benchmark_meter @var{meter}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{meter} points to a valid object.
+@item
+@var{meter}->start points to a valid function.
+@item
+The value @var{meter} is valid.
+@item
+@var{meter} is not measuring.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Call @code{@var{meter}->start}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{meter} is running.
+@item
+@var{meter} is measuring.
+@item
+The measurements performed by @var{meter} take this call as its
+starting point.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Meter Function, void, micro_benchmark_stats_meter_stop,
+@argn{micro_benchmark_meter @var{meter}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{meter} points to a valid object.
+@item
+@var{meter}->stop points to a valid function.
+@item
+The value @var{meter} is valid.
+@item
+@var{meter} is running.
+@item
+@var{meter} is measuring.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Call @code{@var{meter}->stop}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{meter} is not measuring.
+@item
+The measurements performed by @var{meter} take this call as its end
+point.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Meter Function, void,
+micro_benchmark_stats_meter_restart,
+@argn{micro_benchmark_meter @var{meter}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{meter} points to a valid object.
+@item
+@var{meter}->restart points to a valid function.
+@item
+The value @var{meter} is valid.
+@item
+@var{meter} is running.
+@item
+@var{meter} is not measuring.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Call @code{@var{meter}->restart}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{meter} is measuring.
+@item
+The measurements performed by @var{meter} take this call as another
+starting point.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Meter Function, micro_benchmark_stats_meter_sample,
+micro_benchmark_stats_meter_get_sample,
+@argn{micro_benchmark_meter @var{meter}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{meter} points to a valid object.
+@item
+The value @var{meter} is valid.
+@item
+@var{meter} is running.
+@item
+@var{meter} is not measuring.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Call @code{@var{meter}->get_sample}.
+@end enumerate
+
+@c TODO: Rethink
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value contains the accumulated measurement performed by
+the value @var{meter}.
+@item
+The accumulated measurement of @var{meter} is reset to zero its zero
+point---equivalent to a call to @code{micro_benchmark_meter_start}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Meter Function, const char *,
+micro_benchmark_stats_meter_get_name,
+@argn{micro_benchmark_meter @var{meter}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{meter} points to a valid object.
+@item
+The value @var{meter} is valid.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@c TODO: Rethink
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is @var{meter}->data.name;
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Meter Function, micro_benchmark_stats_sample_type,
+micro_benchmark_stats_meter_get_sample_type,
+@argn{micro_benchmark_meter @var{meter}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{meter} points to a valid object.
+@item
+The value @var{meter} is valid.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@c TODO: Rethink
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is @var{meter}->data.sample_type;
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Meter Function, micro_benchmark_stats_meter_sample,
+micro_benchmark_stats_meter_get_min_resolution,
+@argn{micro_benchmark_meter @var{meter}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{meter} points to a valid object.
+@item
+The value @var{meter} is valid.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@c TODO: Rethink
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is @var{meter}->data.min_resolution;
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Meter Function, micro_benchmark_stats_meter_sample,
+micro_benchmark_stats_meter_get_max_resolution,
+@argn{micro_benchmark_meter @var{meter}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{meter} points to a valid object.
+@item
+@var{meter}->stop points to a valid function.
+@item
+The value @var{meter} is valid.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@c TODO: Rethink
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is @var{meter}->data.max_resolution;
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+@c ----------------------------------------------------------------
+@node Time Reference
+@subsection Time Reference
+
+@cindex elapsed time
+@cindex time @subentry elapsed
+@cindex time @subentry from clock
+
+@c *********************************************************************
+@clcdata{micro_benchmark_clock_time, @memn{@code{int32_t} seconds,
+@code{int32_t} nanoseconds}}
+
+Structure used by the framework for time measuring.
+@endclcdata
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcdata{micro_benchmark_clock_type,
+@dmem{@code{MICRO_BENCHMARK_CLOCK_REALTIME},
+@code{MICRO_BENCHMARK_CLOCK_MONOTONIC},
+@code{MICRO_BENCHMARK_CLOCK_PROCESS},
+@code{MICRO_BENCHMARK_CLOCK_THREAD}}}
+
+Clock type enumeration (@pxref{Predefined Clocks}.)
+@endclcdata
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcdata{micro_benchmark_time_sample_, @memn{@code{bool} discarded,
+@code{size_t} iterations, @code{micro_benchmark_clock_time} elapsed}}
+
+Time sample value.  This data type contains, at least, the specified
+values @code{discarded}, @code{iterations} and @code{elapsed}.
+@endclcdata
+@c *********************************************************************
+
+@c *********************************************************************
+@clctype{micro_benchmark_time_sample}
+
+Pointer to a constant value of type
+@code{micro_benchmark_time_sample_}.
+@endclctype
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clctype{micro_benchmark_time_samples}
+
+Pointer to an array of constant values of type
+@code{micro_benchmark_time_sample_} values.  This type is equivalent
+to @code{micro_benchmark_time_sample} and it is used only for
+documentation purposes.
+@endclctype
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcdata{micro_benchmark_stats_unit,
+@dmem{@code{MICRO_BENCHMARK_STATS_UNIT_NONE},
+@code{MICRO_BENCHMARK_STATS_ITERATIONS},
+@code{MICRO_BENCHMARK_STATS_TIME_MIN},
+@code{MICRO_BENCHMARK_STATS_TIME_S},
+@code{MICRO_BENCHMARK_STATS_TIME_MS},
+@code{MICRO_BENCHMARK_STATS_TIME_US},
+@code{MICRO_BENCHMARK_STATS_TIME_NS}}}
+
+Unit of measure.
+@endclcdata
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcdata{micro_benchmark_stats_value,
+@memn{@code{micro_benchmark_stats_unit} unit, @code{double} mean,
+@code{double} variance, @code{double} std_deviation}}
+
+Aggregated statistical values.
+@endclcdata
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcdata{micro_benchmark_time_stats_values, @memn{@code{size_t}
+total_samples, @code{size_t} samples, @code{size_t} iterations,
+@code{micro_benchmark_stats_value} iteration_time,
+@code{micro_benchmark_stats_value} sample_time,
+@code{micro_benchmark_stats_value} sample_iterations}}
+
+@c TODO
+Information sampled during a test case execution.
+
+@strong{Note}: this type is experimental.
+@endclcdata
+@c *********************************************************************
+
+@c ................................................................
+@node Chronometer Reference
+@subsection Chronometer Reference
+
+@cindex chronomenter
+A @dfn{chronometer} is a specialization of a meter that measures time
+duration.
+
+@c *********************************************************************
+@clcdata{micro_benchmark_chronometer_provider,
+@dmem{@code{MICRO_BENCHMARK_CHRONO_PROVIDER_DEFAULT},
+@code{MICRO_BENCHMARK_CHRONO_PROVIDER_TIME_T},
+@code{MICRO_BENCHMARK_CHRONO_PROVIDER_CLOCK_T},
+@code{MICRO_BENCHMARK_CHRONO_PROVIDER_GETTIMEOFDAY},
+@code{MICRO_BENCHMARK_CHRONO_PROVIDER_CLOCK_GETTIME},
+@code{MICRO_BENCHMARK_CHRONO_PROVIDER_USER_PROVIDED}}}
+
+Chronometer type (@pxref{Predefined Chronometers}.)
+@endclcdata
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Chronometer Function, micro_benchmark_meter,
+micro_benchmark_chronometer_create_default, @argzero{}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Allocate and initialize a new chronometer.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value @var{meter} is a valid chronometer.
+@item
+If @code{micro_benchmark_chronometer_set_default} was called, the type
+of the returned value is equivalent to the last value provided to that
+call.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Chronometer Function, micro_benchmark_meter,
+micro_benchmark_chronometer_create,
+@argn{micro_benchmark_clock_type @var{clock_type},
+micro_benchmark_chronometer_provider @var{provider}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{clock_type} is implemented by this system.
+@item
+@var{provider} is not equal to
+@code{MICRO_BENCHMARK_CHRONO_PROVIDER_USER_PROVIDED}.
+@item
+@var{provider} support is implemented by the library.
+@item
+@var{clock_type} is implemented by @var{provider}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Allocate and initialize a new chronometer of type @var{provider} using
+the clock type @var{clock_type}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is a valid chronometer.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Chronometer Function, micro_benchmark_meter,
+micro_benchmark_chronometer_from_meter,
+@argn{micro_benchmark_clock_type @var{clock_type},
+micro_benchmark_meter @var{base}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{clock_type} is implemented by this system.
+@item
+Either:
+@itemize
+@item
+@var{base} points to a valid chronometer.
+@item
+@var{base} points to an object of type
+@code{micro_benchmark_meter_definition} where at least all the
+function fields have been filled with a valid function.
+@item
+@var{clock_type} is implemented by @var{base}.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Allocate a new chronometer @var{ptr}.
+@item
+Copy the data pointed by @var{base} to @var{ptr}.
+@item
+Initialize the allocated chronometer with
+@code{micro_benchmark_stats_meter_init_with_data (ptr,
+@var{clock_type})}
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is a valid chronometer.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Chronometer Function, void,
+micro_benchmark_chronometer_release,
+@argn{micro_benchmark_meter @var{meter}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{meter} is a valid chronometer.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Cleanup and release @var{meter}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value @var{meter} is not valid.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Chronometer Function, void,
+micro_benchmark_chronometer_set_default,
+@argn{micro_benchmark_meter @var{meter}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Either:
+@itemize
+@item
+@var{base} points to a valid chronometer.
+@item
+@var{base} points to an object of type
+@code{micro_benchmark_meter_definition} where at least all the field
+function fields have been filled with a valid function.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+A copy of @var{meter} is stored.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The chronometers created providing the enumeration constant
+@code{MICRO_BENCHMARK_CHRONO_PROVIDER_DEFAULT} to
+@code{micro_benchmark_chronometer_create} will have the same effective
+type as the @var{meter} provided to the last call of this function.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Chronometer Function, micro_benchmark_meter,
+micro_benchmark_chronometer_get_default, @argzero{}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the effective type of the chronometers created
+providing the enumeration constant
+@code{MICRO_BENCHMARK_CHRONO_PROVIDER_DEFAULT}.
+@item
+If @code{micro_benchmark_chronometer_set_default} was called, the
+returned value is equivalent to the last value provided to that call.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+@c ----------------------------------------------------------------
+@node Timer Reference
+@section Timer Reference
+
+@c TODO
+Timers are devices triggered after some time.
+
+@c *********************************************************************
+@clcdata{micro_benchmark_timer_data, @memn{void *@var{ptr}, const char
+*@var{name}, micro_benchmark_clock_type @var{type},
+micro_benchmark_clock_time @var{resolution}}}
+
+Timer instance data.
+@endclcdata
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunp{micro_benchmark_timer_init_fun}
+
+@c TODO
+Its prototype is @code{void (*) (micro_benchmark_timer_data *,
+micro_benchmark_clock_type, const void *)}.
+@endclcfunp
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunp{micro_benchmark_timer_cleanup_fun}
+
+@c TODO
+Its prototype is @code{void (*) (const micro_benchmark_timer_data *)}.
+@endclcfunp
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunp{micro_benchmark_timer_start_fun}
+
+@c TODO
+Its prototype is @code{void (*) (void *, micro_benchmark_clock_time)}.
+@endclcfunp
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunp{micro_benchmark_timer_stop_fun}
+
+@c TODO
+Its prototype is @code{void (*) (void *)}.
+@endclcfunp
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunp{micro_benchmark_timer_restart_fun}
+
+@c TODO
+Its prototype is @code{void (*) (void *)}.
+@endclcfunp
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunp{micro_benchmark_timer_running_fun}
+
+@c TODO
+Its prototype is @code{bool (*) (void *)}.
+@endclcfunp
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunp{micro_benchmark_timer_elapsed_fun}
+
+@c TODO
+Its prototype is @code{micro_benchmark_clock_time (*) (void *)}.
+@endclcfunp
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcdata{micro_benchmark_timer_definition,
+@memn{@code{micro_benchmark_timer_data} data,
+@code{micro_benchmark_timer_init_fun} init,
+@code{micro_benchmark_timer_cleanup_fun} release,
+@code{micro_benchmark_timer_start_fun} start,
+@code{micro_benchmark_timer_stop_fun} stop,
+@code{micro_benchmark_timer_restart_fun} restart,
+@code{micro_benchmark_timer_running_fun} is_running,
+@code{micro_benchmark_timer_elapsed_fun} elapsed}}
+
+Timer definition.
+@endclcdata
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clctype{micro_benchmark_timer}
+
+Pointer to a timer instance.
+@c TODO: Define validity.
+@endclctype
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Timer Function, void, micro_benchmark_timer_init,
+@argn{micro_benchmark_timer_definition *@var{timer},
+micro_benchmark_clock_type @var{type}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{timer} points to a valid object.
+@item
+@var{timer}->init points to a valid function.
+@item
+The value @var{timer} is not valid.  This means one of the following
+conditions:
+@itemize
+@item
+No value equivalent to @var{timer} has been provided as a parameter to
+@code{micro_benchmark_timer_init} or
+@code{micro_benchmark_timer_init_with_extra}.
+@item
+Each call to @code{micro_benchmark_timer_init} or
+@code{micro_benchmark_timer_init_with_extra} with a value equivalent
+to @var{timer} as its parameter has been followed by a call to
+@code{micro_benchmark_timer_cleanup} with a value equivalent to
+@var{timer} as its parameter.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Call @code{@var{timer}->init (@var{timer}->data, @var{type}, NULL)}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value @var{timer} is valid.
+@item
+The value @var{timer} is not counting.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Timer Function, void,
+micro_benchmark_timer_init_with_extra,
+@argn{micro_benchmark_timer_definition *@var{timer},
+micro_benchmark_clock_type @var{type}, const void *@var{extra}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{timer} points to a valid object.
+@item
+@var{timer}->init points to a valid function.
+@item
+The value @var{timer} is not valid.  This means one of the following
+conditions:
+@itemize
+@item
+No value equivalent to @var{timer} has been provided as a parameter to
+@code{micro_benchmark_timer_init} or
+@code{micro_benchmark_timer_init_with_extra}.
+@item
+Each call to @code{micro_benchmark_timer_init} or
+@code{micro_benchmark_timer_init_with_extra} with a value equivalent
+to @var{timer} as its parameter has been followed by a call to
+@code{micro_benchmark_timer_cleanup} with a value equivalent to
+@var{timer} as its parameter.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Call @var{timer}->init (@var{timer}->data, @var{type}, @var{extra}).
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value @var{timer} is valid.
+@item
+The value @var{timer} is not counting.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Timer Function, void, micro_benchmark_timer_cleanup,
+@argn{micro_benchmark_timer @var{timer}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{timer} points to a valid object.
+@item
+@var{timer}->cleanup points to a valid function.
+@item
+The value @var{timer} is valid.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Call @var{timer}->cleanup (@var{timer}->data).
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value @var{timer} is not valid.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Timer Function, micro_benchmark_clock_type,
+micro_benchmark_timer_get_type,
+@argn{micro_benchmark_timer @var{timer}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{timer} points to a valid object.
+@item
+The value @var{timer} is valid.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is @var{timer}->data.clock_type;
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Timer Function, const char *,
+micro_benchmark_timer_get_name,
+@argn{micro_benchmark_timer @var{timer}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{timer} points to a valid object.
+@item
+The value @var{timer} is valid.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is @code{@var{timer}->data.name};
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Timer Function, micro_benchmark_clock_time,
+micro_benchmark_timer_get_resolution,
+@argn{micro_benchmark_timer @var{timer}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{timer} points to a valid object.
+@item
+The value @var{timer} is valid.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is @code{@var{timer}->data.resolution};
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Timer Function, void, micro_benchmark_timer_start,
+@argn{cro_benchmark_timer @var{timer},
+micro_benchmark_clock_time @var{deadline}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{timer} points to a valid object.
+@item
+@var{timer}->start points to a valid function.
+@item
+The value @var{timer} is valid.
+@item
+@var{deadline} is non-zero.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The timer starts counting time up to @var{deadline}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{timer} is running.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Timer Function, void, micro_benchmark_timer_stop,
+@argn{micro_benchmark_timer @var{timer}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{timer} points to a valid object.
+@item
+@var{timer}->stop points to a valid function.
+@item
+The value @var{timer} is valid.
+@item
+@var{timer} has been started.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+@var{timer} stops counting time.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The running status of @var{timer} is fixed up to the next call to
+@code{micro_benchmark_timer_restart} or
+@code{micro_benchmark_timer_stop}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Timer Function, void, micro_benchmark_timer_restart,
+@argn{micro_benchmark_timer @var{timer}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{timer} points to a valid object.
+@item
+@var{timer}->restart points to a valid function.
+@item
+The value @var{timer} is valid.
+@item
+@var{timer} has been started.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The timer starts counting time again up to the deadline provided by
+@code{micro_benchmark_timer_start}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{timer} is running if it was running when the last call to
+@code{micro_benchmark_timer_stop} was performed.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Timer Function, bool, micro_benchmark_timer_is_running,
+@argn{micro_benchmark_timer @var{timer}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{timer} points to a valid object.
+@item
+@var{timer}->is_running points to a valid function.
+@item
+The value @var{timer} is valid.
+@item
+@var{timer} was started.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is @code{false} if the deadline provided to this
+@var{timer} by @code{micro_benchmark_timer_start} has not expired.
+@item
+The returned value is @code{true} otherwise.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Timer Function, micro_benchmark_clock_time,
+micro_benchmark_timer_elapsed,
+@argn{micro_benchmark_timer @var{timer}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{timer} points to a valid object.
+@item
+@var{timer}->elapsed points to a valid function.
+@item
+The value @var{timer} is valid.
+@item
+@var{timer} was started.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the accumulated time elapsed between calls of
+@code{micro_benchmark_timer_start} and
+@code{micro_benchmark_timer_stop}, and the following pairs of calls to
+@code{micro_benchmark_timer_restart} and
+@code{micro_benchmark_timer_stop}, up to @var{deadline}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Timer Function, void, micro_benchmark_timer_set_default,
+@argn{micro_benchmark_timer @var{timer}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Either:
+@itemize
+@item
+@var{timer} points to a valid chronometer.
+@item
+@var{timer} points to an object of type
+@code{micro_benchmark_timer_definition} where at least all the
+function fields have been filled with a valid function.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+A copy of @var{timer} is stored.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The timers used by the library will have a type equivalent to
+@var{timer}
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Timer Function, void,
+micro_benchmark_timer_set_default_provider,
+@argn{micro_benchmark_timer_provider @var{provider}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{provider} is implemented by the library.
+@item
+@var{provider} is not
+@code{MICRO_BENCHMARK_TIMER_PROVIDER_USER_PROVIDED}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The default timer provider is changed.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The timers used by the library will have the type @var{provider}
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Timer Function, micro_benchmark_timer,
+micro_benchmark_timer_get_default, @argzero{}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the effective type of the timers created by
+@code{micro_benchmark_timer_create_default} and the ones created by
+providing the type @code{MICRO_BENCHMARK_TIMER_PROVIDER_DEFAULT} on
+@code{micro_benchmark_timer_create}.
+@item
+If @code{micro_benchmark_timer_set_default} was called, the returned
+value is equivalent to the last value provided to that call.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+@c ................................................................
+@node Timer Provider Reference
+@subsection Timer Provider Reference
+
+@c *********************************************************************
+@clcdata{micro_benchmark_timer_provider,
+@dmem{@code{MICRO_BENCHMARK_TIMER_PROVIDER_DEFAULT},
+@code{MICRO_BENCHMARK_TIMER_PROVIDER_ITIMER},
+@code{MICRO_BENCHMARK_TIMER_PROVIDER_TIMER_T},
+@code{MICRO_BENCHMARK_TIMER_PROVIDER_TIMERFD},
+@code{MICRO_BENCHMARK_TIMER_PROVIDER_FROM_METER},
+@code{MICRO_BENCHMARK_TIMER_PROVIDER_USER_PROVIDED}}}
+
+Timer type (@pxref{Predefined Timers}.)
+@endclcdata
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Timer Function, micro_benchmark_timer,
+micro_benchmark_timer_create_default, @argzero{}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Allocate and initialize a new timer of the default type.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value @var{timer} is a valid chronometer.
+@item
+If @code{micro_benchmark_timer_set_default} was called, the type of
+the returned value is equivalent to the last value provided to that
+call.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Timer Function, micro_benchmark_timer,
+micro_benchmark_timer_create,
+@argn{micro_benchmark_clock_type @var{clock_type},
+micro_benchmark_timer_provider @var{provider}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{clock_type} is implemented by this system.
+@item
+@var{provider} is not equal to
+@code{MICRO_BENCHMARK_TIMER_PROVIDER_USER_PROVIDED}.
+@item
+@var{provider} is not equal to
+@code{MICRO_BENCHMARK_TIMER_PROVIDER_FROM_METER}.
+@item
+@var{provider} support is implemented by the library.
+@item
+@var{clock_type} is implemented by @var{provider}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Allocate and initialize a new timer of type @var{provider} using the
+clock type @var{clock_type}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is a valid timer.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Timer Function, micro_benchmark_timer,
+micro_benchmark_timer_from_meter,
+@argn{micro_benchmark_clock_type @var{clock_type},
+micro_benchmark_chronometer_provider @var{chrono_provider}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{clock_type} is implemented by this system.
+@item
+@var{chrono_provider} is implemented by this system.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Allocate a new chronometer adapter @var{ptr} of type
+@var{chrono_provider}.
+@item
+Initialize the allocated timer.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is a valid chronometer.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Timer Function, micro_benchmark_timer,
+micro_benchmark_timer_from_provided_meter,
+@argn{micro_benchmark_clock_type @var{clock_type},
+micro_benchmark_meter @var{chrono_base}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{clock_type} is implemented by this system.
+@item
+Either:
+@itemize
+@item
+@var{chrono_base} points to a valid chronometer.
+@item
+@var{chrono_base} points to an object of type
+@code{micro_benchmark_meter_definition} where at least all the
+function fields have been filled with a valid function.
+@item
+@var{clock_type} is implemented by @var{chrono_base}.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Allocate a new chronometer adapter @var{ptr} with the same type as
+@var{base}.
+@item
+Initialize the allocated timer.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is a valid chronometer.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Timer Function, micro_benchmark_timer,
+micro_benchmark_timer_from_template,
+@argn{micro_benchmark_clock_type @var{clock_type},
+micro_benchmark_meter @var{base}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{clock_type} is implemented by this system.
+@item
+Either:
+@itemize
+@item
+@var{base} points to a valid timer.
+@item
+@var{base} points to an object of type
+@code{micro_benchmark_timer_definition} where at least all the
+function fields have been filled with a valid function.
+@item
+@var{clock_type} is implemented by @var{base}.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Allocate a new timer @var{ptr}.
+@item
+Copy @var{base} contents to @var{ptr}.
+@item
+Initialize @var{ptr}
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is a valid chronometer.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Timer Function, void, micro_benchmark_timer_release,
+@argn{micro_benchmark_timer @var{timer}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{timer} is a valid timer.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Cleanup and release @var{timer}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value @var{timer} is not valid.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+@c ----------------------------------------------------------------
+@node Utilities Reference
+@section Utilities Reference
+
+@cindex error handling
+The following function can be used to provide a custom error handler
+to be executed by the library if any postcondition, implicit or
+explicit, could not be provided:
+@c *********************************************************************
+@clcfunction{Error Function, void, micro_benchmark_set_error_handler,
+@argn{void (*@var{handler}) (void)}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+The function pointed by @var{handler} does not return, neither through
+a return statement or the end of its scope, nor non-locally such as a
+longjmp call.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Store @var{handler}, forgetting any previous value provided.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{handler} will be called if a postcondition could not be provided.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+@cindex registration
+@cindex registration @subentry macros
+@cindex macros @subentry registration
+@c TODO: Update Utilities API
+These are some utilities to make quick and easy a test with
+MicroBenchmark.
+
+
+@c *********************************************************************
+@clcmacro{Utility Macro, MICRO_BENCHMARK_REGISTER_TEST,
+@argn{@var{fun}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+File scope macro.
+@item
+@var{fun} type is (or decays to) @code{micro_benchmark_test_fun}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Register the directed test @var{fun}.
+@item
+Use @code{#@var{fun}} as the test registration name.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The test will be executed by @code{micro_benchmark_main} unless its
+execution is disabled by its parameters or the provided test
+constraints.
+@end enumerate
+@endclcmacro
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcmacro{Utility Macro, MICRO_BENCHMARK_REGISTER_FULL_TEST,
+@argn{@var{setup}, @var{fun}, @var{teardown}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+File scope macro.
+@item
+@var{setup} type is (or decays to) @code{micro_benchmark_set_up_fun}.
+@item
+@var{fun} type is (or decays to) @code{micro_benchmark_test_fun}.
+@item
+@var{teardown} type is (or decays to)
+@code{micro_benchmark_set_up_fun}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Register the directed test @var{fun}, calling @var{setup} before each
+run of @var{fun}, and calling @var{teardown} after each run.
+@item
+Use @code{#@var{fun}} as the test registration name.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The test will be executed by @code{micro_benchmark_main} unless its
+execution is disabled by its parameters or the provided test
+constraints.
+@end enumerate
+@endclcmacro
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcmacro{Utility Macro, MICRO_BENCHMARK_REGISTER_NAMED_TEST,
+@argn{@var{name}, @var{setup}, @var{test}, @var{teardown}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+File scope macro.
+@item
+The type of @var{name} is (or decays to) @code{const char *}, and
+points to a valid, zero-ended array of characters.
+@item
+@var{setup} type is (or decays to) @code{micro_benchmark_set_up_fun}.
+@item
+@var{fun} type is (or decays to) @code{micro_benchmark_test_fun}.
+@item
+@var{teardown} type is (or decays to)
+@code{micro_benchmark_set_up_fun}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Register the directed test @var{fun}, calling @var{setup} before each
+run of @var{fun}, and calling @var{teardown} after each run.
+@item
+Use @var{name} as the test registration name.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The test will be executed by @code{micro_benchmark_main} unless its
+execution is disabled by its parameters or the provided test
+constraints.
+@end enumerate
+@endclcmacro
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcmacro{Utility Macro, MICRO_BENCHMARK_REGISTER_SIMPLE_TEST,
+@argn{@var{fun}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+File scope macro.
+@item
+@var{fun} type is (or decays to) @code{micro_benchmark_auto_test_fun}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Register the automatic test @var{fun}.
+@item
+Use @code{#@var{fun}} as the test registration name.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The test will be executed by @code{micro_benchmark_main} unless its
+execution is disabled by its parameters or the provided test
+constraints.
+@end enumerate
+@endclcmacro
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcmacro{Utility Macro, MICRO_BENCHMARK_REGISTER_AUTO_TEST,
+@argn{@var{setup}, @var{fun}, @var{teardown}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+File scope macro.
+@item
+@var{setup} type is (or decays to) @code{micro_benchmark_set_up_fun}.
+@item
+@var{fun} type is (or decays to) @code{micro_benchmark_auto_test_fun}.
+@item
+@var{teardown} type is (or decays to)
+@code{micro_benchmark_set_up_fun}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Register the automatic test @var{fun}, calling @var{setup} before each
+run of @var{fun}, and calling @var{teardown} after each run.
+@item
+Use @code{#@var{fun}} as the test registration name.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The test will be executed by @code{micro_benchmark_main} unless its
+execution is disabled by its parameters or the provided test
+constraints.
+@end enumerate
+@endclcmacro
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcmacro{Utility Macro, MICRO_BENCHMARK_REGISTER_NAMED_AUTO_TEST,
+@argn{@var{name}, @var{setup}, @var{test}, @var{teardown}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+File scope macro.
+@item
+The type of @var{name} is (or decays to) @code{const char *}, and
+points to a valid, zero-ended array of characters.
+@item
+@var{setup} type is (or decays to) @code{micro_benchmark_set_up_fun}.
+@item
+@var{fun} type is (or decays to) @code{micro_benchmark_auto_test_fun}.
+@item
+@var{teardown} type is (or decays to)
+@code{micro_benchmark_set_up_fun}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Register the automatic test @var{fun}, calling @var{setup} before each
+run of @var{fun}, and calling @var{teardown} after each run.
+@item
+Use @var{name} as the test registration name.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The test will be executed by @code{micro_benchmark_main} unless its
+execution is disabled by its parameters or the provided test
+constraints.
+@end enumerate
+@endclcmacro
+@c *********************************************************************
+
+@cindex macros @subentry constraints
+@cindex registration @subentry constraints
+@cindex registration constraints
+@c TODO: Text
+
+@c *********************************************************************
+@clcfunp{micro_benchmark_static_constraint}
+
+Its prototype is @code{void (*) (micro_benchmark_test_case)}.
+@endclcfunp
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcmacro{Utility Macro, MICRO_BENCHMARK_CONSTRAINT_TEST,
+@argn{@var{name}, @var{fun}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+File scope macro.
+@item
+The type of @var{name} is (or decays to) @code{const char *}, and
+points to a valid, zero-ended array of characters.
+@item
+@var{fun} type is (or decays to)
+@code{micro_benchmark_static_constraint}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Register the constraint @var{fun}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{fun} will be called with the test named @var{name} as its
+parameter by @code{micro_benchmark_main}, if a test with that name has
+been registered.
+@end enumerate
+@endclcmacro
+@c *********************************************************************
+
+
+@c *********************************************************************
+@cindex macros @subentry main
+@clcmacro{Utility Macro,MICRO_BENCHMARK_MAIN,@argzero{}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+File scope macro.
+@item
+@code{int main (int, char**)} is not defined elsewhere on the binary.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Define @code{int main (int, char **)}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The resulting binary will call @code{micro_benchmark_main} with the
+provided command line arguments its value to the @code{main} function.
+@end enumerate
+@endclcmacro
+@c *********************************************************************
+
+
+@c *********************************************************************
+@cindex C @code{main} function
+@clcfunction{Utility Function, void, micro_benchmark_main,
+@argn{int @var{argc}, char **@var{argv}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{argc} is a non positive integer.
+@item
+@var{argv} points to an array of @code{char *}.
+@item
+@var{argc} is less or equal to the number of elements pointed by
+@var{argv}.
+@item
+Each value pointed by @var{argv} either is @code{NULL} or points to a
+valid, readable, zero-ended array of characters.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Parse the command line:
+@item
+If @var{argv} contains the parameters @code{--help}, @code{--version}
+or an unrecognized parameter, call @code{exit} with the corresponding
+value.
+@item
+Execute the registered tests.
+@item
+Print the results.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The standard output, or the output file provided through the command
+line parameters, was flushed.
+@item
+The value returned is @code{EXIT_SUCCESS}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@cindex registration @subentry functions
+@cindex registration @subentry helpers
+@cindex registration functions
+The following functions are used to implement the registration macros:
+
+@c *********************************************************************
+@clcfunction{Utility Function, void,
+micro_benchmark_register_static_test, @argn{const char *@var{name},
+micro_benchmark_test @var{test}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{name} must point to a valid, zero-ended array of characters.
+@item
+@var{test} must point to a valid test definition.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Register @var{test} as @var{name}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@code{micro_benchmark_main} will execute @var{test} unless it is
+disabled through its parameters or the constraints associated to
+@var{name}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Utility Function, void,
+micro_benchmark_register_static_constraint,
+@argn{const char *@var{name},
+micro_benchmark_static_constraint @var{constraint}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{name} must point to a valid, zero-ended array of characters.
+@item
+@var{constraint} must point to a valid function.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Register @var{constraints} for @var{name}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@code{micro_benchmark_main} will call @var{constraint} if a test was
+registered as @var{name} as its parameter, with the test case as its
+parameter.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@strong{NOTE}: The following functions are executed automatically by
+the linker on all known configurations.  @strong{Do not call them
+manually}.
+
+@c *********************************************************************
+@clcfunction{Utility Function, void, micro_benchmark_init, @argzero{}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Either:
+@itemize
+@item
+@code{micro_benchmark_init} has not been called before.
+@item
+Each call to @code{micro_benchmark_init} has been followed by a
+corresponding call to @code{micro_benchmark_cleanup}.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Configure message translations when the library was built with Native
+Language Support (@pxref{Configuration}).
+@item
+Configure Logging output.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+Messages are printed on the user localization, when this is available.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Utility Function, void, micro_benchmark_cleanup,
+@argzero{}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Either:
+@itemize
+@item
+@code{micro_benchmark_init} has been called once.
+@item
+Every call to @code{micro_benchmark_init} except the last one has been
+followed by a corresponding call to @code{micro_benchmark_cleanup}.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Cleanup internal data.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The registered tests are not executed by a call to
+@code{micro_benchmark_main} anymore.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c ................................................................
+@node Library Log Reference
+@subsection Library Log Reference
+
+@c TODO: Better doc
+@cindex log
+The library produce messages at different levels of verbosity.
+
+@c *********************************************************************
+@clcdata{micro_benchmark_log_level,
+@dmem{@code{MICRO_BENCHMARK_ERROR_LEVEL},
+@code{MICRO_BENCHMARK_WARNING_LEVEL},
+@code{MICRO_BENCHMARK_INFO_LEVEL}, @code{MICRO_BENCHMARK_DEBUG_LEVEL},
+@code{MICRO_BENCHMARK_TRACE_LEVEL}}}
+
+Levels used by the library (@pxref{Configuration}).
+@endclcdata
+@c *********************************************************************
+
+The following functions control the logging output generated by the
+library:
+
+
+@c *********************************************************************
+@clcfunction{Log Function, void, micro_benchmark_log_set_output,
+@argn{FILE *@var{out}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{out} is a valid @code{FILE}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Use @var{out} to emit log messages.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{out} will receive the log messages emitted by the library up to
+the next call to @code{micro_benchmark_log_set_output} or
+@code{micro_benchmark_log_reset_output}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Log Function, void, micro_benchmark_log_reset_output,
+@argzero{}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+If @code{micro_benchmark_log_set_output} was called, stop using the
+provided @code{FILE *}.
+@item
+Use the default output to emit log messages.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The default output will receive the log messages emitted by the
+library up to the next call to @code{micro_benchmark_log_set_output}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+@c *********************************************************************
+@clcfunction{Log Function, void, micro_benchmark_set_log_level,
+@argn{micro_benchmark_log_level @var{level}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{level} is valid.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Set the log level to @var{level}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The library won't emit messages with less severity than @var{level} up
+to the next call to @var{micro_benchmark_set_log_level}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Log Function, void, micro_benchmark_set_module_log_level,
+@argn{const char *@var{module},
+micro_benchmark_log_level @var{level}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{level} is valid.
+@item
+@var{module} points to a valid, zero-ended array of characters.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Set the log level for @var{module} to @var{level}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The library won't emit messages of @var{module} with less severity
+than @var{level} up to the next call to
+@var{micro_benchmark_set_log_level}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c ................................................................
+@node Optimization Utilities Reference
+@subsection Optimization Utilities Reference
+
+The following macros are meant to avoid certain optimizations the
+compiler might perform on your test code.
+
+@c *********************************************************************
+@clcmacro{Optimization Macro, MICRO_BENCHMARK_DO_NOT_OPTIMIZE,
+@argn{@var{lvalue}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Function scope macro.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Simulate read+write on @var{lvalue}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The compiler should not optimize @var{lvalue} away.
+@end enumerate
+@end deffn
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcmacro{Optimization Macro, MICRO_BENCHMARK_COMPILER_BARRIER,
+@argzero{}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Function scope macro.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Memory fence.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The compiler should treat all memory as clobbered.
+@end enumerate
+@end deffn
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Utility Function, void, micro_benchmark_do_not_optimize,
+@argn{const void *@var{dummy}}}
+
+@c TODO: is this needed?  Does it really work?
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+``Compatibility'' implementation of the previous macros.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+A wish of hope and not much more.
+@end enumerate
+@end deftypefn
+@c *********************************************************************
+
+@c ________________________________________________________________
+@c Local Variables:
+@c mode: texinfo
+@c ispell-local-dictionary: "american"
+@c End:

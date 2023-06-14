@@ -11,72 +11,1932 @@
 @c A copy of the GNU Free Documentation License along with
 @c MicroBenchmark. If not, see <http://www.gnu.org/licenses/>.
 @c
+
+@c -------------------
+@c   Guile Type
+@c -------------------
+@macro glctype{i, x}
+@glcindex \x\
+@deftp {Guile \i\} \x\
+@end macro
+
+@macro endglctype
+@sp 1
+@end deftp
+@end macro
+
+@c -------------------
+@c   Guile Value
+@c -------------------
+@macro glcval{x}
+@glcindex \x\
+@defvar {Guile Value} \x\
+@end macro
+
+@macro endglcval
+@sp 1
+@end defvar
+@end macro
+
+@c -------------------
+@c  Guile constructor
+@c -------------------
+@macro glcmake{f, a}
+@glcindex \f\
+@deffn {Guile Constructor} \f\ \a\
+@end macro
+
+@macro endglcmake
+@sp 1
+@end deffn
+@end macro
+
+@c -------------------
+@c  Guile predicate
+@c -------------------
+@macro glcpred{p, a}
+@glcindex \p\
+@deffn {Guile Predicate} \p\ \a\
+@end macro
+
+@macro endglcpred
+@sp 1
+@end deffn
+@end macro
+
+@c -------------------
+@c  Guile function
+@c -------------------
+@macro glcfn{f, a}
+@glcindex \f\
+@deffn {Guile Function} \f\ \a\
+@end macro
+
+@macro endglcfn
+@sp 1
+@end deffn
+@end macro
+
+
 @node Guile API Reference
 @chapter Guile API Reference
 
-The main module, @code{(mbenmchmark)}, exports all the library
-functionality.
+To use MicroBenchmark, you only need to import the main module,
+@code{(mbenmchmark)}.  It exports all the library functionality.  The
+following sections specify the different parts that compose it.
 
 @c ----------------------------------------------------------------
 @node Guile Suite Reference
 @section Guile Suite Reference
 
-@deftp {Foreign Object} suite
+The suite functionality is provided by the module @code{(mbenchmark
+suite)}.  The following names are provided:
+
+@c ****************************************************************
+@glctype{Foreign Object, <suite>}
+
 @c TODO
-@end deftp
+This type represents a test suite.  Its starting state is empty.
+
+It encapsulates @code{micro_benchmark_suite} underneath and controls
+its lifetime.  Note that this name is not exported by the module; the
+name @code{<suite>} is only for reference.
+@endglctype
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcmake{make-suite, @var{name}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{(string? @var{name})} is @code{#t}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Creation of a new suite with @var{name} as its name.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The predicate @code{suite?} returns @code{#t} on the returned value.
+@end enumerate
+@endglcmake
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcpred{suite?, @var{object}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Check if @var{object} type is @code{<suite>}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned is @code{#t} if @var{object} is of type
+@code{<suite>}.
+@end enumerate
+@endglcpred
+@c ****************************************************************
+
+@c ****************************************************************
+@glcfn{suite-name, @var{suite}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{suite} was created by @code{make-suite}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned is the name provided to @var{make-suite}.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+@c ****************************************************************
+@glcfn{suite-number-of-tests, @var{suite}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{suite} was created by @code{make-suite}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned is the name provided to @var{make-suite}.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+@c ****************************************************************
+@glcfn{run-suite!, @var{suite}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{suite} was created by @code{make-suite}.
+@item
+@code{run-suite} has not been called on @var{suite}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The test cases registered onto the suite are executed.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The suite contains a report.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+@c ****************************************************************
+@glcfn{get-report, @var{suite}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{suite} was created by @code{make-suite}.
+@item
+@code{run-suite} has been called on @var{suite}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value contains the information gathered during the suite
+execution.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
 
 @c ----------------------------------------------------------------
 @node Guile Test Reference
 @section Guile Test Reference
 
-TODO
+In Scheme, the test registration functions are the constructors of
+test cases.  This organization eases the implementation and seems to
+make sense too.  Let us know your opinion at
+<bug-mbenchmark@@nongnu.org>.
 
 @c ................................................................
 @node Guile Test Case Reference
 @subsection Guile Test Case Reference
 
-@deftp {SRFI-9 Record} <test-case>
+@c ****************************************************************
+@glctype{Internal Record, <test-case>}
+
 @c TODO
-@end deftp
+This type represents a test case.
+
+It encapsulates @code{micro_benchmark_test_case} underneath and a
+reference to the suite to controls its lifetime.  Note that this name
+is not exported by the module, but objects of this type are returned
+by the following function.
+@endglctype
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcmake{add-test!, @var{suite} @var{name} #:key test direct @
+dimensions skip-iterations min-iterations max-iterations @
+min-sample-iterations max-sample-iterations set-up tear-down}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{suite} was returned by @code{make-suite}.
+@item
+@code{(string? @var{name})} is @code{#t}.
+@item
+If @code{#:set-up} is provided, @code{(set-up <state-object>)} is a
+valid call.  If it isn't provided, the value returned by the default
+set-up function is @code{(get-sizes <state-object>)}.
+@item
+If @code{#:tear-down} is provided, @code{(tear-down <state-object>
+(set-up <state-object>))} is a valid call.
+@item
+If @code{#:direct} is provided and it isn't @code{#f}, @code{(apply
+@var{test} <state-object2> (set-up <state-object1>))}, being
+@var{test} the value provided through @code{#:test}, must be a valid
+call.
+@item
+If @code{#:direct} is not provided or it is @code{#f}, @code{(apply
+@var{test} (set-up <state-object>))}, being @var{test} the value
+provided through @code{#:test}, is a valid call.
+@item
+If @code{#:dimensions} is provided, it must be a list of lists of
+non-negative integers.
+@item
+If @code{#:skip-iterations}, @code{#:min-iterations},
+@code{#:max-iterations}, @code{#:min-sample-iterations} or
+@code{#:max-sample-iterations} is provided, the value provided is
+non-negative integers.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Register on @var{suite} the provided test definition and constraints
+as @code{name}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The predicate @code{test-case?} returns @code{#t} on the returned
+value.
+@item
+The registered test is prepared to be executed by @var{suite}.
+@item
+If @code{#:dimensions} was provided, the returned test has the value
+provided as size its constraints.
+@item
+If @code{#:skip-iterations} was provided, the returned test will
+perform the provided value of iterations before start taking
+measurements.
+@item
+If @code{#:min-iterations} or @var{#:max-iterations} was provided, the
+returned test will perform a number of iterations in the range
+[@var{min}, @var{max}], being @var{min} the value provided to
+@code{#:min-iterations} or zero, and @var{max}. the value provided to
+@code{#:max-iterations} or an implementation upper limit.
+@item
+If @code{#:min-sample-iterations} or @var{#:max-sample-iterations} was
+provided, the returned test will perform number of iterations per
+measurement sample in the range [@var{min}, @var{max}], being
+@var{min} the value provided to @code{#:min-sample-iterations} or
+zero, and @var{max}. the value provided to
+@code{#:max-sample-iterations} or an implementation upper limit.
+@end enumerate
+@endglcmake
+@c ****************************************************************
+
+@c ****************************************************************
+@glcpred{test-case?, @var{object}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Check if @var{object} type is @code{<test-case>}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned is @code{#t} if @var{object} is of type
+@code{<test-case>}.
+@end enumerate
+@endglcpred
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{set-constraints!,  @var{test} #:key skip-iterations @
+min-iterations max-iterations min-sample-iterations max-sample-iterations}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{test} was returned by @code{add-test!}.
+@item
+If @code{#:skip-iterations}, @code{#:min-iterations},
+@code{#:max-iterations}, @code{#:min-sample-iterations} or
+@code{#:max-sample-iterations} is provided, the provided values is a
+non-negative integer.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+If @code{#:skip-iterations} was provided, any previous value of
+iterations to skip stops taking effect.
+@item
+If @code{#:min-iterations} or @var{#:max-iterations} was provided, any
+previous iteration limit value stops taking effect.
+@item
+If @code{#:min-sample-iterations} or @var{#:max-sample-iterations} was
+provided, any previous sample iteration limit value stops taking
+effect.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+If @code{#:skip-iterations} was provided, this will be number of
+iterations performed on the test code represented by @code{test}
+before taking measurements.
+@item
+If @code{#:min-iterations} or @var{#:max-iterations} was provided, the
+number of iterations performed by @var{test} will be [@var{min},
+@var{max}], being @var{min} the value provided to
+@code{#:min-iterations} or zero, and @var{max}. the value provided to
+@code{#:max-iterations} or an implementation upper limit.
+@item
+If @code{#:min-sample-iterations} or @var{#:max-sample-iterations} was
+provided, the number of iterations per measurement sample performed by
+@var{test} will be [@var{min}, @var{max}], being @var{min} the value
+provided to @code{#:min-sample-iterations} or zero, and @var{max}. the
+value provided to @code{#:max-sample-iterations} or an implementation
+upper limit.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{add-dimension!, @var{test} @var{dim}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{test} was returned by @code{add-test!}.
+@item
+@var{dim} is a list of non-negative integers.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Add a new dimension to @var{test} with @var{dim} as its space of
+values.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{test} has another dimension added to its constraints.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{dimensions, @var{test}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{test} was returned by @code{add-test!}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned is the, possibly empty, list of dimensions provided
+for @var{test}.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{skip-iterations!, @var{test} @var{iterations}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{test} was returned by @code{add-test!}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Any previous value of iterations to skip stops taking effect.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{test} will perform @var{iterations} before taking measurements.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{iterations-to-skip, @var{test}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{test} was returned by @code{add-test!}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The number of iterations that @var{test} will perform @var{iterations}
+before taking measurements.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{limit-iterations!, @var{test} #:key min max}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{test} was returned by @code{add-test!}.
+@item
+If @code{#:min} or @code{#:max} is provided, its value must be a
+non-negative integer.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Any previous iteration limit stops taking effect.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The number of iterations performed by @var{test} will be [@var{min},
+@var{max}], being @var{min} the value provided to @code{#:min} or
+zero, and @var{max}. the value provided to @code{#:max} or an
+implementation upper limit.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{min-iterations, @var{test}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{test} was returned by @code{add-test!}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The minimum number of iterations that @var{test} will perform
+@var{iterations} taking measurements.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{max-iterations, @var{test}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{test} was returned by @code{add-test!}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The maximum number of iterations that @var{test} will perform
+@var{iterations} taking measurements, or zero if no such limit has
+been provided by the user.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{limit-samples!, @var{test} #:key min max}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{test} was returned by @code{add-test!}.
+@item
+If @code{#:min} or @code{#:max} is provided, its value must be a
+non-negative integer.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Any previous sample iteration limit stops taking effect.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The number of iterations per measurement sample performed by
+@var{test} will be [@var{min}, @var{max}], being @var{min} the value
+provided to @code{#:min} or zero, and @var{max}. the value provided to
+@code{#:max} or an implementation upper limit.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{max-sample-iterations, @var{test}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{test} was returned by @code{add-test!}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The maximum number of iterations per measurement sample that
+@var{test} will perform @var{iterations}, or zero if no such limit has
+been provided by the user.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{min-sample-iterations, @var{test}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{test} was returned by @code{add-test!}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The minimum number of iterations per measurement sample that
+@var{test} will perform @var{iterations}, or zero if no such limit has
+been provided by the user.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+The following function does not return a @code{<test-case>} object.
+The tests registered by this function are executed by the @code{main}
+function (@pxref{Guile Utilities Reference}.)
+
+@c ****************************************************************
+@glcfn{register-test!, @var{name} #:key test direct dimensions @
+skip-iterations min-iterations max-iterations min-sample-iterations @
+max-sample-iterations set-up tear-down}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{(string? @var{name})} is @code{#t}.
+@item
+If @code{#:set-up} is provided, @code{(set-up <state-object>)} is a
+valid call.  If it isn't provided, the value returned by the default
+set-up function is @code{(get-sizes <state-object>)}.
+@item
+If @code{#:tear-down} is provided, @code{(tear-down <state-object>
+(set-up <state-object>))} is a valid call.
+@item
+If @code{#:direct} is provided and it isn't @code{#f}, @code{(apply
+@var{test} <state-object2> (set-up <state-object1>))}, being
+@var{test} the value provided through @code{#:test}, must be a valid
+call.
+@item
+If @code{#:direct} is not provided or it is @code{#f}, @code{(apply
+@var{test} (set-up <state-object>))}, being @var{test} the value
+provided through @code{#:test}, is a valid call.
+@item
+If @code{#:dimensions} is provided, it must be a list of lists of
+non-negative integers.
+@item
+If @code{#:skip-iterations}, @code{#:min-iterations},
+@code{#:max-iterations}, @code{#:min-sample-iterations} or
+@code{#:max-sample-iterations} is provided, the value provided is
+non-negative integers.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Register the provided test definition and constraints as @code{name}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The registered test is prepared to be executed by @code{main}.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
 
 @c ................................................................
 @node Guile Test State Reference
 @subsection Guile Test State Reference
 
-@deftp {Foreign Object} state
+@c ****************************************************************
+@glctype{Foreign Object, <state>}
+
 @c TODO
-@end deftp
+This type represents a test execution state.
+
+It encapsulates @code{micro_benchmark_test_state} underneath.  Note
+that this name is not exported by the module; the name @code{<state>}
+is only for reference.
+
+Objects of this type only are provided through the test case
+functions.  These objects @strong{must} not escape its calling scope,
+otherwise they are not considered valid.
+@endglctype
+@c ****************************************************************
+
+
+These objects provide two predicates:
+
+@c ****************************************************************
+@glcpred{state?, @var{object}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Check if @var{object} type is @code{<state>}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned is @code{#t} if @var{object} is an state object,
+provided to a test related function.
+@end enumerate
+@endglcpred
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcpred{keep-running?, @var{state}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{state} is a valid object, provided through a test related
+function.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Perform housekeeping.
+@item
+Check constraints.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned is @code{#t} if the test should perform, at least,
+one iteration more.
+@end enumerate
+@endglcpred
+@c ****************************************************************
+
+
+The following functions are available for objects of this type.
+
+@c ****************************************************************
+@glcfn{state-sizes, @var{state}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{state} is a valid object, provided through a test related
+function.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is a combination of the dimensional constraints
+provided.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+@c ****************************************************************
+@glcfn{state-name, @var{state}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{state} is a valid object, provided through a test related
+function.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the name provided at the registration of the
+test associated to @var{state}.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+@c ****************************************************************
+@glcfn{set-state-name!, @var{state} @var{name}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{state} is a valid object, provided through a test related
+function.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Any previous name for this test execution stops taking effect.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The test execution associated to @var{state} will report its name as
+@var{name}.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
 
 @c ----------------------------------------------------------------
 @node Guile Report Reference
 @section Guile Report Reference
 
-TODO
+The following sections describe the report generated by a test suite
+(@pxref{Guile Suite Report Reference}), its output functionality
+(@pxref{Guile Report Output Reference}) and the detailed report
+provided for each execution (@pxref{Guile Exec Report Reference}).
+
+Note there is no equivalent to the test case report of
+C@footnote{Contact <bug-mbenchmark@@nongnu.org> if you deem this
+feature useful.}.
 
 @c ................................................................
 @node Guile Suite Report Reference
 @subsection Guile Suite Report Reference
 
-@deftp {SRFI-9 Record} <report>
+@c ****************************************************************
+@glctype{Internal Record, <report>}
+
 @c TODO
-@end deftp
+This type represents a suite report.
+
+It encapsulates @code{micro_benchmark_report} underneath and a
+reference to the suite to controls its lifetime.  Note that this name
+is not exported by the module, but objects of this type are returned
+by the following function.
+@endglctype
+@c ****************************************************************
+
+@c ****************************************************************
+@glcmake{get-report, @var{suite}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{suite} was returned by @code{make-suite}.
+@item
+@var{suite} contains a report.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The report contained on @var{suite} is returned.
+@end enumerate
+@endglcmake
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcpred{report?, @var{object}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Check if @var{object} type is @code{<report>}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned is @code{#t} if @var{object} was returned by
+@code{get-report}.
+@end enumerate
+@endglcpred
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{report-name, @var{report}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} was returned by @code{get-report}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the name of the suite associated to
+@var{report}.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+The following functions allow to iterate a report object, traversing
+the test execution reports contained in it:
+
+@c ****************************************************************
+@glcfn{for-each-report, @var{report} @var{fun} #:key self-test}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} was returned by @code{get-report}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+If @code{#:self-test} was provided and true, or not provided at all,
+call @var{fun} once for each test execution report contained in
+@var{report}, including the self test of the suite.
+@item
+If @code{#:self-test} was provided as false, call @var{fun} once for
+each test execution report contained in @var{report}, excluding the
+self test of the suite.
+@item
+Each call of @var{fun} will be performed as
+@code{(@var{fun}@tie{}@var{exr})}, where @var{exr} is an
+@code{<exec-report>} object.
+@item
+The order of calls is the order in which the test executions were
+performed.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+None.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+@c ****************************************************************
+@glcfn{fold-reports, @var{report} @var{fun} @var{init} #:key self-test}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} was returned by @code{get-report}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+If @code{#:self-test} was provided and true, or not provided at all,
+call @var{fun} once for each test execution report contained in
+@var{report}, including the self test of the suite.
+@item
+If @code{#:self-test} was provided as false, call @var{fun} once for
+each test execution report contained in @var{report}, excluding the
+self test of the suite.
+@item
+Each call of @var{fun} will be performed as
+@code{(@var{fun}@tie{}@var{exr}@tie{}@var{ip})}, where @var{exr} is an
+@code{<exec-report>} object and @var{ip} is @var{init} in the first
+call and the value returned by the last @var{fun} call the successive
+times.
+@item
+The order of calls is the order in which the test executions were
+performed.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+None.
+@end enumerate
+@endglcfn
+@c ****************************************************************
 
 @c ................................................................
 @node Guile Exec Report Reference
 @subsection Guile Exec Report Reference
 
-@deftp {SRFI-9 Record} <exec-report>
+@c ****************************************************************
+@glctype{Internal Record, <exec-report>}
+
 @c TODO
-@end deftp
+This type represents a suite report.
+
+It encapsulates @code{micro_benchmark_exec_report} underneath and a
+reference to the suite to controls its lifetime.  Note that this name
+is not exported by the module, but objects of this type can be
+accessed through a @code{<report>}.
+@endglctype
+@c ****************************************************************
+
+@c ****************************************************************
+@glcpred{exec-report?, @var{object}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Check if @var{object} type is @code{<exec-report>}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned is @code{#t} if @var{object} obtained from a
+@code{<report>} object.
+@end enumerate
+@endglcpred
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{exec-report-name, @var{report}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} was obtained through a valid call to
+@code{for-each-report} or @code{fold-reports}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the name of the test execution associated to
+@var{report}.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{exec-report-test-name, @var{report}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} was obtained through a valid call to
+@code{for-each-report} or @code{fold-reports}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the name used to register the test case
+associated to @var{report}.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{exec-report-sizes, @var{report}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} was obtained through a valid call to
+@code{for-each-report} or @code{fold-reports}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the combination of dimensions used for the test
+execution associated to @var{report}.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{exec-report-iterations, @var{report}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} was obtained through a valid call to
+@code{for-each-report} or @code{fold-reports}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the measured iterations performed by the test
+execution associated to @var{report}.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{exec-report-total-iterations, @var{report}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} was obtained through a valid call to
+@code{for-each-report} or @code{fold-reports}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the total number of iterations performed by the
+test execution associated to @var{report}.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{exec-report-total-samples, @var{report}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} was obtained through a valid call to
+@code{for-each-report} or @code{fold-reports}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the total number of samples gathered during the
+test execution associated to @var{report}.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{exec-report-used-samples, @var{report}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} was obtained through a valid call to
+@code{for-each-report} or @code{fold-reports}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the number of samples used for the aggregated
+data calculation of the test execution associated to @var{report}.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{exec-report-iteration-time, @var{report}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} was obtained through a valid call to
+@code{for-each-report} or @code{fold-reports}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the calculated aggregated data (@pxref{Guile
+Stats Utilities Reference}) of the test execution associated to
+@var{report} regarding its iteration time.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{exec-report-sample-time, @var{report}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} was obtained through a valid call to
+@code{for-each-report} or @code{fold-reports}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the calculated aggregated data (@pxref{Guile
+Stats Utilities Reference}) of the test execution associated to
+@var{report} regarding its time per sample.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{exec-report-sample-iterations, @var{report}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} was obtained through a valid call to
+@code{for-each-report} or @code{fold-reports}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the calculated aggregated data (@pxref{Guile
+Stats Utilities Reference}) of the test execution associated to
+@var{report} regarding its iterations per sample.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{exec-report-total-time, @var{report}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} was obtained through a valid call to
+@code{for-each-report} or @code{fold-reports}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the total time (@pxref{Guile Time Utilities
+Reference}) of the test execution associated to @var{report}.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{exec-report-time-samples, @var{report}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} was obtained through a valid call to
+@code{for-each-report} or @code{fold-reports}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the list of @code{<time-sample>} objects
+(@pxref{Guile Time Utilities Reference}) which contain the data
+gathered during the test execution associated to @var{report}.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ................................................................
+@node Guile Report Output Reference
+@subsection Guile Report Output Reference
+
+@c ****************************************************************
+@glcval{output/console}
+
+Representation of the console format.
+@endglcval
+@c ****************************************************************
+
+@c ****************************************************************
+@glcval{output/lisp}
+
+Representation of the S-expression format.
+@endglcval
+@c ****************************************************************
+
+@c ****************************************************************
+@glcval{output/text}
+
+Representation of the text format.
+@endglcval
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcval{stats/mean}
+
+Print only the mean value.
+@endglcval
+@c ****************************************************************
+
+@c ****************************************************************
+@glcval{stats/variance}
+
+Print only the variance value.
+@endglcval
+@c ****************************************************************
+
+@c ****************************************************************
+@glcval{stats/std-deviation}
+
+Print only the standard deviation value.
+@endglcval
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcval{stats/basic}
+
+Print the mean and standard deviation values.
+@endglcval
+@c ****************************************************************
+
+@c ****************************************************************
+@glcval{stats/all}
+
+Print the mean, variance standard deviation values.
+@endglcval
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{print-report, @var{report} #:key type port self-test @
+size-constraints total-time total-iterations samples extra-data @
+iteration-time sample-time sample-iterations}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} was returned by @code{get-report}.
+@item
+If @code{#:type} is provided, its value is one of the @code{output/}
+values defined in this section.
+@item
+If @code{#:iteration-time}, @code{#:sample-time} or
+@code{#:sample-iterations} is provided, its value is one of the
+@code{stats/} values defined in this section.
+@item
+If @code{#:self-test}, @code{#:size-constraints}, @code{#:total-time},
+@code{#:total-iterations}, @code{#:samples} or @code{#:extra-data} is
+provided, its value is either @code{#t} or @code{#f}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+If @var{#:port} is provided, the output is written to its value unless
+its value is @code{#f}, when the output is returned as a string.
+Otherwise, the output is printed to the standard output.
+@item
+If @var{#:type} is provided, the report is printed with the specified
+format.  Otherwise, the output is printed with the console format.
+@item
+If @var{#:self-test} is provided, its value determines if the self
+test results are printed.  Otherwise, this is determined by the
+default value of the library.
+@item
+If @var{#:size-constraints} is provided, its value determines if the
+size constraints of each test execution are printed.  Otherwise, this
+is determined by the default value of the library.
+@item
+If @var{#:total-time} is provided, its value determines if the total
+time of each test execution is printed.  Otherwise, this
+is determined by the default value of the library.
+@item
+If @var{#:total-iterations} is provided, its value determines if the
+total number of iterations of each test execution is printed.
+Otherwise, this is determined by the default value of the library.
+@item
+If @var{#:samples} is provided, its value determines if the number of
+samples of each test execution is printed.  Otherwise, this is
+determined by the default value of the library.
+@item
+If @var{#:extra-data} is provided, its value determines if the extra
+data of each test execution is printed.  Otherwise, this is determined
+by the default value of the library.
+@item
+If @var{#:iteration-time} is provided, its value determines how is
+printed the iteration time data aggregated from each test execution.
+Otherwise, this is determined by the default value of the library.
+@item
+If @var{#:sample-time} is provided, its value determines how is
+printed the sample time data aggregated from each test execution.
+Otherwise, this is determined by the default value of the library.
+@item
+If @var{#:sample-iterations} is provided, its value determines how is
+printed the iterations per sample data aggregated from each test
+execution.  Otherwise, this is determined by the default value of the
+library.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The standard output, or the output provided through @code{#:port} has
+received the full printed report..
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
 
 @c ----------------------------------------------------------------
 @node Guile Utilities Reference
 @section Guile Utilities Reference
 
-@c TODO: log
-@c TODO: main
-@c TODO: stats
-TODO
+The following function makes very easy writing benchmark scripts in
+Guile, as you only have to use the module @code{(mbenchmark)},
+register your tests and call main:
+
+@c ****************************************************************
+@glcfn{main, @var{args}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{args} is a list of strings.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Parse the command line:
+@item
+If @var{argv} contains the parameters @code{--help}, @code{--version}
+or an unrecognized parameter, call @code{exit} with the corresponding
+value.
+@item
+Execute the registered tests.
+@item
+Print the results.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The standard output, or the output file provided through the command
+line parameters, was flushed.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+The following functions control the log level of the library:
+
+@c ****************************************************************
+@glcfn{set-log-level!, @var{level}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{level} is the symbol @code{eq?} to @code{'error} ,@code{'warn},
+@code{'info}, @code{'debug} or @code{'trace}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Change the library log level.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+Only messages from the level provided or higher will be printed.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{set-module-log-level!, @var{module} @var{level}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{level} is the symbol @code{eq?} to @code{'error} ,@code{'warn},
+@code{'info}, @code{'debug} or @code{'trace}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Change @var{module} log level.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The module of the library provided whose name was provided as
+@var{module} only emits log messages of the @var{level} provided or
+higher.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ................................................................
+@node Guile Time Utilities Reference
+@subsection Guile Time Utilities Reference
+
+@c ****************************************************************
+@glctype{Record, <elapsed-time>}
+
+@c TODO
+This type represents the time elapsed on a test.
+@endglctype
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcpred{elapsed-time?, @var{object}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Check if @var{object} type is @code{<elapsed-time>}
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is @code{#f} if @var{object} type is not
+@code{<elapsed-time>}.
+@end enumerate
+@endglcpred
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{elapsed-time-seconds, @var{et}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{(elapsed-time? @var{et})} is @code{#t}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the number of seconds stored on @var{et}.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{elapsed-time-nanoseconds, @var{et}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{(elapsed-time? @var{et})} is @code{#t}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the number of nanoseconds stored on @var{et}.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glctype{Record, <time-sample>}
+
+@c TODO
+This type represents a time sample taken during the execution of a
+test case.
+@endglctype
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcpred{time-sample?, @var{object}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Check if @var{object} type is @code{<time-sample>}
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is @code{#f} if @var{object} type is not
+@code{<time-sample>}.
+@end enumerate
+@endglcpred
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{stat-value-unit, @var{stat}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{(stat-value? @var{stat})} is @code{#t}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the number of iterations stored on @var{sample}.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{time-sample-elapsed-time, @var{sample}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{(time-sample? @var{sample})} is @code{#t}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the elapsed time on stored on @var{sample}.
+@item
+The returned value has type @code{<elapsed-time>}.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+@c ................................................................
+@node Guile Stats Utilities Reference
+@subsection Guile Stats Utilities Reference
+
+
+@c ****************************************************************
+@glctype{Record, <stat-value>}
+
+@c TODO
+This type represents the time elapsed on a test.
+@endglctype
+@c ****************************************************************
+
+@c ****************************************************************
+@glcpred{stat-value?, @var{object}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Check if @var{object} type is @code{<stat-value>}
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is @code{#f} if @var{object} type is not
+@code{<stat-value>}.
+@end enumerate
+@endglcpred
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{stat-value-unit, @var{stat}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{(stat-value? @var{stat})} is @code{#t}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the unit stored on @var{stat}.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{stat-value-mean, @var{stat}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{(stat-value? @var{stat})} is @code{#t}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the mean stored on @var{stat}.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
 
 @c Local Variables:
 @c mode: texinfo

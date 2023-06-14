@@ -14,52 +14,75 @@
 @node Contributing
 @chapter Contributing
 
-MicroBenchmark is Free Software: everybody can copy, distribute and/or
-modify it under the terms of the GNU LGPLv3, or any later version
-published by the Free Software Foundation.  That freedom makes
-possible the collaboration on equal grounds and leverages our
-collective effort onto better software.  As such, contributions to
-the project are appreciated and encouraged.
-
-The following sections show how to contribute to MicroBenchmark
-(@pxref{How To Contribute}) and how the source code is physically
-structured on the project (@pxref{Source Code Organization}.)
-
-@c ----------------------------------------------------------------
-@node How To Contribute
-@section How To Contribute
-
-@c TODO
-There are plenty of things to do and everybody should be able to help
-making the project better; your help is welcome!
+MicroBenchmark is Free Software@footnote{The following links contain
+more information about Free Software, if you are interested:
 @itemize
-@item Report a bug @*
-@item Send a patch @*
-@item Enhance the documentation @*
-@c TODO: Stabilize msgids
-@c @item Translate to your language
-@item Tell others about MicroBenchmark @*
+@item
+@url{https://www.gnu.org/philosophy/free-sw.html, What is Free Software?}
+@item
+@url{https://www.gnu.org/philosophy/free-software-even-more-important.html,
+Why we must insist on Free Software?}
+@item
+@url{https://www.gnu.org/philosophy/free-doc.html,
+Why Free Software needs Free Documentation?}
 @end itemize
+}: you can copy, distribute and/or modify it under the terms of the
+GNU LGPLv3, or any later version (@pxref{GNU Lesser General Public
+License}.)  That freedom makes possible the collaboration on equal
+grounds and leverages our collective effort to make better software
+available for everyone to:
+@itemize
+@item
+Use.
+@item
+learn from it.
+@item
+Modify to adapt it to their needs.
+@item
+Distribute the it, modified or not.
+@end itemize
+As such, contributions to the project are appreciated and encouraged.
+
+There are plenty of things to be done and everybody should be able to
+contribute.  Currently there is not much collective activity, but
+contact <bug-mbenchmark@@nongnu.org> if you are interested on
+contributing.  Your help is very welcome!
+
+The following sections show how to report a bug of MicroBenchmark
+(@pxref{Reporting Bugs}), how to send a patch for its inclusion into
+the repository (@pxref{Sending Patches}), the coding guidelines
+followed by the project (@pxref{Coding Guidelines}) and how the source
+code is physically structured on the project (@pxref{Source Code
+Organization}.)
 
 @c ................................................................
 @node Reporting Bugs
-@subsection Reporting Bugs
+@section Reporting Bugs
 
 @c TODO
+@c TODO: Describe what is considered a bug
+@c TODO: Describe steps to gather useful information
+@c TODO: In the future, check items in Savannah
+
 Please send MicroBenchmark bug reports to <bug-mbenchmark@@nongnu.org>.
 
 @c ................................................................
 @node Sending Patches
-@subsection Sending Patches
+@section Sending Patches
 
 @c TODO Copyright paperwork, contribution, etc
 Steps to send a patch
 @enumerate
-@item Compile the patched code.
-@item Run the test suite.
-@item (optional) Run make distcheck.
-@item Extract the patches with git format-patch HEAD~<NUM_COMMITS>
-@item Send the patches to the mailing list for review.
+@item
+Compile the patched code.
+@item
+Run the test suite.
+@item
+(optional) Run make distcheck.
+@item
+Extract the patches with git format-patch HEAD~<NUM_COMMITS>
+@item
+Send the patches to the mailing list for review.
 @end enumerate
 
 The steps 1 to 3 can be performed automatically with the provided
@@ -67,19 +90,19 @@ script @file{build-aux/build.sh}.
 
 @c ................................................................
 @node Coding Guidelines
-@subsection Coding Guidelines
+@section Coding Guidelines
 
 @c TODO
 MicroBenchmark follows to GNU Coding Standards
 (@pxref{Top,,,standards, GNU Coding Standards}) for its source code
 and build process.  The command @command{make indent-code} can be used
 to format the source code the script
-@file{build-aux/indent-code}@footnote{@command{indent} outputs an
-undesired format on certain C constructions such as guard macros or
-function prototypes. These source lines have comments @code{/*
-*INDENT-ON* */} and @code{/* *INDENT-OFF* */} surrounding them to
-avoid its modification.  Patches for indent-code.sh to instruct
-@command{indent} about these cases are very welcome.}.
+@file{build-aux/indent-code.sh}@footnote{@command{indent} outputs an
+undesired format on certain C constructions such as guard macros.  The
+problematic source lines have comments @code{/* *INDENT-ON* */} and
+@code{/* *INDENT-OFF* */} surrounding them to avoid its modification.
+Patches for indent-code.sh to instruct @command{indent} about these
+cases are very welcome.}.
 
 In addition to them, these are some common ideas of the code base:
 @itemize
@@ -90,13 +113,16 @@ memory, which must be released through the corresponding
 @code{_cleanup} work on objects already allocated and must go in pairs
 too.
 
-@item Optmization targets @*
+@item Optimization targets @*
 The abstract interfaces (meter, timer) used for the data collection
-probably need some devirtualization for more extended usage.  The self
-test @code{empty} is a good baseline.  On the other hand,
-optimizations outside the critical path (i.e. neither state related
-functionality and and test run) are only worth the effort if the
-readability doesn't get affected.
+probably need some work for more extended usage.
+
+The self test @code{empty} is a good baseline for checking introduced
+overheads.
+
+On the other hand, optimizations outside the critical path (i.e. test
+state code paths) are only worth the effort if the readability gets
+affected.
 @end itemize
 
 @c ----------------------------------------------------------------

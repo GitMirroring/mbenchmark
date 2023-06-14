@@ -11,398 +11,3103 @@
 @c A copy of the GNU Free Documentation License along with
 @c MicroBenchmark. If not, see <http://www.gnu.org/licenses/>.
 @c
+
+@c TODO: Better macros for function declarations...
+
+@c ---------------------------
+@c    C++ Internal Type
+@c ---------------------------
+@macro cppli{a}
+@i{\a\}
+@end macro
+
+@c ---------------------------
+@c       C++ Macro *.*
+@c ---------------------------
+@macro cpplcmacro{f, a}
+@cpplcindex \f\
+@deffn {C++ Macro} \f\ \a\
+@end macro
+@macro endcpplcmacro
+@sp 2
+@end deffn
+@end macro
+
+@c ---------------------------
+@c     C++ Free Function
+@c ---------------------------
+@macro cpplcfunction{r, f, a}
+@cpplcindex \f\
+@deftypefn {C++ Function} {\r\} \f\ \a\
+@end macro
+@macro cpplcfunctionx{r, f, a}
+@cpplcindex \f\
+@deftypefnx {C++ Function} {\r\} \f\ \a\
+@end macro
+@macro endcpplcfunction
+@sp 2
+@end deftypefn
+@end macro
+
+@c ---------------------------
+@c C++ Free Function Template
+@c ---------------------------
+@macro cpplcfunctiont{r, f, t, a}
+@cpplcindex \f\
+@deftypefn {C++ Function Template} {\r\} \f\ \t\ \a\
+@end macro
+
+@macro cpplcfunctiontx{r, f, t, a}
+@cpplcindex \f\
+@deftypefnx {C++ Function Template} {\r\} \f\ \t\ \a\
+@end macro
+
+@macro endcpplcfunctiont
+@sp 2
+@end deftypefn
+@end macro
+
+@c ---------------------------
+@c         C++ Type
+@c ---------------------------
+@macro cpplctype{x}
+@cpplcindex \x\
+@deftp {C++ Type} \x\
+@end macro
+
+@macro cpplctypex{x}
+@cpplcindex \x\
+@deftpx {C++ Type} \x\
+@end macro
+
+@macro endcpplctype
+@sp 1
+@end deftp
+@end macro
+
+@c ---------------------------
+@c        C++ Struct
+@c ---------------------------
+@macro cpplcstruct{x, d}
+@cpplcindex \x\
+@deftp {C++ Struct} \x\ \\d 
+@end macro
+
+@macro endcpplcstruct
+@sp 1
+@end deftp
+@end macro
+
+@c ---------------------------
+@c    C++ Special Member
+@c ---------------------------
+@macro cpplcspecial{i, r, f, a, q}
+@cpplcindex \f\
+@deftypefn {C++ \i\} {\r\} \f\ \a\ \q\
+@end macro
+
+@macro cpplcspecialx{i, r, f, a, q}
+@cpplcindex \f\
+@deftypefnx {C++ \i\} {\r\} \f\ \a\ \q\
+@end macro
+
+@macro cpplcspecialtx{i, r, f, t, a, q}
+@cpplcindex \f\
+@deftypefnx {C++ \i\} {\r\} \f\ \t\ \a\ \q\
+@end macro
+
+@macro endcpplcspecial
+@sp 2
+@end deftypefn
+@end macro
+
+@c ---------------------------
+@c      C++ Method
+@c ---------------------------
+@macro cpplcmethod{i, r, f, a, q}
+@cpplcindex \f\
+@deftypefn {C++ \i\ Method} {\r\} \f\ \a\ \q\
+@end macro
+
+@macro cpplcmethodx{i, r, f, a, q}
+@cpplcindex \f\
+@deftypefnx {C++ \i\ Method} {\r\} \f\ \a\ \q\
+@end macro
+
+@macro endcpplcmethod
+@sp 2
+@end deftypefn
+@end macro
+
+@c ---------------------------
+@c   C++ Method Template
+@c ---------------------------
+@macro cpplcmethodt{i, r, f, p, a, q}
+@cpplcindex \f\
+@deftypefn {C++ \i\ Method Template} {\r\} \f\ \p\ \a\ \q\
+@end macro
+
+@macro cpplcmethodtx{i, r, f, p, a, q}
+@cpplcindex \f\
+@deftypefnx {C++ \i\ Method Template} {\r\} \f\ \p\ \a\ \q\
+@end macro
+
+@macro endcpplcmethodt
+@sp 2
+@end deftypefn
+@end macro
+
+@c ================================================================
 @node C++ API Reference
 @chapter C++ API Reference
 
 The library namespace is @code{micro_benchmark}.  The following
-definitions omit this namespace for brevity.
+definitions omit this namespace for brevity.  MicroBenchmark uses
+@emph{east const} for its C++ code and places all the type specifiers
+together.
 
+All functions require that the library has been loaded, properly
+initialized and stays loaded during the duration of all calls.  This
+initialization is usually is performed by the static initialization
+sequence of the binary.
+
+@c TODO: Define valid test types
+@c TODO: Define valid set up types
+@c TODO: Define valid tear down types
+@c TODO: Define valid constraint types
+
+@c ----------------------------------------------------------------
 @node C++ Suite Reference
 @section C++ Suite Reference
 
-@deftp {C++ Class} suite
+@c *********************************************************************
+@cpplctype{suite}
+
 @c TODO
-Main class.
-@end deftp
+Main driver of the execution, C++ representation of the C type
+@code{micro_benchmark_suite} (@pxref{Suite Reference}.)
+@endcpplctype
+@c *********************************************************************
 
-@defop Constructor suite suite::suite (@code{char const*} @var{name})
+
+@c *********************************************************************
+@c                    suite::suite (char const*)
+@c                      suite::suite<Sl> (Sl)
+@c *********************************************************************
+@cpplcspecial{Constructor,, suite::suite, @argn{@code{char const*} @var{name}},}
+@cpplcspecialtx{Constructor,, suite::suite, @targn{@var{SL}}, @argn{@var{SL} const@& @var{name}},}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{name} points to a valid, zero-ended array of characters.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Creation of a new suite.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The created suite can be used.
+@item
+The name of the created suite is equivalent to @var{name}.
+@end enumerate
+@endcpplcspecial
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c                  char const* suite::name () const
+@c *********************************************************************
+@cpplcmethod{Instance, char const*, suite::name @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The created suite can be used.
+@item
+The name of the created suite is equivalent to @var{name}.
+@end enumerate
+@endcpplcmethod
+
+@c *********************************************************************
+
+
+@c *********************************************************************
+@cpplctype{@cppli{<with-constraints>}}
+
 @c TODO
-Suite creation.
-@end defop
+Internal type for the registration of a constraint function together
+with the test.  The provided value
+@code{micro_benchmark::with_constraints} has this type.
+@endcpplctype
+@c *********************************************************************
 
-@defop Constructor suite suite::suite <@var{StringLike}> @
-  (@var{StringLike} @var{name})
-@c TODO
-Calls @code{c_str} on @var{name}.
-@end defop
 
-@deftypemethod suite test_case suite::name () @code{const}
-Name provided at construction.
-@end deftypemethod
+@c *********************************************************************
+@c test_case suite::register_test<T,S,Td> (char const*, T, S, Td)
+@c *********************************************************************
+@cpplcmethodt{Instance, test_case, suite::register_test, @targn{@var{T}, @var{SU}, @var{TD}}, @argn{char@tie{}const*@tie{}@var{name}, @var{T}@&@&@tie{}@var{test}, @var{SU}@&@&@tie{}@var{set_up} = @code{@cppli{<default_set_up>}@{@}}, @var{TD}@&@&@tie{}@var{tear_down} = @code{@cppli{<default_tear_down>}@{@}}},}
 
-@deftypemethod suite test_case suite::register_test @
-  <@var{Test}, @var{SetUp}, @var{TearDown}> @
-  (char const* @var{name}, @var{Test}&& @var{test_}, @
-   @var{SetUp}&& @var{set_up}, @var{TearDown}&& @var{tear_down})
-Register the provided test.
-@end deftypemethod
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@item
+@var{T} is a valid test type.
+@item
+@var{SU} is a valid set up type.
+@item
+@var{TD} is a valid tear down type.
+@item
+@var{test} is a valid object or a pointer to a valid function.
+@item
+@var{set_up} is a valid object or a pointer to a valid function.
+@item
+@var{tear_down} is a valid object or a pointer to a valid function.
+@item
+@var{name} points to a valid, zero-ended array of characters.
+@end enumerate
 
-@deftypemethod suite {std::vector<test_case>} suite::tests () @code{const}
-The tests registered by the suite.
-@end deftypemethod
+@reqtit{Effects}:
+@enumerate
+@item
+@c TODO: Better specification
+The test defined by @code{test}, @code{set_up} and @code{tear_down} is
+registered onto the suite with @var{name}.
+@end enumerate
 
-@deftypemethod suite void suite::run ()
-Run the tests.
-@end deftypemethod
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is a handle to the created test case.
+@item
+The returned value @code{test_case::name} is equivalent to @var{name}.
+@item
+The registered test will be executed by @code{suite::run} unless its
+execution is disabled.
+@end enumerate
+@endcpplcmethodt
+@c *********************************************************************
 
-@deftypemethod suite report suite::stored_report () @code{const}
-Report of the suite execution.
-@end deftypemethod
+
+@c *********************************************************************
+@c      test_case suite::register_test<Sl,T,S,Td> (Sl, T, S, Td)
+@c *********************************************************************
+@cpplcmethodt{Instance, test_case,suite::register_test, @targn{@var{SL}, @var{T}, @var{SU}, @var{TD}}, @argn{@var{SL}@tie{}const@&@tie{}@var{name}, @var{T}@&@&@tie{}@var{test}, @var{SU}@&@&@tie{}@var{set_up} = @cppli{<default_set_up>}, @var{TD}@&@&@tie{}@var{tear_down} = @cppli{<default_tear_down>}},}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@item
+@var{SL} is not similar to @cppli{<with_constraints>}.
+@item
+@var{SL} has a method @code{c_str}.
+@item
+@var{T} is a valid test type.
+@item
+@var{SU} is a valid set up type.
+@item
+@var{TD} is a valid tear down type.
+@item
+@var{name} is a valid object.
+@item
+@var{test} is a valid object or a pointer to a valid function.
+@item
+@var{set_up} is a valid object or a pointer to a valid function.
+@item
+@var{tear_down} is a valid object or a pointer to a valid function.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+@c TODO: Better specification
+The test defined by @code{test}, @code{set_up} and @code{tear_down} is
+registered onto the suite with @var{name}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is a handle to the created test case.
+@item
+The returned value @code{test_case::name} is equivalent to @var{name}.
+@item
+The registered test will be executed by @code{suite::run} unless its
+execution is disabled.
+@end enumerate
+@endcpplcmethodt
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c test_case suite::register_test<C,T,S,Td> (<wct>, char const*, C, T, S, Td)
+@c *********************************************************************
+@cpplcmethodt{Instance, test_case, suite::register_test, @targn{@var{C}, @var{T}, @var{SU}, @var{TD}}, @argn{@cppli{<with-constraints>}, @var{C}@&@&@tie{}@var{constraints}, char@tie{}const*@tie{}@var{name}, @var{T}@&@&@tie{}@var{test}, @var{SU}@&@&@tie{}@var{set_up} = @cppli{<default_set_up>}, @var{TD}@&@&@tie{}@var{tear_down} = @cppli{<default_tear_down>}},}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@item
+@var{C} is a valid constraint type.
+@item
+@var{T} is a valid test type.
+@item
+@var{SU} is a valid set up type.
+@item
+@var{TearDown} is a valid tear down type.
+@item
+@var{constraints} is a valid object.
+@item
+@var{test} is a valid object or a pointer to a valid function.
+@item
+@var{set_up} is a valid object or a pointer to a valid function.
+@item
+@var{tear_down} is a valid object or a pointer to a valid function.
+@item
+@var{name} points to a valid, zero-ended array of characters.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+@c TODO: Better specification
+The test defined by @code{test}, @code{set_up} and @code{tear_down} is
+registered onto the suite with @var{name}.
+@item
+@var{constraints} is called with the defined test as its parameter.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is a handle to the created test case.
+@item
+The returned value @code{test_case::name} is equivalent to @var{name}.
+@item
+The registered test will be executed by @code{suite::run} unless its
+execution is disabled by the constraints function or later
+modifications of the test_case handle.
+@end enumerate
+@endcpplcmethodt
+@c *********************************************************************
+
+@c *********************************************************************
+@c test_case suite::register_test<Sl,C,T,S,Td> (<wct>, Sl, C, T, S, Td)
+@c *********************************************************************
+@cpplcmethodt{Instance, test_case, suite::register_test, @targn{@var{SL}, @var{C}, @var{T}, @var{SU}, @var{TD}}, @argn{@cppli{<with-constraints>}, @var{C}@&@&@tie{}@var{constraints}, @var{SL}@tie{}const@&@tie{}@var{name}, @var{T}@&@&@tie{}@var{test}, @var{SU}@&@&@tie{}@var{set_up} = @code{<default_set_up>@{@}}, @var{TD}@&@&@tie{}@var{tear_down} = @code{<default_tear_down>@{@}}},}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@item
+@var{SL} has a method @code{c_str}.
+@item
+@var{C} is a valid constraint type.
+@item
+@var{T} is a valid test type.
+@item
+@var{SU} is a valid set up type.
+@item
+@var{TD} is a valid tear down type.
+@item
+@var{constraints} is a valid object.
+@item
+@var{name} is a valid object.
+@item
+@var{test} is a valid object or a pointer to a valid function.
+@item
+@var{set_up} is a valid object or a pointer to a valid function.
+@item
+@var{tear_down} is a valid object or a pointer to a valid function.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+@c TODO: Better specification
+The test defined by @code{test}, @code{set_up} and @code{tear_down} is
+registered onto the suite with @var{name}.
+@item
+@var{constraints} is called with the defined test as its parameter.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is a handle to the created test case.
+@item
+The returned value @code{test_case::name} is equivalent to @var{name}.
+@item
+The registered test will be executed by @code{suite::run} unless its
+execution is disabled by the constraints function or later
+modifications of the test_case handle.
+@end enumerate
+@endcpplcmethodt
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c       test_case suite::register_class<T> (char const*, T)
+@c *********************************************************************
+@cpplcmethodt{Instance, test_case, suite::register_class, @targn{@var{T}}, @argn{char@tie{}const*@tie{}@var{name}, @var{T}@&@&@tie{}@var{test}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@item
+@var{T} defines an instance method @code{operator()} or
+@code{operator() const} with the right signature.
+@item
+@var{name} points to a valid, zero-ended array of characters.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The test defined by @code{test} in the suite with @var{name}.
+@item
+If @code{T} has a valid static member @code{constraints}, it is called
+with the defined test as its parameter.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is a handle to the created test case.
+@item
+The returned value @code{test_case::name} is equivalent to @var{name}.
+@item
+The registered test will be executed by @code{suite::run} unless its
+execution is disabled by the constraints function or later
+modifications of the test_case handle.
+@item
+If @code{T} has a valid instance member @code{set_up}, it is called
+before the test execution.
+@item
+If @code{T} has a valid instance member @code{tear_down}, it is called
+after the test execution.
+@end enumerate
+@endcpplcmethodt
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c         test_case suite::register_class<Sl,T> (Sl, T)
+@c *********************************************************************
+@cpplcmethodt{Instance, test_case, suite::register_class, @targn{@var{T}}, @argn{char const* @var{name}, @var{T}@&@& @var{test}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@item
+@var{T} defines an instance method @code{operator()} or an
+@code{operator() const} with the right signature.
+@item
+@var{name} points to a valid, zero-ended array of characters.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The test defined by @code{test} in the suite with @var{name}.
+@item
+If @code{T} has a valid static member @code{constraints}, it is called
+with the defined test as its parameter.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is a handle to the created test case.
+@item
+The returned value @code{test_case::name} is equivalent to @var{name}.
+@item
+The registered test will be executed by @code{suite::run} unless its
+execution is disabled by the constraints function or later
+modifications of the test_case handle.
+@item
+If @code{T} has a valid instance member @code{set_up}, it is called
+before the test execution.
+@item
+If @code{T} has a valid instance member @code{tear_down}, it is called
+after the test execution.
+@end enumerate
+@endcpplcmethodt
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c              std::vector<test_case> suite::tests ()
+@c *********************************************************************
+@cpplcmethod{Instance, std::vector<test_case>, suite::tests, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value contains a handles of the registered tests up to
+this.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c                      void suite::run ()
+@c *********************************************************************
+@cpplcmethod{Instance, void, suite::run, @argzero{},}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@item
+@code{@code{this}->run} has not been called.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Run the registered and enabled tests.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The suite contains a report of the executions.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c                      report suite::stored_report ()
+@c *********************************************************************
+@cpplcmethod{Instance, report, suite::stored_report, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@item
+@code{@code{this}->run} has been called.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value contains a handles of the registered tests up to
+this.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
 
 @c ----------------------------------------------------------------
 @node C++ Test Reference
 @section C++ Test Reference
 
-TODO
+@c *********************************************************************
+@cpplctype{test_case}
 
-@node C++ Test Constraints Reference
-@subsection C++ Test Constraints Reference
-
-@deftp {C++ Class} test_case
 @c TODO
-Test case handle.
-@end deftp
+Test case handle.  The objects provided through
+@code{suite::register_test}, @code{sute::register_class} and as a
+parameter of a constraint function invoked by the library are always
+in a valid state.
+@endcpplctype
+@c *********************************************************************
 
-@defop Constructor test_case test_case::test_case ()
-@c TODO
-The only defined operations on a default created value are the
-assignment and the destruction.
-@end defop
 
-@deftypemethod test_case void test_case::add_dimension <@var{Range}> @
-  (@var{Range} @var{values})
-Add the @var{Range} of @var{values} to a new dimension for the test.
-@end deftypemethod
+@c *********************************************************************
+@c                      test_case::test_case ()
+@c *********************************************************************
+@cpplcspecial{Constructor,, test_case::test_case, @argzero{},}
 
-@deftypemethod test_case void test_case::add_dimension <@var{T}> @
-  (std::initializer_list<@var{T}> @var{values})
-Add a direct-initialized new dimension of the test size constraints.
-@end deftypemethod
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
 
-@deftypemethod test_case void test_case::add_dimension <@var{Iterator}> @
-  (@var{Iterator} @var{begin}, @var{Iterator} @var{end})
-Add the values referenced by @var{Iterator}s [@var{begin}, @var{end}) to a
-new dimension of the test size constraints.
-@end deftypemethod
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
 
-@deftypemethod test_case void test_case::add_dimension @
-  (std::vector<std::size_t> const& @var{dim})
-Add @var{dim} as a new dimension of the test size constraints.
-@end deftypemethod
+@reqtit{Postconditions}:
+@enumerate
+@item
+The created object state is not valid, the only defined operations
+defined on the created object are the assignment from another object
+and the destruction.
+@end enumerate
+@endcpplcspecial
+@c *********************************************************************
 
-@deftypemethod test_case void test_case::number_of_dimensions () const
-Number of size dimensions stored.
-@end deftypemethod
 
-@deftypemethod test_case {std::vector<std::size_t>} @
-  test_case::get_dimension (std::size_t @var{n}) const
-Values for dimension @var{n}, starting from 0.
-@end deftypemethod
+@c *********************************************************************
+@c                   test_case::test_case (test_case&&)
+@c *********************************************************************
+@cpplcspecial{Constructor,,
+test_case::test_case, @argn{test_case@&@& @var{other}},}
 
-@deftypemethod test_case void test_case::skip_iterations (std::size_t @var{it})
-Do not sample @var{it} iterations, usually for warmup purposes.
-@end deftypemethod
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
 
-@deftypemethod test_case std::size_t test_case::iterations_to_skip () const
-@c TODO
-Iterations to skipped.
-@end deftypemethod
+@reqtit{Effects}:
+@enumerate
+@item
+@code{*this} is initialized with state of @var{other}.
+@end enumerate
 
-@deftypemethod test_case {std::size_t} test_case::limit_iterations @
-  (std::size_t @var{min}, std::size_t @var{max})
-@c TODO
-@end deftypemethod
+@reqtit{Postconditions}:
+@enumerate
+@item
+The state of @var{other} is invalid.
+@end enumerate
+@endcpplcspecial
+@c *********************************************************************
 
-@deftypemethod test_case {std::size_t} test_case::min_iterations () const
-@c TODO
-@end deftypemethod
 
-@deftypemethod test_case {std::size_t} test_case::max_iterations () const
-@c TODO
-@end deftypemethod
+@c *********************************************************************
+@c            test_case& test_case::operator= (test_case&&)
+@c *********************************************************************
+@cpplcmethod{Assignment Operator, test_case@&, test_case::operator=, @argn{test_case@&@&@tie{}@var{other}},}
 
-@deftypemethod test_case {std::size_t} test_case::limit_samples @
-  (std::size_t @var{min}, std::size_t @var{max})
-@c TODO
-@end deftypemethod
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
 
-@deftypemethod test_case {std::size_t} test_case::min_sample_iterations () const
-@c TODO
-@end deftypemethod
+@reqtit{Effects}:
+@enumerate
+@item
+The state of @code{*this} is the state of @var{other}.
+@end enumerate
 
-@deftypemethod test_case {std::size_t} test_case::max_sample_iterations () const
-@c TODO
-@end deftypemethod
+@reqtit{Postconditions}:
+@enumerate
+@item
+The state of @var{other} is invalid.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@cindex test case @subentry constraints
+The following methods modify the constraints applied to the test
+execution.
+
+@c *********************************************************************
+@c              void test_case::add_dimesions<R>_(R)
+@c *********************************************************************
+@cpplcmethodt{Instance, void, test_case::add_dimension, @targn{@var{Range}}, @argn{@var{Range}@tie{}@var{values}},}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is in a valid state.
+@item
+@var{values} is a valid range.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+A new dimension with @var{values} is added to the test constraints.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The number of dimensions in @code{*this} is increased by one.
+@end enumerate
+@endcpplcmethodt
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c     void test_case::add_dimesions<T>_(std::initializer_list<T>)
+@c *********************************************************************
+@cpplcmethodt{Instance, void, test_case::add_dimension, @targn{@var{T}}, @argn{std::initializer_list<@var{T}>@tie{}@var{values}},}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is in a valid state.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+A new dimension with @var{values} is added to the test constraints.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The number of dimensions in @code{*this} is increased by one.
+@end enumerate
+@endcpplcmethodt
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c            void test_case::add_dimesions<It>_(It, It)
+@c *********************************************************************
+@cpplcmethodt{Instance, void, test_case::add_dimension, @targn{@var{Iterator}}, @argn{@var{Iterator} @var{begin}, @var{Iterator} @var{end}},}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is in a valid state.
+@item
+@var{begin} is a valid iterator.
+@item
+@var{end} is a valid iterator.
+@item
+[@var{begin}, @var{end}) is a valid range.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+A new dimension with the values pointed by [@var{begin}, @var{end}) is
+added to the test constraints.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The number of dimensions in @code{*this} is increased by one.
+@end enumerate
+@endcpplcmethodt
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c    void test_case::add_dimesion (std::vector<std::size_t> const&)
+@c *********************************************************************
+@cpplcmethod{Instance, void, test_case::add_dimension, @argn{std::vector<std::size_t> const@& @var{values}},}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is in a valid state.
+@item
+@var{values} is in a valid state.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+A new dimension with the values pointed by [@var{begin}, @var{end}) is
+added to the test constraints.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The number of dimensions in @code{*this} is increased by one.
+@end enumerate
+@endcpplcmethodt
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c       std::size_t test_case::number_of_dimensions () const
+@c *********************************************************************
+@cpplcmethod{Instance, void, test_case::number_of_dimensions, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is in a valid state.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is number of dimensions stored in the test pointed
+by @code{this}.
+@end enumerate
+@endcpplcmethodt
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c std::vector<std::size_t> test_case::get_dimension (std::size_t) const
+@c *********************************************************************
+@cpplcmethod{Instance, void, test_case::get_dimension, @argn{std::size_t @var{number}}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is in a valid state.
+@item
+@var{number} must be less than the number of dimensions stored on
+@code{*this}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is values of the dimension @var{number} stored in
+the test pointed by @code{this}.
+@end enumerate
+@endcpplcmethodt
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c          void test_case::skip_iterations (std::size_t)
+@c *********************************************************************
+@cpplcmethod{Instance, void, test_case::skip_iterations. @argn{std::size_t @var{it}},}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is in a valid state.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The value provided is stored, any value previously provided stop
+taking effect.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The test represented by @code{*this} will perform @var{it} iterations
+before start taking measurements.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c         std::size_t test_case::iterations_to_skip () const
+@c *********************************************************************
+@cpplcmethod{Instance, std::size_t, test_case::iterations_to_skip, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is in a valid state.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value represents the iterations that @code{*this} will
+perform before start taking measurements.
+@end enumerate
+@endcpplcmethod
+
+
+@cindex test case @subentry iteration limits
+The following function control the number of iterations performed by
+the code under test.
+
+@c *********************************************************************
+@c     void test_case::limit_iterations (std::size_t, std::size_t)
+@c *********************************************************************
+@cpplcmethod{Instance, td::size_t, test_case::limit_iterations, @argn{std::size_t @var{min}, std::size_t @var{max}},}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is in a valid state.
+@item
+Either:
+@itemize
+@item
+The range [@var{min}, @var{max}] is valid.
+@item
+@var{max} is zero.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The provided values are stored for future usage.
+@item
+Any previous value provided to this function does not take effect
+anymore.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The test represented by @code{*this} will perform at least @var{min}
+iterations during the measurements.
+@item
+The test represented by @code{*this} will perform at most @var{max}
+iterations during the measurements.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c          std::size_t test_case::min_iterations () const
+@c *********************************************************************
+@cpplcmethod{Instance, std::size_t, test_case::min_iterations, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is in a valid state.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value represents ne minimum number of iterations that the
+test represented by @code{*this} will perform while taking
+measurements.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c          std::size_t test_case::max_iterations () const
+@c *********************************************************************
+@cpplcmethod{Instance, std::size_t, test_case::max_iterations, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is in a valid state.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value represents ne maximum number of iterations that the
+test represented by @code{*this} will perform while taking
+measurements.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@cindex test case @subentry sample limits
+The following function control the iterations performed on each
+measurement sample taken.
+
+
+@c *********************************************************************
+@c      void test_case::limit_samples (std::size_t, std::size_t)
+@c *********************************************************************
+@cpplcmethod{Instance, void, test_case::limit_samples, @argn{std::size_t @var{min}, std::size_t @var{max}},}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is in a valid state.
+@item
+Either:
+@itemize
+@item
+The range [@var{min}, @var{max}] is valid.
+@item
+@var{max} is zero.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The provided values are stored for future usage.
+@item
+Any previous value provided to this function does not take effect
+anymore.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The test represented by @code{*this} will perform at least @var{min}
+iterations each measurement sample.
+@item
+The test represented by @code{*this} will perform at most @var{max}
+iterations each measurement sample.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c       std::size_t test_case::min_sample_iterations () const
+@c *********************************************************************
+@cpplcmethod{Instance, std::size_t, test_case::min_sample_iterations, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is in a valid state.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value represents the minimum number of iterations
+performed on each measurement sample taken during the execution of the
+test represented by @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c       std::size_t test_case::max_sample_iterations () const
+@c *********************************************************************
+@cpplcmethod{Instance, std::size_t, test_case::max_sample_iterations, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is in a valid state.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value represents the maximum number of iterations
+performed on each measurement sample taken during the execution of the
+test represented by @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+
+@c @cindex test case @subentry time limits
+@c Time limits: TODO
+
 
 @c ................................................................
-@node C++ Test State Reference
-@subsection C++ Test State Reference
+@node C++ State Reference
+@section C++ State Reference
 
-@deftp {C++ Class} state
-@c TODO
-Test execution state (view-like).
-@end deftp
+The following type represents the state of a test excecution.
 
-@deftypemethod state {char const*} state::get_name () const
-Name of this execution.
-@end deftypemethod
+An instance of the following type is provided to @i{set up} and
+@i{tear down} functions when they are provided to the test.  An
+instance of this type is povided to @i{directed tests} as well.
 
-@deftypemethod state void state::set_name (char const* @var{name}) const
-Provide a @var{name} to be used on the report.
-@end deftypemethod
+@c *********************************************************************
+@c                             class state
+@c *********************************************************************
+@cpplctype{state}
 
-@deftypemethod state void @
-  state::set_name <@var{StringLike}> @
-  (@var{StringLike} const& @var{name}) const
-Provide a @var{name} to be used on the report.
-@end deftypemethod
+@c TODO: Add more info
+Handle of the execution state, bounded to the function call that
+provided it.
 
-@deftypemethod state bool state::keep_running () const
-Return @code{false} when the test should stop iterating.
-@end deftypemethod
+No constructor is available for this type.
+@endcpplctype
+@c *********************************************************************
 
-@deftypemethod state {std::vector<std::size_t>} state::sizes () const
-Provided sizes for this test execution.
-@end deftypemethod
+
+@c *********************************************************************
+@c                char const* state::get_name () const
+@c *********************************************************************
+@cpplcmethod{Instance, char const*, state::get_name, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is in a valid state.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value represents the name of the execution controlled by
+@code{*this}.
+@item
+If @code{this->set_name} was called, the returned value is equivalent
+to the value provided to the function call in effect.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+@c *********************************************************************
+@c                 void state::set_name (char const*)
+@c                  void state::set_name<SL> (SL)
+@c *********************************************************************
+@cpplcmethod{Instance, void, state::set_name, @argn{char const* @var{name}}}
+@cpplcmethodtx{Instance, void, state::set_name, @targn{@var{SL}}, @argn{@var{SL}@tie{}@var{name}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is in a valid state.
+@item
+@var{name} points to a valid, zero-ended array of characters.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Store the provided @var{name}.
+@item
+Forget any other value provided previously to this function.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value represented by @var{name} will be used for the execution
+report represented by @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@cindex keep running?
+@c *********************************************************************
+@c                    bool state::keep_running ()
+@c *********************************************************************
+@cpplcmethod{Instance, bool, state::keep_running, @argzero{},}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is in a valid state.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Perform housekeeping.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned is @code{true} if the test should run at least one
+iteration more.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c            std::vector<std::size_t> state::sizes () const
+@c *********************************************************************
+@cpplcmethod{Instance,std::vector<std::size_t>, state::sizes, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is in a valid state.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned contains the sizes provided for this test execution.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
 
 @c ----------------------------------------------------------------
 @node C++ Report Reference
 @section C++ Report Reference
 
-TODO
+The following sections describe the reports generated by the execution
+of the tests (@pxref{C++ Test Reference}) registered at a suite object
+(@pxref{C++ Suite Reference}) after running that suite.
+
 
 @c ................................................................
 @node C++ Suite Report Reference
 @subsection C++ Suite Report Reference
 
-@deftp {C++ Class} report
-@c TODO
-Test case.
-@end deftp
+@cindex suite report
+@cindex report @subentry suite
+@c *********************************************************************
+@c                          class report
+@c *********************************************************************
+@cpplctype{report}
 
-@defop Constructor report report::report ()
 @c TODO
-@end defop
+Valid objects of this type represent the report generated by the
+execution of a @code{suite} object.
+@endcpplctype
+@c *********************************************************************
 
-@deftypemethod report {char const*} report::name () const
-@c TODO
-Name of the suite.
-@end deftypemethod
 
-@deftypemethod report void report::print () const
-@c TODO
-Print the report to the standard output.
-@end deftypemethod
+@c *********************************************************************
+@c                         report::report ()
+@c *********************************************************************
+@cpplcspecial{Constructor,,report::report, @argzero{},}
 
-@deftypemethod report void report::print (io::output_type @var{type}) const
-@c TODO
-Print the report @var{type} to the standard output.
-@end deftypemethod
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
 
-@deftypemethod report void @
-  report::print (io::output_values const& @var{values}) const
-@c TODO
-Print the report @var{values} to the standard output.
-@end deftypemethod
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
 
-@deftypemethod report void @
-  report::print (FILE* @var{out}, io::output_type @var{type}) const
-@c TODO
-Print the report @var{type} to @var{out}.
-@end deftypemethod
+@reqtit{Postconditions}:
+@enumerate
+@item
+The only operations defined on @code{*this} are the assignment and the
+destruction.
+@end enumerate
+@endcpplcspecial
+@c *********************************************************************
 
-@deftypemethod report void @
-  report::print (FILE* @var{out}, @
-                 io::output_values const& @var{values}) const
-@c TODO
-Print the report @var{values} to @var{out}.
-@end deftypemethod
 
-@deftypemethod report void @
-  report::print (FILE* @var{out}, io::output_type @var{type}, @
-                 io::output_values const& @var{values}) const
-@c TODO
-Print the report @var{values} of @var{type} to @var{out}.
-@end deftypemethod
+@c *********************************************************************
+@c                 report::report (report&&) noexcept
+@c            report& report::operator= (report&&) noexcept
+@c *********************************************************************
+@cpplcspecial{Constructor,,report::report, @argn{report@&@&@tie{}@var{other}},
+@code{noexcept}}
+@cpplcspecialx{Assignment Operator,report@&,report::report,
+@argn{report@&@& @var{report}}, @code{noexcept}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The validity from @var{other} is transferred to @code{*this}.
+@item
+If @var{other} was valid, the state of @var{other} is transferred to
+@code{*this}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{other} is not a valid object, only destruction and assignment are
+defined on it.
+@end enumerate
+@endcpplcspecial
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c                 char const* report::name () const
+@c *********************************************************************
+@cpplcmethod{Instance, char const*, report::name, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is equivalent to the name of the suite that
+generated the report represented by @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c TODO: Heading? Subsub?
+The following functions allow the iteration over the reports.  You may
+write on your code:
+@smallexample
+@verbatim
+  report rep = @dots{};
+
+  for (auto const& test: rep)
+    do_something_with_test (test);
+
+  for (auto const& e: rep.exections ())
+    do_something_with_execution (e);
+@end verbatim
+@end smallexample
+
+@c *********************************************************************
+@c                 <iterator> report::begin () const
+@c *********************************************************************
+@cpplcmethod{Instance, <iterator>, report::begin, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value points to the start of the sequence of test reports
+associated to @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+@c *********************************************************************
+@c                   <iterator> report::end () const
+@c *********************************************************************
+@cpplcmethod{Instance, <iterator>, report::end, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value points to the end of the sequence of test reports
+associated to @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c              <reverse_iterator> report::rbegin () const
+@c *********************************************************************
+@cpplcmethod{Instance, <iterator>, report::rbegin, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value points to the last element of the sequence of test
+reports associated to @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c              <reverse_iterator> report::rend () const
+@c *********************************************************************
+@cpplcmethod{Instance, <iterator>, report::rend, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value points to the reverse end of the sequence of test
+reports associated to @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c                std::size_t report::size () const
+@c *********************************************************************
+@cpplcmethod{Instance, std::size_t, report::size, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the number of tests associated to @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c                   bool report::empty () const
+@c *********************************************************************
+@cpplcmethod{Instance, bool, report::empty, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+If the number of tests executed was zero, return @code{true}.
+@item
+Otherwise, return false.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c                report::range report::tests () const
+@c *********************************************************************
+@cpplcmethod{Instance, report::range, report::tests, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is a valid range to iterate over the tests
+associated to @code{*this} in order of execution.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c        report::reverse_range report::reverse_tests () const
+@c *********************************************************************
+@cpplcmethod{Instance, report::reverse_range, report::reverse_tests, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is a valid range to iterate over the tests
+associated to @code{*this} in reverse order of execution.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c            report::exec_range report::executions () const
+@c *********************************************************************
+@cpplcmethod{Instance, <range>, report::executions, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is a valid range to iterate over the test
+executions associated to @code{*this} in the order of execution.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c      report::r_exec_range report::reverse_executions () const
+@c *********************************************************************
+@cpplcmethod{Instance, <range>, report::reverse_executions, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is a valid range to iterate over the test
+executions associated to @code{*this} in reverse order of execution.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c TODO: Heading? Subsub?
+The following functions print the report with the default format
+(@pxref{Report Output}.).
+
+@c *********************************************************************
+@c                  void report::print () const
+@c *********************************************************************
+@cpplcmethod{Instance, void, report::print, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The report associated to @code{*this} is printed to the standard
+output.
+@item
+The default values, as returned by a call to
+@code{io::default_output_values} are emitted.
+@item
+The default format is used to print the values.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The standard output has been flushed.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c                void report::print (std::FILE *) const
+@c              void report::print (std::ostream&) const
+@c *********************************************************************
+@cpplcmethod{Instance, void, report::print, @argn{std::FILE*@tie{}@var{out}}, const}
+@cpplcmethodx{Instance, void, report::print, @argn{std::ostream@&@tie{}@var{out}}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@item
+@var{out} is associated to a valid stream.
+@item
+@var{out} can receive an indeterminate amount of characters.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The report associated to @code{*this} is printed to the stream
+associated to @var{out}.
+@item
+The default values, as returned by a call to
+@code{io::default_output_values} are emitted.
+@item
+The default format is used to print the values.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{out} has been flushed.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c         std::ostream& operator<< (std::ostream&, report const&)
+@c *********************************************************************
+@cpplcfunction{std::ostream@&, operator<<, @argn{std::ostream@&@tie{}@var{out}, report@tie{}const@&@tie{}@var{rep}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@item
+@var{out} is associated to a valid stream.
+@item
+@var{out} can receive an indeterminate amount of characters.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The report associated to @code{*this} is printed to the stream
+associated to @var{out}.
+@item
+The provided @var{values} are emitted.
+@item
+The provided @var{format} is used to print the values.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{out} has been flushed.
+@end enumerate
+
+Note: this function can only be called through argument-dependent
+lookup.
+@endcpplcfunction
+@c *********************************************************************
+
+
+@c TODO: Subheading
+The following overloads emit customized output.
+
+@c *********************************************************************
+@c            void report::print (io::output_values) const
+@c *********************************************************************
+@cpplcmethod{Instance, void, report::print, @argn{io::output_values@tie{}const@&@tie{}@var{values}}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The report associated to @code{*this} is printed to the standard
+output.
+@item
+The provided @var{values} are emitted.
+@item
+The default format is used to print the values.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The standard output has been flushed.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c        void report::print (std::FILE*, io::output_values) const
+@c     void report::print (std::ostream&, io::output_values) const
+@c *********************************************************************
+@cpplcmethod{Instance, void, report::print, @argn{std::FILE*@tie{}@var{out}, io::output_values@tie{}const@&@tie{}@var{values}}, const}
+@cpplcmethodx{Instance, void, report::print, @argn{std::ostream@&@tie{}@var{out}, io::output_values@tie{}const@&@tie{}@var{values}}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@item
+@var{out} is associated to a valid stream.
+@item
+@var{out} can receive an indeterminate amount of characters.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The report associated to @code{*this} is printed to the stream
+associated to @var{out}.
+@item
+The provided @var{values} are emitted.
+@item
+The default format is used to print the values.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{out} has been flushed.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c TODO: Heading? Subsub?
+The following functions print the report using the format provided as
+its parameter (@pxref{Report Output}.)
+
+@c *********************************************************************
+@c             void report::print (io::output_type) const
+@c *********************************************************************
+@cpplcmethod{Instance, void, report::print, @argn{io::output_type@tie{}@var{format}}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@item
+@var{format} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The report associated to @code{*this} is printed to the standard
+output.
+@item
+The default values, as returned by a call to
+@code{io::default_output_values} are emitted.
+@item
+The provided @var{format} is used to print the values.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The standard output has been flushed.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c         void report::print (std::FILE*, io::output_type) const
+@c      void report::print (std::ostream&, io::output_type) const
+@c *********************************************************************
+@cpplcmethod{Instance, void, report::print, @argn{std::FILE*@tie{}@var{out}, io::output_type@tie{}@var{format}}, const}
+@cpplcmethodx{Instance, void, report::print, @argn{std::ostream@&@tie{}@var{out}, io::output_type@tie{}@var{format}}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@item
+@var{out} is associated to a valid stream.
+@item
+@var{out} can receive an indeterminate amount of characters.
+@item
+@var{format} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The report associated to @code{*this} is printed to the stream
+associated to @var{out}.
+@item
+The default values, as returned by a call to
+@code{io::default_output_values} are emitted.
+@item
+The provided @var{format} is used to print the values.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{out} has been flushed.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c    void report::print (FILE*, io::output_type, io::output_values) const
+@c void report::print (std::ostream&, io::output_type, io::output_values) const
+@c *********************************************************************
+@cpplcmethod{Instance, void, report::print, @argn{FILE*@tie{}@var{out}, io::output_type@tie{}@var{type}, io::output_values@tie{}const@&@tie{}@var{values}}, const}
+@cpplcmethodx{Instance, void, report::print, @argn{std::ostream@&@tie{}@var{out}, io::output_type@tie{}@var{type}, io::output_values@tie{}const@&@tie{}@var{values}}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@item
+@var{out} is associated to a valid stream.
+@item
+@var{out} can receive an indeterminate amount of characters.
+@item
+@var{format} is a valid object.
+@item
+@var{values} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The report associated to @code{*this} is printed to the stream
+associated to @var{out}.
+@item
+The provided @var{values} are emitted.
+@item
+The provided @var{format} is used to print the values.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{out} has been flushed.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c TODO: subsub? Heading?
+The following method allow the customization of the output obtained by
+@code{operator<<}.  It can be used as the following example:
+@smallexample
+@verbatim
+    using micro_benchmark::io::output_type;
+    report rep = @dots{};
+    // Print the lisp report to std::cout
+    std::cout << rep.with_args (output_type::lisp);
+    @dots{}
+@end verbatim
+@end smallexample
+
+
+@c *********************************************************************
+@c             <with-args-ret> report::with_args () const
+@c *********************************************************************
+@cpplcmethodt{Instance, <with-args-ret>, report::with_args,
+@targn{@var{Args}...}, @argn{@var{Args}@&@&...@tie{}@var{args}},
+const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@item
+@code{this->print (std::declval<std::ostream>, args...)} is a valid
+expression.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The parameters into the returned object for its later usage.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned object contains a reference to @code{this}.  Its validity
+is bounded to the validity of @code{this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c      std::ostream& operator<< (std::ostream&, <with-args-ret>&&)
+@c *********************************************************************
+@cpplcfunction{std::ostream@&, operator<<, @argn{std::ostream@& @var{out}, @i{<with-args-ret>}@&@& @var{report}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{report} was obtained by a @code{report::with_args} call.
+@item
+The report that generated @var{report} is still valid.
+@item
+@var{out} is associated to a valid stream.
+@item
+@var{out} can receive an indeterminate amount of characters.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Call @code{ptr->print (@var{out}, args...)} where @code{ptr} is the
+report referenced by @var{report} and @code{args...} were the
+arguments provided to the call @code{report::with_args}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{out} was flushed.
+@end enumerate
+@endcpplcfunction
+@c *********************************************************************
+
+
 
 @c ................................................................
 @node C++ Test Report Reference
 @subsection C++ Test Report Reference
 
-@deftp {C++ Class} test_report
 @c TODO
-Test case.
-@end deftp
+@cindex test report
+@cindex report @subentry test
 
-@defop Constructor test_report test_report::test_report ()
-@c TODO
-@end defop
 
-@deftypemethod test_report {char const*} test_report::name () const
+@cpplctype{test_report}
+
 @c TODO
-Name used for the test registration.
-@end deftypemethod
+Valid objects of this type represent the report generated by all
+executions of a @code{test_case} object.
+@endcpplctype
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c                    test_report::test_report ()
+@c *********************************************************************
+@cpplcspecial{Constructor,, test_report::test_report, @argzero{},}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The only operations defined on @code{*this} are the assignment and the
+destruction.
+@end enumerate
+@endcpplcspecial
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c            test_report::test_report (test_report&&) noexcept
+@c     test_report& test_report::operator= (test_report&&) noexcept
+@c *********************************************************************
+@cpplcspecial{Constructor,, test_report::test_report,
+@argn{test_report@&@& @var{other}},@code{noexcept}}
+@cpplcspecialx{Assignment Operator,test_report@&, test_report::operator=, @argn{test_report@&@& @var{other}},@code{noexcept}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The validity from @var{other} is transferred to @code{*this}.
+@item
+If @var{other} was valid, the state of @var{other} is transferred to
+@code{*this}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{other} is not a valid object, only destruction and assignment are
+defined on it.
+@end enumerate
+@endcpplcspecial
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c                 char const* test_report::name () const
+@c *********************************************************************
+@cpplcmethod{Instance, char const*, test_report::name,@argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is equivalent to the name of the test that
+generated the report represented by @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c TODO: Heading? Subsub?
+The following functions allow the iteration over the test reports.
+You may write on your code, being @var{rep} an object of type
+@code{test_report}:
+@smallexample
+@verbatim
+  test_report rep = @dots{};
+
+  for (auto const& e: rep) do_something_with_execution (e);
+@end verbatim
+@end smallexample
+
+@c *********************************************************************
+@c          test_report::iterator test_report::begin () const
+@c *********************************************************************
+@cpplcmethod{Instance, test_report::iterator,
+test_report::begin, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value points to the start of the sequence of execution
+reports associated to @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+@c *********************************************************************
+@c          test_report::iterator test_report::end () const
+@c *********************************************************************
+@cpplcmethod{Instance, test_report::iterator, test_report::end, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value points to the end of the sequence of execution
+reports associated to @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c      test_report::reverse_iterator test_report::rbegin () const
+@c *********************************************************************
+@cpplcmethod{Instance, test_report::reverse_iterator, test_report::rbegin, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value points to the last element of the sequence of
+execution reports associated to @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c    test_report::reverse_iterator test_report::rend () const
+@c *********************************************************************
+@cpplcmethod{Instance, test_report::reverse_iterator, test_report::rend, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value points to the reverse end of the sequence of
+execution reports associated to @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c               std::size_t test_report::size () const
+@c *********************************************************************
+@cpplcmethod{Instance, std::size_t, test_report::size, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is the number of executions associated to @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c                   bool test_report::empty () const
+@c *********************************************************************
+@cpplcmethod{Instance, bool, test_report::empty, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+If the number of executions associated to @code{*this} was zero,
+return @code{true}.
+@item
+Otherwise, return false.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c          test_report::range test_report::executions () const
+@c *********************************************************************
+@cpplcmethod{Instance, test_report::range,
+test_report::executions, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is a valid range to iterate over the executions
+associated to @code{*this} in the order of execution.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c  test_report::reverse_range test_report::reverse_executions () const
+@c *********************************************************************
+@cpplcmethod{Instance, test_report::reverse_range, test_report::reverse_executions, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is a valid range to iterate over the executions
+associated to @code{*this} in reverse order of execution.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
 
 @c ................................................................
 @node C++ Exec Report Reference
 @subsection C++ Exec Report Reference
 
-@deftp {C++ Class} exec_report
 @c TODO
-Test case.
-@end deftp
+@cindex test execution report
+@cindex report @subentry test execution
 
-@deftp {C++ Internal Class} <time-unit>
+@c *********************************************************************
+@c                        class exec_report
+@c *********************************************************************
+@cpplctype{exec_report}
+
+@c TODO
+Valid objects of this type represent the report generated by a single
+execution of a @code{test_case} object.
+@endcpplctype
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c                    exec_report::exec_report ()
+@c *********************************************************************
+@cpplcspecial{Constructor,, exec_report::exec_report, @argzero{},}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The only operations defined on @code{*this} are the assignment and the
+destruction.
+@end enumerate
+@endcpplcspecial
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c            exec_report::exec_report (exec_report&&) noexcept
+@c     test_report& test_report::operator= (test_report&&) noexcept
+@c *********************************************************************
+@cpplcspecial{Constructor,, exec_report::exec_report, @argn{exec_report@&@& @var{other}},@code{noexcept}}
+@cpplcspecialx{Assignment Operator,exec_report@&, exec_report::operator=, @argn{exec_report@&@& @var{other}},@code{noexcept}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+The validity from @var{other} is transferred to @code{*this}.
+@item
+If @var{other} was valid, the state of @var{other} is transferred to
+@code{*this}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+@var{other} is not a valid object, only destruction and assignment are
+defined on it.
+@end enumerate
+@endcpplcspecial
+@c *********************************************************************
+
+Other helper types are:
+
+@c *********************************************************************
+@c                     class <total_time_type>
+@c *********************************************************************
+@cpplctype{@cppli{total_time_type}}
+
+This structure contains two public members---@code{seconds} and
+@code{nanoseconds}---and a function template @code{to<T>()} to convert
+the result using @code{std::chrono::duration_cast}..
+@c TODO
+Valid objects of this type represent the report generated by a single
+execution of a @code{test_case} object.
+@endcpplctype
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c                    template class <time-unit>
+@c *********************************************************************
+@cpplctype{@cppli{<time-unit>}}
+
 Internal template.  Has two members: @code{to_unit} which returns its
 value in @code{std::chrono::nanoseconds} and @code{value} which
 returns the underlying @code{double} value.
-@end deftp
+@endcpplctype
+@c *********************************************************************
 
-@deftp {C++ Internal Class} <iteration-unit>
+
+@c *********************************************************************
+@c                 template class <iteration-unit>
+@c *********************************************************************
+@cpplctype{@cppli{<iteration-unit>}}
+
 Internal template.  Has two members: @code{to_unit} which returns its
 value in @code{std::size_t} and @code{value} which returns the
 underlying @code{double} value.
-@end deftp
+@endcpplctype
+@c *********************************************************************
 
-@deftp {C++ Internal Class} <X-stat>
-Internal template.  Has three @code{<iteration-unit>} or
-@code{<time-unit>} fields: @code{mean}, @code{std_deviation} and
-@code{variance}.
-@end deftp
 
-@deftp {C++ Internal Class} <time-samples>
+@c *********************************************************************
+@c                 template class <iteration-stat>
+@c                   template class <time-stat>
+@c *********************************************************************
+@cpplctype{@cppli{<iteration-stat>}}
+@cpplctypex{@cppli{<time-stat>}}
+
+Internal template.  Has three @code{@cppli{<iteration-unit>}} or
+@code{@cppli{<time-unit>}} fields: @code{mean}, @code{std_deviation}
+and @code{variance}.
+@endcpplctype
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c                         <time-samples>
+@c *********************************************************************
+@cpplctype{@cppli{<time-samples>}}
+
 @c TODO
 Internal alias of a collection of time samples.
-@end deftp
+@endcpplctype
+@c *********************************************************************
 
-@deftypemethod exec_report {char const*} exec_report::name () const
-Name of this test execution, either provided through its state or
-generated from the test name and its constraints
-@end deftypemethod
 
-@deftypemethod exec_report {std::vector<std::size_t>} @
-  exec_report::sizes () const
-Size constraints of the test.
-@end deftypemethod
+@c *********************************************************************
+@c                char const* exec_report::name () const
+@c *********************************************************************
+@cpplcmethod{Instance, char const*, exec_report::name, @argzero{}, const}
 
-@deftypemethod exec_report {std::size_t} exec_report::iterations () const
-Iterations measured.
-@end deftypemethod
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
 
-@deftypemethod exec_report {std::size_t} exec_report::total_iterations () const
-Iterations performed.
-@end deftypemethod
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
 
-@deftypemethod exec_report {std::chrono::nanoseonds} @
-  exec_report::total_time () const
-@c TODO
-Time spent on this test execution.
-@end deftypemethod
+@reqtit{Postconditions}:
+@enumerate
+@item
+If @code{state::set_name} was called during the execution associated
+to @code{*this}, the returned value is equivalent to the last value
+provided during that execution.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
 
-@deftypemethod exec_report {<time-samples>} exec_report::time_samples () const
-@c TODO
-Time samples collected.
-@end deftypemethod
 
-@deftypemethod exec_report {std::size_t} exec_report::total_samples () const
-Number of samples collected.
-@end deftypemethod
+@c *********************************************************************
+@c         std::vector<std::size_t> exec_report::sizes () const
+@c *********************************************************************
+@cpplcmethod{Instance, std::vector<std::size_t>, exec_report::sizes, @argzero{}, const}
 
-@deftypemethod exec_report {std::size_t} exec_report::used_samples () const
-Number of non-discarded samples.
-@end deftypemethod
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
 
-@deftypemethod exec_report {<time-stat>} exec_report::iteration_time () const
-Time per iteration.
-@end deftypemethod
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
 
-@deftypemethod exec_report {<time-stat>} exec_report::sample_time () const
-Time per sample.
-@end deftypemethod
+@reqtit{Postconditions}:
+@enumerate
+@item
+The return value is equivalent to the value returned by
+@code{state::sizes} during the execution associated to @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
 
-@deftypemethod exec_report {<iteration-stat>} @
-  exec_report::sample_iterations () const
-Iterations per sample.
-@end deftypemethod
+
+@c *********************************************************************
+@c             std::size_t exec_report::iterations () const
+@c *********************************************************************
+@cpplcmethod{Instance, std::size_t, exec_report::iterations, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The return value represents the sampled iterations performed by the
+execution associated to @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c           std::size_t exec_report::total_iterations () const
+@c *********************************************************************
+@cpplcmethod{Instance, std::size_t, exec_report::total_iterations, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The return value represents the total iterations performed by the
+execution associated to @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c         <total-time-type> exec_report::total_time () const
+@c *********************************************************************
+@cpplcmethod{Instance, @cppli{<total-time-type>}, exec_report::total_time, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The return value represents the total time elapsed during the
+execution associated to @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c          <time-samples> exec_report::time_samples () const
+@c *********************************************************************
+@cpplcmethod{Instance, @cppli{<time-samples>}, exec_report::time_samples, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The return value represents the time samples collected during the
+execution associated to @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c            std::size_t exec_report::total_samples () const
+@c *********************************************************************
+@cpplcmethod{Instance, std::size_t, exec_report::total_samples, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The return value represents the number of samples collected during the
+execution associated to @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c            std::size_t exec_report::used_samples () const
+@c *********************************************************************
+@cpplcmethod{Instance, std::size_t, exec_report::used_samples, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The return value represents the number of samples used for the
+statistical data generation of the test execution associated to
+@code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c          <time-stat> exec_report::iteration_time () const
+@c *********************************************************************
+@cpplcmethod{Instance, @cppli{<time-stat>}, exec_report::iteration_time, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The return value represents the aggregated time per iteration data of
+the execution associated to @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c          <time-stat> exec_report::sample_time () const
+@c *********************************************************************
+@cpplcmethod{Instance, @cppli{<time-stat>}, exec_report::sample_time, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The return value represents the aggregated time per sample data of the
+execution associated to @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c          <time-stat> exec_report::sample_time () const
+@c *********************************************************************
+@cpplcmethod{Instance, @cppli{<iteration-stat>}, exec_report::sample_iterations, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The return value represents the aggregated sample time data of the
+execution associated to @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
 
 @c ................................................................
-
 @node C++ Report Output Reference
 @subsection C++ Report Output Reference
 
-@deftp {C++ Enum} io::output_type @{ console, lisp, text @}
-@c TODO
-Output format.
-@end deftp
+@c TODO: References
 
-@deftp {C++ Enum} io::output_stat @{ none, mean, variance, std_deviation, @
-  basic, all @}
-@c TODO
-Printed statistical values.
-@end deftp
 
-@deftp {C++ Struct} io::output_values @{ @
-  @code{bool} self_test, @
-  @code{bool} size_constraints, @
-  @code{bool} total_time, @
-  @code{bool} total_iterations, @
-  @code{bool} iterations, @
-  @code{bool} total_samples, @
-  @code{bool} samples, @
-  @code{bool} extra_data, @
-  @code{io::output_stat} iteration_time, @
-  @code{io::output_stat} sample_time, @
-  @code{io::output_stat} sample_iterations @}
+@c *********************************************************************
+@c                   enum class io::output_type
+@c *********************************************************************
+@cpplctype{io::output_type}
+
+This enumeration represents the output format (@pxref{Report Output}.)
+The following values are defined by this enumeration class:
+
+@itemize
+@item
+@code{console}
+@item
+@code{lisp}
+@item
+@code{text}
+@end itemize
+@endcpplctype
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c                   enum class io::output_stat
+@c *********************************************************************
+@cpplctype{io::output_stat}
+
+This enumeration represent the print option for a statistical values
+(@pxref{Report Output}.)  The following values are defined by this
+enumeration class:
+
+@itemize
+@item
+@code{none}
+@item
+@code{mean}
+@item
+@code{variance}
+@item
+@code{std_deviation}
+@end itemize
+@endcpplctype
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c                      struct io::output_values
+@c *********************************************************************
+@cpplcstruct{io::output_values,
+@memn{@code{bool}@tie{}self_test,
+@code{bool}@tie{}size_constraints,
+@code{bool}@tie{}total_time,
+@code{bool}@tie{}total_iterations,
+@code{bool}@tie{}iterations,
+@code{bool}@tie{}total_samples,
+@code{bool}@tie{}samples,
+@code{bool}@tie{}extra_data,
+@code{io::output_stat}@tie{}iteration_time,
+@code{io::output_stat}@tie{}sample_time,
+@code{io::output_stat}@tie{}sample_iterations}}
+
 @c TODO
 Customized output.
-@end deftp
+@endcpplcstruct
+@c *********************************************************************
 
-@deftypefn {C++ Function} io::output_values @
-  io::default_output_values ()
+
+@c *********************************************************************
+@c          io::output_values io::default_output_values ()
+@c *********************************************************************
+@cpplcfunction{io::output_values, io::default_output_values, @argzero{}}
+
 @c TODO
 Default output values.
-@end deftypefn
+@endcpplcfunction
+@c *********************************************************************
 
-@deftypefn {C++ Function} void @
-  io::default_output_values (io::output_values const& @var{values})
-@c TODO
-Set default output values to @var{values}.
-@end deftypefn
+
+@c *********************************************************************
+@c         void io::default_output_values (io::output_values)
+@c *********************************************************************
+@cpplcfunction{void, io::default_output_values,
+@argn{io::output_values const@& @var{values}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{values} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Forget any value previously provided to this function.
+@item
+Store the contents of @var{values} for its later usage.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The default print operations will use the provided @var{values}.
+@end enumerate
+@endcpplcfunction
+@c *********************************************************************
+
 
 @c ----------------------------------------------------------------
 @node C++ Utilities Reference
 @section C++ Utilities Reference
 
-@deffn {Utility Macros} MICRO_BENCHMARK_MAIN
+
+@c *********************************************************************
+@c                       MICRO_BENCHMARK_MAIN ()
+@c *********************************************************************
+@cpplcmacro{MICRO_BENCHMARK_MAIN, @argzero{}}
+
+@c TODO
 Declare @code{int main (int, char **)}, call
 @code{micro_benchmark::main} and return its value.
-@end deffn
+@endcpplcmacro
+@c *********************************************************************
 
-@deftypefn {C++ Function} void main (int @var{argc}, char* @var{argv}[])
-@c TODO
-Call @code{micro_benchmark_main}.
-@end deftypefn
 
-@deftypefn {C++ Function} void @
-  do_not_optimize <@var{T}> (@var{T}& @var{lvalue})
-@c TODO
-Do not optimize away the @var{lvalue} of type @var{T}.
-@end deftypefn
+@c *********************************************************************
+@c                        main (int, char*[])
+@c *********************************************************************
+@cpplcfunction{void, main,
+@argn{int@tie{}@var{argc}, char*@tie{}@var{argv}[]}}
 
-@deftypefn {C++ Function} void compiler_barrier ()
-@c TODO
-Clobber all the memory contents.
-@end deftypefn
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{argc} is a non positive integer.
+@item
+@var{argv} points to an array of @code{char *}.
+@item
+@var{argc} is less or equal to the number of elements pointed by
+@var{argv}.
+@item
+Each value pointed by @var{argv} either is @code{NULL} or points to a
+valid, readable, zero-ended array of characters.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Parse the command line:
+@item
+If @var{argv} contains the parameters @code{--help}, @code{--version}
+or an unrecognized parameter, call @code{exit} with the corresponding
+value.
+@item
+Execute the registered tests.
+@item
+Print the results.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The value returned is @code{EXIT_SUCCESS}.
+@end enumerate
+@endcpplcfunction
+@c *********************************************************************
+
+
+@c ----------------------------------------------------------------
+@node C++ Optimization Utilities Reference
+@subsection C++ Optimization Utilities Reference
+The following functions detail optimization (defeating) functionality
+(@pxref{Optimizer Tips}).
+
+@c *********************************************************************
+@c                      do_not_optimize<T> (T@&)
+@c *********************************************************************
+@cpplcfunctiont{void, do_not_optimize, @targn{@var{T}},
+@argn{@var{T}@&@tie{}@var{lvalue}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{lvalue} is a valid object.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Simulate read+write on @var{lvalue}.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The compiler should not optimize @var{lvalue} away.
+@end enumerate
+@endcpplcfunctiont
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c                       compiler_barrier ()
+@c *********************************************************************
+@cpplcfunction{void, compiler_barrier, @argzero{}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Function scope macro.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Memory fence.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The compiler should treat all memory as clobbered.
+@end enumerate
+@endcpplcfunction
+@c *********************************************************************
+
 
 @c Local Variables:
 @c mode: texinfo

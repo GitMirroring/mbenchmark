@@ -31,6 +31,7 @@ info_TEXINFOS = %D%/mbenchmark.texi
 %C%_mbenchmark_TEXINFOS = \
 	%D%/fdl-1.3.texi \
 	%D%/mbenchmark-api.texi \
+	%D%/mbenchmark-c.texi \
 	%D%/mbenchmark-c++.texi \
 	%D%/mbenchmark-contrib.texi \
 	%D%/mbenchmark-guile.texi \
@@ -39,7 +40,7 @@ info_TEXINFOS = %D%/mbenchmark.texi
 
 PHONY += check-doc-c
 MB_CHECK_DOC = check-doc-c
-check-doc-c: %D%/mbenchmark-api.texi $(MB_EXPORTED_TYPES) $(MB_EXPORTED_SYMS)
+check-doc-c: %D%/mbenchmark-c.texi $(MB_EXPORTED_TYPES) $(MB_EXPORTED_SYMS)
 	$(MB_V_CHKDOC)set -e; \
 	  cat '$(MB_EXPORTED_TYPES)' '$(MB_EXPORTED_SYMS)' \
 	    | while read s; do \

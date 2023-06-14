@@ -5,6 +5,7 @@
 # as-is, without any warranty.
 #
 /mbenchmark.info
+/mbenchmark.info-*
 /mbenchmark.dvi
 /mbenchmark.pdf
 /mbenchmark.html/
