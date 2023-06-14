@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mbenchmark 0.0\n"
 "Report-Msgid-Bugs-To: bug-mbenchmark@nongnu.org\n"
-"POT-Creation-Date: 2023-06-07 19:07+0200\n"
+"POT-Creation-Date: 2023-06-14 21:15+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -642,7 +642,7 @@ msgstr ""
 msgid "End of test \"%s\".\n"
 msgstr ""
 
-#: src/utility.c:60
+#: src/utility.c:61
 #, c-format
 msgid "Unknown log level %s\n"
 msgstr ""
@@ -808,17 +808,17 @@ msgstr ""
 msgid "Error: Unknown output type %s\n"
 msgstr ""
 
-#: src/utility/main.c:260
+#: src/utility/main.c:264
 #, c-format
 msgid "%s %s\n"
 msgstr ""
 
-#: src/utility/main.c:274
+#: src/utility/main.c:278
 #, c-format
 msgid "Running suite %s...\n"
 msgstr ""
 
-#: src/utility/main.c:277
+#: src/utility/main.c:281
 #, c-format
 msgid "Writing suite %s report...\n"
 msgstr ""
