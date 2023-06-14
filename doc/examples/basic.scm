@@ -28,6 +28,6 @@
 
 (let* ((suite (make-suite "basic-guile"))
        (test-case (add-test! suite "test" #:test test)))
-  (set-constraints! test-case #:dimensions '((10 100 1000 10000 100000)))
+  (add-dimension! test-case '(10 100 1000 10000 100000))
   (run-suite! suite)
-  (print-report suite))
+  (print-report (get-report suite)))

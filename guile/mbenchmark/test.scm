@@ -53,13 +53,10 @@
 (define (default-set-up state) (state-sizes state))
 (define (default-tear-down . args) #t)
 
-(define* (set-constraints-int test
-                              #:key (dimensions #f)
-                              (skip-iterations #f)
-                              (min-iterations #f)
-                              (max-iterations #f)
-                              (min-sample-iterations #f)
-                              (max-sample-iterations #f))
+;; Dimensions doesn't *set* dimensions, but adds them.
+(define (set-constraints-int test dimensions skip-iterations
+                             min-iterations max-iterations
+                             min-sample-iterations max-sample-iterations)
   (when dimensions
     (for-each (lambda (sizes)
                 (add-dimension!/internal test sizes))
@@ -79,69 +76,54 @@
       (limit-samples!/internal test min max))))
 
 
-(define (set-constraints! test . args)
-  (apply set-constraints-int (test-case-c-object test) args))
+(define* (set-constraints! test #:key skip-iterations
+                           min-iterations max-iterations
+                           min-sample-iterations max-sample-iterations)
+  (set-constraints-int (test-case-c-object test) #f skip-iterations!
+                       min-iterations max-iterations
+                       min-sample-iterations max-sample-iterations))
 
-(define (make-test-function f auto)
+(define (make-test-function f direct)
   (define (auto-function state args)
     (when (keep-running? state)
       (apply f args)
       (auto-function state args)))
   (define (directed-function state args)
     (apply f state args))
-  (if auto auto-function directed-function))
+  (if direct directed-function auto-function))
 
-(define* (register-test! name
-                         #:key test
-                         (auto #t)
-                         (set-up default-set-up)
-                         (tear-down default-tear-down)
-                         (dimensions #f)
-                         (skip-iterations #f)
-                         (min-iterations #f)
-                         (max-iterations #f)
-                         (min-sample-iterations #f)
-                         (max-sample-iterations #f))
+(define* (register-test! name #:key test direct dimensions skip-iterations
+                         min-iterations max-iterations
+                         min-sample-iterations max-sample-iterations
+                         set-up default-set-up
+                         (tear-down default-tear-down))
 
   (define (apply-constraints tc)
-    (set-constraints-int tc
-                         #:dimensions dimensions
-                         #:skip-iterations skip-iterations
-                         #:min-iterations min-iterations
-                         #:max-iterations max-iterations
-                         #:min-sample-iterations min-sample-iterations
-                         #:max-sample-iterations max-sample-iterations))
+    (set-constraints-int tc dimensions skip-iterations
+                         min-iterations max-iterations
+                         min-sample-iterations max-sample-iterations))
 
   (register-test!/internal name
-                           (make-test-function test auto)
+                           (make-test-function test direct)
                            (if set-up set-up default-set-up)
                            (if tear-down tear-down default-tear-down))
   (register-constraint!/internal name apply-constraints))
 
-(define* (add-test! suite name
-                    #:key test
-                    (auto #t)
+(define* (add-test! suite name #:key test direct dimensions skip-iterations
+                    min-iterations max-iterations
+                    max-sample-iterations min-sample-iterations
                     (set-up default-set-up)
-                    (tear-down default-tear-down)
-                    (dimensions #f)
-                    (skip-iterations #f)
-                    (min-iterations #f)
-                    (max-iterations #f)
-                    (min-sample-iterations #f)
-                    (max-sample-iterations #f))
+                    (tear-down default-tear-down))
   (let ((c-test (add-test!/internal suite name
-                                    (make-test-function test auto)
+                                    (make-test-function test direct)
                                     (or set-up default-set-up)
                                     (or tear-down default-tear-down))))
-    (set-constraints-int c-test
-                         #:dimensions dimensions
-                         #:skip-iterations skip-iterations
-                         #:min-iterations min-iterations
-                         #:max-iterations max-iterations
-                         #:min-sample-iterations min-sample-iterations
-                         #:max-sample-iterations max-sample-iterations)
+    (set-constraints-int c-test dimensions skip-iterations
+                         min-iterations max-iterations
+                         min-sample-iterations max-sample-iterations)
     (make-test-case suite c-test)))
 
+;; XXX: Name collisions??
 (define (add-dimension! test sizes)
   (add-dimension!/internal (test-case-c-object test) sizes))
 
@@ -163,7 +145,7 @@
 (define (min-iterations test)
   (min-iterations/internal (test-case-c-object test)))
 
-(define* (limit-samples! test #:key (min-iterations 0) (max-iterations 0))
+(define* (limit-samples! test #:key (min 0) (max 0))
   (limit-iterations!/internal (test-case-c-object test) min-iterations
                               max-iterations))
 
