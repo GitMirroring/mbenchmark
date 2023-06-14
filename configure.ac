@@ -25,6 +25,7 @@ AC_CONFIG_AUX_DIR([build-aux])
 AC_CONFIG_SRCDIR([include/mbenchmark/all.h])
 AC_CONFIG_MACRO_DIRS([m4])
 AC_CONFIG_HEADERS([include/config.h])
+AC_REQUIRE_AUX_FILE([tap-driver.sh])
 AH_TOP([
 /*
  * Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
@@ -60,6 +61,7 @@ AC_PROG_MKDIR_P
 AC_PROG_FGREP
 AC_PROG_GREP
 AC_PROG_SED
+AC_PATH_PROGS([BASH], [bash], [$SHELL])
 
 # Libtool initialization
 AC_PROG_CC
@@ -93,6 +95,8 @@ AC_CONFIG_FILES([Makefile
                  guile/mbenchmark/exceptions.scm
                  include/mbenchmark/c++/version.hpp
                  po/Makefile.in])
+AC_CONFIG_FILES([tests/c++/print.tap], [chmod +x tests/c++/print.tap])
+AC_CONFIG_FILES([tests/print.tap], [chmod +x tests/print.tap])
 AC_OUTPUT
 
 dnl Local Variables:

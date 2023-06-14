@@ -37,6 +37,10 @@ MB_TESTS = \
 	%D%/time-t \
 	$(END)
 
+MB_TESTS_TAP = \
+	%D%/print.tap \
+	$(END)
+
 if HAVE_TIMER_T
 MB_TESTS += %D%/timer-t
 endif
@@ -53,8 +57,11 @@ if HAVE_GETTIMEOFDAY
 MB_TESTS += %D%/gettimeofday
 endif
 
-check_PROGRAMS += $(MB_TESTS)
-TESTS += $(MB_TESTS)
+TESTS += $(MB_TESTS) $(MB_TESTS_TAP)
+check_PROGRAMS += \
+	$(MB_TESTS) \
+	%D%/print-helper \
+	$(END)
 
 %C%_alloc_SOURCES = %D%/alloc.c
 %C%_alloc_CFLAGS = $(AM_CFLAGS)
@@ -83,6 +90,10 @@ TESTS += $(MB_TESTS)
 %C%_iterations_SOURCES = %D%/iterations.c
 %C%_iterations_CFLAGS = $(AM_CFLAGS)
 %C%_iterations_LDADD = $(MB_LIB_NAME)
+
+%C%_print_helper_SOURCES = %D%/print-helper.c
+%C%_print_helper_CFLAGS = $(AM_CFLAGS)
+%C%_print_helper_LDADD = $(MB_LIB_NAME)
 
 %C%_sizes_SOURCES = %D%/sizes.c
 %C%_sizes_CFLAGS = $(AM_CFLAGS)

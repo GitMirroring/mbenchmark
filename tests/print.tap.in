@@ -1,0 +1,159 @@
+#!@BASH@
+# @configure_input@
+# print.tap.in --- MicroBenchmark test suite.
+#
+# Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+#
+# This file is part of MicroBenchmark.
+#
+# MicroBenchmark is free software; you can redistribute it and/or modify it
+# under the terms of the GNU Lesser General Public License as
+# published by the Free Software Foundation; either version 3 of the
+# License, or (at your option) any later version.
+#
+# Benchmark is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public
+# License along with MicroBenchmark.  If not, see
+# <http://www.gnu.org/licenses/>.
+set -e
+: ${DEBUG:=no}
+if [ "x$DEBUG" != xyno ]; then
+    set -x
+fi
+
+# Print header
+echo "TAP version 14"
+# Print plan
+if [ "x${BASH}" = "x" ]; then
+    # Bash is needed for this test
+    echo '1..0 # Bash needed for this test, skipping...'
+    exit 77
+fi
+
+: ${SED:=@SED@}
+: ${TESTDIR:=@abs_top_builddir@}
+: ${SUITE_NAME:="print-test"}
+: ${TEST_NAME:="test-name"}
+: ${SKIP_ITERATIONS:=5}
+: ${ITERATIONS:=15}
+: ${SAMPLE_ITERATIONS:=2}
+: ${SLEEP_TIME:=200000}
+
+trap 'echo "Bail out! ${counter} An unexpected error ocurred"' EXIT
+test -x libtool
+test -x tests/print-helper
+helper="./libtool --mode=execute tests/print-helper"
+helper="${helper} ${SUITE_NAME} ${TEST_NAME} ${SKIP_ITERATIONS}"
+helper="${helper} ${ITERATIONS} ${SAMPLE_ITERATIONS} ${SLEEP_TIME}"
+
+counter=0
+print_error ()
+{
+    echo "not ok $((counter)) - $1"
+    counter=$((counter + 1))
+}
+
+print_ok ()
+{
+    echo "ok $((counter)) - $1"
+    counter=$((counter + 1))
+}
+
+do_exit ()
+{
+    trap "" EXIT
+    exit $1
+}
+tests=""
+n_tests=0
+add_test ()
+{
+    tests="$tests $1"
+    n=${2:-1}
+    n_tests=$((n_tests + n))
+}
+
+do_exit ()
+{
+    trap "" EXIT
+    exit $1
+}
+
+test_equality ()
+{
+    tname="$1"
+    command="$2"
+    lines="$3"
+    rm -rf .tc${counter}.*;
+    dir=`mktemp -d -p . .tc${counter}.XXXXX`
+    ${helper} ${command} | split -l ${lines} - "${dir}/t"
+    files=""
+    for i in ${dir}/t*; do
+        if [ -z "$(cat $i)" ]; then
+            print_error "${tname}, empty console output"
+            return
+        fi
+        for j in ${dir}/t*; do
+            if [ $i != $j ]; then
+                if ! diff "$i" "$j" > /dev/null 2>&1; then
+                    print_error "${tname}, bad output between $i and $j"
+                    echo "# $i"
+                    echo "# ---------------------"
+                    cat "$i" | $SED -e 's,^,# ,'
+                    echo '#'
+                    echo "# $j"
+                    echo "# ---------------------"
+                    cat "$j" | $SED -e 's,^,# ,'
+                    return
+                fi
+            fi
+        done
+        files="$files $i"
+    done
+
+    if [ -z "${files}" ]; then
+        print_error "${tname}, no files generated"
+    else
+        print_ok "${tname}"
+        rm -rf "${dir}"
+    fi
+}
+
+test_console ()
+{
+    test_equality "Console, default values" 1 13
+    test_equality "Console, all values" 4 15
+}
+add_test test_console 2
+
+test_lisp ()
+{
+    test_equality "Lisp, default values" 2 55
+    test_equality "Lisp, all values" 5 152
+}
+add_test test_lisp 2
+
+test_text ()
+{
+    test_equality "Text, default values" 3 66
+    test_equality "Text, all values" 6 143
+}
+add_test test_text 2
+
+echo "1..${n_tests}"
+counter=1
+# Execute test functions
+for test in ${tests}; do
+    eval $test
+done
+
+# Exit succesfully
+do_exit 0
+
+# Local Variables:
+# mode: sh
+# End:

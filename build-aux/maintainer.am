@@ -46,9 +46,13 @@ MB_GUILE_VERSION = 0:0:0
 MB_CXX_VERSION = 0:0:0
 
 # Tests
-TEST_EXTENSIONS = .scm
+TEST_EXTENSIONS = .scm .tap
 TEST_ENV_FILE = %D%/test-env.sh
 AM_TESTS_ENVIRONMENT = . $(TEST_ENV_FILE); set -e;
+
+AM_TAP_LOG_DRIVER_FLAGS =
+TAP_LOG_DRIVER = env AM_TAP_AWK='$(AWK)' $(SHELL) \
+	$(top_srcdir)/%D%/tap-driver.sh
 
 # From Guix
 SCM_LOG_DRIVER = $(GUILE) --no-auto-compile -e main \

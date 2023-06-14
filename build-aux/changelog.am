@@ -98,6 +98,10 @@ ChangeLog: build-aux/gitlog-to-changelog
 	    echo "	* build-aux/missing:" \
 	      "Copied by automake $$mb_am_v." >> $@-t; \
 	  fi; \
+	  if test -e '$(srcdir)/build-aux/tap-driver.sh'; then \
+	    echo "	* build-aux/tap-driver.sh:" \
+	      "Copied by automake $$mb_am_v." >> $@-t; \
+	  fi; \
 	  if test -e '$(srcdir)/build-aux/test-driver'; then \
 	    echo "	* build-aux/test-driver:" \
 	      "Copied by automake $$mb_am_v." >> $@-t; \

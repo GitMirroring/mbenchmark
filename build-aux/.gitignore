@@ -15,6 +15,7 @@
 /ltmain.sh
 /mdate-sh
 /missing
+/tap-driver.sh
 /test-driver
 /test-driver.scm
 /test-env.sh
