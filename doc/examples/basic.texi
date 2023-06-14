@@ -8,15 +8,22 @@
 @c Foundation; with no Invariant Sections, no Front-Cover Texts, and
 @c no Back-Cover Texts.
 @c
-@c A copy of the GNU Free Documentation License along with
-@c MicroBenchmark. If not, see <http://www.gnu.org/licenses/>.
+@c Aadditionally, this example is licensed under the GNU General
+@c Public License, Version 3 or any later version published by the
+@c Free Software Foundation.
+@c
+@c A copy of the GNU Free Documentation License and the GNU General
+@c Public License are distributed along with MicroBenchmark. If not,
+@c see <http://www.gnu.org/licenses/>.
 @c
 @example
+@verbatim
 $ ./basic --suite-name=basic-c --brief --log-level=warn
 
 Suite: basic-c (2 tests)
 ========================================================================
            Test Name	Iterations	It.Time(μ/σ)	Total Time
 ========================================================================
-                test	3913      	1.3ms/0.1ms	5.109921s
+                test	3903      	1.3ms/0.1ms	5.082009s
+@end verbatim
 @end example

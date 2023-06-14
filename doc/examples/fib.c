@@ -70,8 +70,8 @@ set_up (micro_benchmark_test_state s)
 {
   static int value = 0;
 
-  value = micro_benchmark_state_get_size (s, 1);
-  value *= micro_benchmark_state_get_size (s, 0) ? 1 : -1;
+  value = micro_benchmark_state_get_size (s, 0);
+  value *= micro_benchmark_state_get_size (s, 1) ? 1 : -1;
   return &value;
 }
 
@@ -108,21 +108,39 @@ test_fibit (int *r)
 
 MICRO_BENCHMARK_REGISTER_AUTO_TEST (set_up, test_fibit, tear_down);
 
-/* Constraints on the test.  */
+/* Constraints on the recursive test.  */
 static void
-constraints (micro_benchmark_test_case test)
+rec_constraints (micro_benchmark_test_case test)
 {
+  const size_t sizes[] = { 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30 };
+  const size_t ssizes = sizeof (sizes) / sizeof (*sizes);
+  micro_benchmark_test_case_add_dimension (test, ssizes, sizes);
+
   const size_t sign[] = { 0, 1 };
   const size_t ssign = sizeof (sign) / sizeof (*sign);
   micro_benchmark_test_case_add_dimension (test, ssign, sign);
-  const size_t sizes[] = { 10, 30 };
+
+  micro_benchmark_clock_time mt = { 3, 0 };
+  micro_benchmark_test_case_set_max_time (test, mt);
+  micro_benchmark_test_case_limit_iterations (test, 0, 1000000);
+}
+MICRO_BENCHMARK_CONSTRAINT_TEST ("test_fibrec", rec_constraints);
+
+/* Constraints on the iterative test, this is enough.  */
+static void
+it_constraints (micro_benchmark_test_case test)
+{
+  const size_t sizes[] = { 10, 20, 30, 40 };
   const size_t ssizes = sizeof (sizes) / sizeof (*sizes);
   micro_benchmark_test_case_add_dimension (test, ssizes, sizes);
+
+  const size_t sign[] = { 0, 1 };
+  const size_t ssign = sizeof (sign) / sizeof (*sign);
+  micro_benchmark_test_case_add_dimension (test, ssign, sign);
+
   micro_benchmark_clock_time mt = { 3, 0 };
   micro_benchmark_test_case_set_max_time (test, mt);
   micro_benchmark_test_case_limit_iterations (test, 0, 1000000);
 }
 
-/* Register for both tests.  */
-MICRO_BENCHMARK_CONSTRAINT_TEST ("test_fibrec", constraints);
-MICRO_BENCHMARK_CONSTRAINT_TEST ("test_fibit", constraints);
+MICRO_BENCHMARK_CONSTRAINT_TEST ("test_fibit", it_constraints);

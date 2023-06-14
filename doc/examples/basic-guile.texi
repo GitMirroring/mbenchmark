@@ -8,10 +8,16 @@
 @c Foundation; with no Invariant Sections, no Front-Cover Texts, and
 @c no Back-Cover Texts.
 @c
-@c A copy of the GNU Free Documentation License along with
-@c MicroBenchmark. If not, see <http://www.gnu.org/licenses/>.
+@c Aadditionally, this example is licensed under the GNU General
+@c Public License, Version 3 or any later version published by the
+@c Free Software Foundation.
+@c
+@c A copy of the GNU Free Documentation License and the GNU General
+@c Public License are distributed along with MicroBenchmark. If not,
+@c see <http://www.gnu.org/licenses/>.
 @c
 @example
+@verbatim
 $ ./basic.scm
 
 Suite: basic-guile (2 tests)
@@ -19,18 +25,19 @@ Suite: basic-guile (2 tests)
            Test Name	Iterations	It.Time(μ/σ)	Total Time
 ========================================================================
            Self-Test
-               empty	65536     	18.8ns/0.8ns	0.297442s
-             barrier	65536     	18.9ns/1.1ns	0.300287s
-          read+write	65536     	25.3ns/2.4ns	0.302158s
-            addition	65536     	27.2ns/1.2ns	0.303315s
-      multiplication	65536     	30.0ns/2.1ns	0.307299s
-               empty	65536     	19.3ns/1.5ns	0.305926s
+               empty	65536     	20.9ns/5.1ns	0.317593s
+             barrier	65536     	21.3ns/1.1ns	0.324811s
+          read+write	65536     	28.7ns/2.2ns	0.323616s
+            addition	65536     	29.6ns/1.9ns	0.331525s
+      multiplication	65536     	32.5ns/2.0ns	0.330965s
+               empty	65536     	21.6ns/1.5ns	0.329332s
 ------------------------------------------------------------------------
                 test
-             test/10	61963     	77.7μs/11.5μs	6.105414s
-            test/100	28616     	171.1μs/10.4μs	5.675556s
-           test/1000	3886      	1.3ms/0.1ms	5.114864s
-          test/10000	481       	10.4ms/0.1ms	5.015671s
-         test/100000	50        	100.5ms/0.1ms	5.025503s
+             test/10	62422     	76.1μs/6.0μs	5.898526s
+            test/100	28423     	172.1μs/4.4μs	5.510150s
+           test/1000	3844      	1.3ms/0.0ms	5.087385s
+          test/10000	481       	10.4ms/0.1ms	5.022062s
+         test/100000	50        	100.4ms/0.1ms	5.024315s
 ------------------------------------------------------------------------
+@end verbatim
 @end example

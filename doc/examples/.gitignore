@@ -4,6 +4,10 @@
 # are permitted in any medium without royalty.  This file is offered
 # as-is, without any warranty.
 #
+/*.c.texi
+/*.cxx.texi
+/*.scm.texi
+
 /basic
 /basic-c++
 /class

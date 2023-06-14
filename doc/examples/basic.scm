@@ -1,3 +1,4 @@
+;;
 ;; Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
 ;;
 ;; This program is free software: you can redistribute it and/or
@@ -20,6 +21,7 @@
 ;; Software Foundation; with no Invariant Sections, no Front-Cover
 ;; Texts, and no Back-Cover Texts. A copy of the license is included
 ;; in the section entitled "GNU Free Documentation License".
+;;
 (use-modules (mbenchmark))
 (set-log-level! 'warn)
 

@@ -10,16 +10,10 @@ Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
 Please send MicroBenchmark bug reports to <bug-mbenchmark@nongnu.org>.
 
 * TODO Version 0.1 [1/5]
-** TODO Project hosting [33%]
+** DONE Project hosting [100%]
    - [X] Git repository
-   - [-] Bug reports
-     - [X] Create bug-mbenchmark@nongnu.org
-     - [ ] Get access
-   - [-] Web Page
-     - [X] Access CVS
-     - [X] Push initial index.html
-     - [ ] Add info
-     - [ ] Add css
+   - [X] Bug reports: bug-mbenchmark@nongnu.org
+   - [X] Web Page
 
 ** TODO C Library [66%]
    - [X] Suite
@@ -43,18 +37,18 @@ Please send MicroBenchmark bug reports to <bug-mbenchmark@nongnu.org>.
      - [X] timer_t
      - [X] timerfd
      - [X] Chronometer Adapter
-     - [ ] Console Output
-     - [ ] Lisp Output
-     - [ ] Recutils Output
+     - [-] Console Output
+     - [-] Lisp Output
+     - [-] Recutils Output
      - [ ] Basic Statistics
      - [ ] Custom Statistics
    - [X] Code Coverage Generation
 
-** DONE C++ Library [100%]
+** TODO C++ Library [83%]
    - [X] Suite
-   - [X] Test Case
+   - [-] Test Case
      - [X] Auto Test Case
-     - [X] Directed Test Case
+     - [-] Directed Test Case
    - [X] Test Case Constraints
    - [X] Report
      - [X] Report Access
@@ -62,7 +56,7 @@ Please send MicroBenchmark bug reports to <bug-mbenchmark@nongnu.org>.
    - [X] Output Control
    - [X] Code Coverage Generation
 
-** TODO Guile Library [83%]
+** TODO Guile Library [66%]
    - [X] Suite
    - [X] Test Case
      - [X] Auto Test
@@ -72,20 +66,24 @@ Please send MicroBenchmark bug reports to <bug-mbenchmark@nongnu.org>.
      - [X] Report Access
      - [X] Fold Reports
    - [X] Output Control
+   - [-] Main
+   - [X] Log
+   - [-] Error handling
    - [ ] Code Coverage Generation
 
-** TODO Documentation [27%]
+** TODO Documentation [72%]
    - [X] README
    - [-] NEWS
    - [X] Introduction
-   - [-] Installation
-   - [-] Configuration
+   - [X] Installation
+   - [X] Configuration
+   - [-] Examples
    - [-] Advanced usage
    - [X] C API
-   - [-] C++ API
-   - [ ] Guile API
+   - [X] C++ API
+   - [X] Guile API
    - [-] Contributing
-   - [-] Acknowledgements
+   - [X] Acknowledgements
 
 
 * TODO Version 0.2
