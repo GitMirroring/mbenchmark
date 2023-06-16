@@ -28,7 +28,7 @@
   #:use-module (mbenchmark exceptions)
   #:export (main))
 
-(define (main . args)
+(define (main args)
   (cond ((or (null? args) (eqv? (length args) 0))
          (raise-exception-with-message "Missing arguments"))
         ((and (> (length args) 2) (equal? (cadr args) "--"))

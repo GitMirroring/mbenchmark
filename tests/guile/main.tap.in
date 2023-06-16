@@ -35,11 +35,11 @@ do_exit ()
 
 mod='(use-modules (mbenchmark))'
 rt='(register-test! "test" #:test (lambda _ (usleep 100000)))'
-cl='(apply main (command-line))'
+cl='(main (command-line))'
 
 test_direct_empty_args ()
 {
-    e="${mod} ${rt} (main \"test\")"
+    e="${mod} ${rt} (main '(\"test\"))"
     rm -rf .tgde.*
     dir=`mktemp -d -p . .tgde.XXXXX`
     if ${GUILE} -c "$e" > "${dir}/out" 2>&1; then
@@ -136,7 +136,7 @@ add_test test_only_double_dash
 
 test_direct_suite_name ()
 {
-    e="${mod} ${rt} (main \"test\" \"--suite-name\" \"foo\")"
+    e="${mod} ${rt} (main '(\"test\" \"--suite-name\" \"foo\"))"
     rm -rf .tgds.*
     dir=`mktemp -d -p . .tgds.XXXXX`
     if ${GUILE} -c "$e" > "${dir}/out" 2>&1; then
@@ -221,6 +221,132 @@ test_suite_name ()
     rm -rf "${dir}"
 }
 add_test test_suite_name 2
+
+test_script ()
+{
+    rm -rf .tge.*
+    dir=`mktemp -d -p . .tgs.XXXXX`
+    echo "${mod}" > "${dir}/script.scm"
+    echo "${rt}" >> "${dir}/script.scm"
+    if ${GUILE} -l "${dir}/script.scm" -e main > "${dir}/out1" 2>&1; then
+        if test -z "$(cat ${dir}/out1)"; then
+            print_error "Script did not emit any output"
+
+        elif $FGREP -q -e ice-9 -e boot "${dir}/out1"; then
+            print_error "Script failed"
+            print_diagnostic_file "${dir}/out1"
+
+        elif $FGREP -q -e 'Suite:' "${dir}/out1"; then
+            print_ok "Script"
+
+        else
+            print_error "Script did not produce valid output"
+            print_diagnostic_file "${dir}/out1"
+        fi
+    else
+        ret=$?
+        print_error "Script failed with ${ret}"
+        if test -e "${dir}/out1"; then
+            print_diagnostic_file "${dir}/out1"
+        fi
+    fi
+
+    if ${GUILE} -l "${dir}/script.scm" -e main  -- > "${dir}/out2" 2>&1; then
+        if test -z "$(cat ${dir}/out2)"; then
+            print_error "Script w/dash did not emit any output"
+
+        elif $FGREP -q -e ice-9 -e boot "${dir}/out2"; then
+            print_error "Script w/dash failed"
+            print_diagnostic_file "${dir}/out2"
+
+        elif $FGREP -q -e 'Suite:' "${dir}/out2"; then
+            print_ok "Script w/dash"
+
+        else
+            print_error "Script w/dash did not produce valid output"
+            print_diagnostic_file "${dir}/out2"
+        fi
+    else
+        ret=$?
+        print_error "Script w/dash failed with ${ret}"
+        if test -e "${dir}/out2"; then
+            print_diagnostic_file "${dir}/out2"
+        fi
+    fi
+
+    if ${GUILE} -l "${dir}/script.scm" -e main -- --suite-name="test" > "${dir}/out3" 2>&1; then
+        if test -z "$(cat ${dir}/out3)"; then
+            print_error "Script w/dash+name did not emit any output"
+
+        elif $FGREP -q -e ice-9 -e boot "${dir}/out3"; then
+            print_error "Script w/dash+name failed"
+            print_diagnostic_file "${dir}/out3"
+
+        elif $FGREP -q -e 'Suite:' "${dir}/out3"; then
+            print_ok "Script w/dash+name"
+
+        else
+            print_error "Script w/dash+name did not produce valid output"
+            print_diagnostic_file "${dir}/out3"
+        fi
+    else
+        ret=$?
+        print_error "Script w/dash+name failed with ${ret}"
+        if test -e "${dir}/out3"; then
+            print_diagnostic_file "${dir}/out3"
+        fi
+    fi
+
+    if ${GUILE} -l "${dir}/script.scm" -e main -- --help > "${dir}/out4" 2>&1; then
+        if test -z "$(cat ${dir}/out4)"; then
+            print_error "Script help did not emit any output"
+
+        elif $FGREP -q -e ice-9 -e boot "${dir}/out4"; then
+            print_error "Script help failed"
+            print_diagnostic_file "${dir}/out4"
+
+        elif $FGREP -q -e 'MicroBenchmark' "${dir}/out4"; then
+            print_ok "Script help"
+
+        else
+            print_error "Script help did not produce valid output"
+            print_diagnostic_file "${dir}/out4"
+        fi
+    else
+        ret=$?
+        print_error "Script help failed with ${ret}"
+        if test -e "${dir}/out4"; then
+            print_diagnostic_file "${dir}/out4"
+        fi
+    fi
+
+    if ${GUILE} -l "${dir}/script.scm" -e main -- --version > "${dir}/out5" 2>&1; then
+        if test -z "$(cat ${dir}/out5)"; then
+            print_error "Script version did not emit any output"
+
+        elif $FGREP -q -e ice-9 -e boot "${dir}/out5"; then
+            print_error "Script version failed"
+            print_diagnostic_file "${dir}/out5"
+
+        elif $FGREP -q -e 'MicroBenchmark' "${dir}/out5"; then
+            print_ok "Script version"
+
+        else
+            print_error "Script version did not produce valid output"
+            print_diagnostic_file "${dir}/out5"
+        fi
+    else
+        ret=$?
+        print_error "Script version failed with ${ret}"
+        if test -e "${dir}/out5"; then
+            print_diagnostic_file "${dir}/out5"
+        fi
+    fi
+
+    rm -rf "${dir}"
+}
+add_test test_script 5
+
 
 run_tests
 do_exit 0
