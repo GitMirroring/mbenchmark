@@ -73,7 +73,7 @@ COVERAGE_SOURCE_FILES = `$(COVERAGE_SOURCE_FILES_CMD) | sort -u`
 	    rm -f '$@.log'; \
 	    $(GCOV) $(AM_GCOV_FLAGS) $(GCOV_FLAGS) $$files > '$@.log' \
 	      || echo "gcov exited with error"; \
-	    $(FGREP) 'executed:' '$@.log' | tail -1; \
+	    tail -1 '$@.log'; \
 	  fi; \
 	  v=`find * -name '*.gcov*'`; \
 	  test -n "$$v" || { echo "No files generated!"; exit 1; }; \
