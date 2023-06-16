@@ -37,12 +37,14 @@ main_adapter (SCM args)
   scm_dynwind_begin (0);
   char **c_args = xmalloc_n (sizeof (char *), length + 1);
   scm_dynwind_free (c_args);
-  scm_gc_register_allocation (length + 1);
+  scm_gc_register_allocation ((length + 1) * sizeof (char *));
 
+  SCM left = args;
   for (int i = 0; i < length; ++i)
     {
-      SCM pos = scm_from_int (i);
-      c_args[i] = scm_to_locale_string (scm_list_ref (args, pos));
+      SCM head = scm_car (left);
+      left = scm_cdr (left);
+      c_args[i] = scm_to_locale_string (head);
       scm_dynwind_free (c_args[i]);
     }
   c_args[length] = NULL;

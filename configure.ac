@@ -96,6 +96,7 @@ AC_CONFIG_FILES([Makefile
                  include/mbenchmark/c++/version.hpp
                  po/Makefile.in])
 AC_CONFIG_FILES([tests/c++/print.tap], [chmod +x tests/c++/print.tap])
+AC_CONFIG_FILES([tests/guile/main.tap], [chmod +x tests/guile/main.tap])
 AC_CONFIG_FILES([tests/print.tap], [chmod +x tests/print.tap])
 AC_OUTPUT
 

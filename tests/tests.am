@@ -26,6 +26,8 @@ if ENABLE_GUILE
 include $(top_srcdir)/%D%/guile/tests.am
 endif
 
+EXTRA_DIST += %D%/tap.sh
+
 MB_TESTS = \
 	%D%/alloc \
 	%D%/chrono-adapter \

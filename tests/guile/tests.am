@@ -22,7 +22,11 @@ MB_GUILE_TESTS = \
 	%D%/test.scm \
 	%D%/suite.scm \
 	$(END)
-TESTS += $(MB_GUILE_TESTS)
+MB_TAP_GUILE_TESTS = \
+	%D%/main.tap \
+	$(END)
+
+TESTS += $(MB_GUILE_TESTS) $(MB_TAP_GUILE_TESTS)
 
 EXTRA_DIST += $(MB_GUILE_TESTS)
 $(MB_GUILE_TESTS): $(GO_FILES) $(MB_LIB_GUILE_NAME)

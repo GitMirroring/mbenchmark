@@ -25,9 +25,12 @@
 ;;; Code:
 (define-module (mbenchmark main)
   #:use-module (mbenchmark c main)
+  #:use-module (mbenchmark exceptions)
   #:export (main))
 
 (define (main . args)
-  (if (and (> (length args) 1) (equal? (car args) "--"))
-      (apply main/internal (cdr args))
-      (apply main/internal args)))
+  (cond ((or (null? args) (eqv? (length args) 0))
+         (raise-exception-with-message "Missing arguments"))
+        ((and (> (length args) 2) (equal? (cadr args) "--"))
+         (main/internal (cons (car args) (cddr args))))
+        (else (main/internal args))))

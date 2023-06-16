@@ -95,8 +95,7 @@
 (define* (register-test! name #:key test direct dimensions skip-iterations
                          min-iterations max-iterations
                          min-sample-iterations max-sample-iterations
-                         set-up default-set-up
-                         (tear-down default-tear-down))
+                         set-up tear-down)
 
   (define (apply-constraints tc)
     (set-constraints-int tc dimensions skip-iterations
@@ -105,15 +104,14 @@
 
   (register-test!/internal name
                            (make-test-function test direct)
-                           (if set-up set-up default-set-up)
-                           (if tear-down tear-down default-tear-down))
+                           (or set-up default-set-up)
+                           (or tear-down default-tear-down))
   (register-constraint!/internal name apply-constraints))
 
 (define* (add-test! suite name #:key test direct dimensions skip-iterations
                     min-iterations max-iterations
                     max-sample-iterations min-sample-iterations
-                    (set-up default-set-up)
-                    (tear-down default-tear-down))
+                    set-up tear-down)
   (let ((c-test (add-test!/internal suite name
                                     (make-test-function test direct)
                                     (or set-up default-set-up)

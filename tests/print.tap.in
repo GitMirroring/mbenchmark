@@ -19,23 +19,12 @@
 # You should have received a copy of the GNU Lesser General Public
 # License along with MicroBenchmark.  If not, see
 # <http://www.gnu.org/licenses/>.
+
 set -e
-: ${DEBUG:=no}
-if [ "x$DEBUG" != xyno ]; then
-    set -x
-fi
+. "${abs_top_srcdir}/tests/tap.sh"
 
-# Print header
-echo "TAP version 14"
-# Print plan
-if [ "x${BASH}" = "x" ]; then
-    # Bash is needed for this test
-    echo '1..0 # Bash needed for this test, skipping...'
-    exit 77
-fi
+print_version
 
-: ${SED:=@SED@}
-: ${TESTDIR:=@abs_top_builddir@}
 : ${SUITE_NAME:="print-test"}
 : ${TEST_NAME:="test-name"}
 : ${SKIP_ITERATIONS:=5}
@@ -50,33 +39,6 @@ helper="./libtool --mode=execute tests/print-helper"
 helper="${helper} ${SUITE_NAME} ${TEST_NAME} ${SKIP_ITERATIONS}"
 helper="${helper} ${ITERATIONS} ${SAMPLE_ITERATIONS} ${SLEEP_TIME}"
 
-counter=0
-print_error ()
-{
-    echo "not ok $((counter)) - $1"
-    counter=$((counter + 1))
-}
-
-print_ok ()
-{
-    echo "ok $((counter)) - $1"
-    counter=$((counter + 1))
-}
-
-do_exit ()
-{
-    trap "" EXIT
-    exit $1
-}
-tests=""
-n_tests=0
-add_test ()
-{
-    tests="$tests $1"
-    n=${2:-1}
-    n_tests=$((n_tests + n))
-}
-
 do_exit ()
 {
     trap "" EXIT
@@ -88,7 +50,7 @@ test_equality ()
     tname="$1"
     command="$2"
     lines="$3"
-    rm -rf .tc${counter}.*;
+    rm -rf .tc${counter}.*
     dir=`mktemp -d -p . .tc${counter}.XXXXX`
     ${helper} ${command} | split -l ${lines} - "${dir}/t"
     files=""
@@ -101,13 +63,8 @@ test_equality ()
             if [ $i != $j ]; then
                 if ! diff "$i" "$j" > /dev/null 2>&1; then
                     print_error "${tname}, bad output between $i and $j"
-                    echo "# $i"
-                    echo "# ---------------------"
-                    cat "$i" | $SED -e 's,^,# ,'
-                    echo '#'
-                    echo "# $j"
-                    echo "# ---------------------"
-                    cat "$j" | $SED -e 's,^,# ,'
+                    print_diagnostic_file "$i"
+                    print_diagnostic_file "$j"
                     return
                 fi
             fi
@@ -144,14 +101,7 @@ test_text ()
 }
 add_test test_text 2
 
-echo "1..${n_tests}"
-counter=1
-# Execute test functions
-for test in ${tests}; do
-    eval $test
-done
-
-# Exit succesfully
+run_tests
 do_exit 0
 
 # Local Variables:

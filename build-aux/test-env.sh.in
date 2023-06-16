@@ -16,10 +16,29 @@
 # You should have received a copy of the GNU Lesser General Public
 # License along with MicroBenchmark.  If not, see
 # <http://www.gnu.org/licenses/>.
-unset LANGUAGE
+
+# Common variables
+abs_top_srcdir='@abs_top_srcdir@'
+export abs_top_srcdir
+
+# Avoid localization differences on the test suite.
 LC_ALL=C
 export LC_ALL
 
+# Test tools
+AWK='@AWK@'
+export AWK
+
+FGREP='@FGREP@'
+export FGREP
+
+GREP='@GREP@'
+export GREP
+
+SED='@SED@'
+export SED
+
+# Guile configuration
 lp="@abs_top_srcdir@/guile:@abs_top_builddir@/guile"
 lp="${lp}:@abs_top_srcdir@/doc/examples:@abs_top_srcdir@/tests"
 lp="${lp}:@abs_top_srcdir@"
@@ -35,3 +54,7 @@ unset cp
 
 GUILE_AUTO_COMPILE=0
 export GUILE_AUTO_COMPILE
+
+GUILE='@GUILE@'
+export GUILE
+
