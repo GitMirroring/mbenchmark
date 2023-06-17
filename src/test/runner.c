@@ -171,11 +171,10 @@ create_states (micro_benchmark_test_case test,
       MB_DEBUG ("Calculated %zu dimensions.\n", dimensions);
 
       /* Takes ownership of sizes array.  */
-      micro_benchmark_exec_report_init_ (&report->executions[i], test->name,
+      const char *name = micro_benchmark_test_case_get_name (test);
+      micro_benchmark_exec_report_init_ (&report->executions[i], name,
                                          dimensions, sizes);
 
-      const char *name =
-        micro_benchmark_exec_report_get_name (&report->executions[i]);
       micro_benchmark_state_init_ (&s[i], test, dimensions, sizes, name);
     }
 

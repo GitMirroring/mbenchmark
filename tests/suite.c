@@ -33,15 +33,17 @@
 #include <string.h>
 
 static int auto_stage = 0;
-/*  This pointer references to a dead object after the test! */
-static micro_benchmark_test_state auto_stored_state;
 
+static const char *auto_test_name = "auto-test";
+static const char *auto_exec_name = "auto-test-exec";
 static void *
 auto_set_up (micro_benchmark_test_state state)
 {
   assert (state);
   assert (auto_stage == 0);
-  auto_stored_state = state;
+  const char *name = micro_benchmark_state_get_name (state);
+  assert (strcmp (name, auto_test_name) == 0);
+  micro_benchmark_state_set_name (state, auto_exec_name);
   auto_stage = 1;
   return 0;
 }
@@ -49,7 +51,6 @@ auto_set_up (micro_benchmark_test_state state)
 static void
 auto_test (void *ptr)
 {
-  assert (auto_stored_state);
   assert (!ptr);
   assert (auto_stage == 1);
   auto_stage = 2;
@@ -59,23 +60,26 @@ static void
 auto_tear_down (micro_benchmark_test_state state, void *ptr)
 {
   assert (state);
-  assert (auto_stored_state == state);
   assert (!ptr);
   assert (auto_stage == 2);
+  const char *name = micro_benchmark_state_get_name (state);
+  assert (strcmp (name, auto_exec_name) == 0);
   auto_stage = 3;
-  auto_stored_state = 0;
 }
 
 static int test_stage = 0;
-/*  This pointer references to a dead object after the test! */
-static micro_benchmark_test_state stored_state;
+
+static const char *test_name = "test";
+static const char *exec_name = "test-exec";
 
 static void *
 set_up (micro_benchmark_test_state state)
 {
   assert (state);
   assert (test_stage == 0);
-  stored_state = state;
+  const char *name = micro_benchmark_state_get_name (state);
+  assert (strcmp (name, test_name) == 0);
+  micro_benchmark_state_set_name (state, exec_name);
   test_stage = 1;
   return 0;
 }
@@ -84,7 +88,6 @@ static void
 test (micro_benchmark_test_state state)
 {
   assert (state);
-  assert (stored_state == state);
   assert (test_stage == 1);
   test_stage = 2;
 }
@@ -94,10 +97,10 @@ tear_down (micro_benchmark_test_state state, void *ptr)
 {
   assert (state);
   assert (!ptr);
-  assert (stored_state == state);
   assert (test_stage == 2);
+  const char *name = micro_benchmark_state_get_name (state);
+  assert (strcmp (name, exec_name) == 0);
   test_stage = 3;
-  stored_state = 0;
 }
 
 int
@@ -117,7 +120,6 @@ main (int argc, char **argv)
   struct micro_benchmark_test_definition auto_test_def = {
     true, auto_set_up, auto_tear_down, auto_test, NULL
   };
-  static const char *auto_test_name = "auto-test";
   micro_benchmark_test_case auto_case =
     micro_benchmark_suite_register_test (suite, auto_test_name,
                                          &auto_test_def);
@@ -134,7 +136,6 @@ main (int argc, char **argv)
   struct micro_benchmark_test_definition test_def = {
     false, set_up, tear_down, NULL, test
   };
-  static const char *test_name = "test";
   micro_benchmark_test_case test_case =
     micro_benchmark_suite_register_test (suite, test_name, &test_def);
 
@@ -147,8 +148,6 @@ main (int argc, char **argv)
   assert (!test_stage);
 
   micro_benchmark_suite_run (suite);
-  assert (!auto_stored_state);
-  assert (!stored_state);
   assert (auto_stage == 3);
   assert (test_stage == 3);
   auto_stage = 0;
@@ -180,7 +179,7 @@ main (int argc, char **argv)
 
   const char *auto_exec_rep_name =
     micro_benchmark_exec_report_get_name (auto_exec_rep);
-  assert (strcmp (auto_exec_rep_name, auto_test_rep_name) == 0);
+  assert (strcmp (auto_exec_rep_name, auto_exec_name) == 0);
 
   micro_benchmark_test_report test_rep =
     micro_benchmark_report_get_test_report (report, 2);
@@ -198,7 +197,7 @@ main (int argc, char **argv)
   assert (test_rep);
 
   const char *exec_rep_name = micro_benchmark_exec_report_get_name (exec_rep);
-  assert (strcmp (exec_rep_name, test_rep_name) == 0);
+  assert (strcmp (exec_rep_name, exec_name) == 0);
 
   assert (!auto_stage);
   assert (!test_stage);

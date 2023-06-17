@@ -102,7 +102,7 @@ micro_benchmark_state_init_ (micro_benchmark_test_state state,
   assert (test);
   assert (name);
 
-  state->report_name = name;
+  state->test_name = name;
   state->name = NULL;
   state->name_size = 0;
   state->data = micro_benchmark_test_case_get_data (test);
@@ -223,7 +223,7 @@ micro_benchmark_state_get_name (micro_benchmark_test_state state)
       assert (state->name);
       return state->name;
     }
-  return state->report_name;
+  return state->test_name;
 }
 
 bool
@@ -251,7 +251,6 @@ micro_benchmark_state_write_report_ (micro_benchmark_test_state state,
   if (state->name_size > 0)
     {
       const char *name = micro_benchmark_state_get_name (state);
-      state->report_name = name;
       micro_benchmark_exec_report_set_name_ (report, name);
     }
 

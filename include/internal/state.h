@@ -55,8 +55,8 @@ typedef struct micro_benchmark_test_state_
   /** User data pointer.  */
   void *data;
 
-  /** Default name for the execution.  */
-  const char *report_name;
+  /** Name of the test associated to this execution.  */
+  const char *test_name;
 
   /** User provided name.  */
   char *name;
