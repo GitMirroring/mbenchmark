@@ -45,7 +45,9 @@ GO_FILES += $(guileexecmbcgo_DATA)
 DISTCLEANFILES += %D%/config-installed.scm
 %D%/config-installed.scm: %D%/config-installed.scm.in
 	$(AM_V_GEN)set -e; \
-	  $(SED) -e 's,[@]guilelibexecdir@,$(guilelibexecdir),' '$<' > '$@-t'; \
+	  $(SED) -e 's,[@]guilelibexecdir@,$(guilelibexecdir),' \
+	         -e 's,[@]configure_input@,$@ generated from $< by make,' \
+	         '$<' > '$@-t'; \
 	  mv '$@-t' '$@'
 
 PHONY += post-install-exec-guile-config post-install-data-guile-config
