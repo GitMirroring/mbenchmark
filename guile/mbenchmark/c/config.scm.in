@@ -27,7 +27,7 @@
 (define-module (mbenchmark c config)
   #:export (load-from-lib))
 
-(define library-directory "@abs_top_builddir@/lib/guile/.libs")
+(define library-directory "@abs_top_builddir@/lib/guile/@OBJDIR@")
 (define library-init "micro_benchmark_guile_init")
 (define library-name "libmbenchmark-guile.so")
 

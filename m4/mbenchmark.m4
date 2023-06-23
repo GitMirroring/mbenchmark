@@ -157,7 +157,6 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_COVERAGE],
 
   AS_IF([test "x$micro_benchmark_enable_coverage" != xno],
    [AC_REQUIRE([AC_PROG_FGREP])
-    AC_SUBST([OBJDIR], [$objdir])
     AC_PATH_PROGS([GCOV], [gcov], [gcov-not-found])
     AS_IF([test "x$GCOV" = "xgcov-not-found"],
      [AC_PATH_PROGS([LLVM_COV], [llvm-cov], [llvm-cov-not-found])
