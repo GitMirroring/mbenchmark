@@ -93,16 +93,16 @@ namespace micro_benchmark_test
   struct test_functor : functor_base
   {
     void
-    operator() (micro_benchmark::state const&, ms t) const
-    { std::this_thread::sleep_for (t); }
+    operator() (micro_benchmark::state& s, ms t) const
+    { while (s.keep_running ()) std::this_thread::sleep_for (t); }
   };
 
   // Directed test, object with state.
   struct test_void : void_base
   {
     void
-    operator() (micro_benchmark::state const&) const
-    { std::this_thread::sleep_for (value); }
+    operator() (micro_benchmark::state& s) const
+    { while (s.keep_running ()) std::this_thread::sleep_for (value); }
   };
 
   // Declare test objects

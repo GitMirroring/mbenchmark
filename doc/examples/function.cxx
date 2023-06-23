@@ -24,13 +24,29 @@
  */
 #include <mbenchmark/all.hpp>
 
+#include <chrono>
+#include <thread>
+
 static void
 do_something (std::vector<std::size_t> const&)
 {
   // Here comes the code
+  std::this_thread::sleep_for (std::chrono::seconds (1));
 }
 
-static auto rtest = micro_benchmark::register_test("test", &do_something);
+static auto rtest = micro_benchmark::register_test("auto", &do_something);
+
+static void
+directed_something (micro_benchmark::state& s, std::vector<std::size_t> const&)
+{
+  while (s.keep_running ())
+    {
+      // Here comes the code
+      std::this_thread::sleep_for (std::chrono::seconds (1));
+    }
+}
+
+static auto dtest = micro_benchmark::register_test("directed", &directed_something);
 
 int
 main (int argc, char* argv[])

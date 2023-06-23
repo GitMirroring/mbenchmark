@@ -216,7 +216,7 @@ namespace micro_benchmark
         constexpr auto
         operator() (T&&) const
         {
-          return [] (state const& s, auto&& ptr)
+          return [] (state& s, auto&& ptr)
           {
             assert (ptr);
             (*ptr) (s);
@@ -251,7 +251,7 @@ namespace micro_benchmark
         constexpr auto
         operator() (T&&) const
         {
-          return [] (state const& s, auto&& t)
+          return [] (state& s, auto&& t)
           {
             auto ptr = std::get<0> (t);
             auto& data = std::get<1> (t);

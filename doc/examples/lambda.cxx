@@ -25,7 +25,6 @@
 #include <mbenchmark/all.hpp>
 
 #include <chrono>
-#include <iostream>
 #include <thread>
 
 MICRO_BENCHMARK_MAIN ();
@@ -56,7 +55,24 @@ namespace
       micro_benchmark::do_not_optimize (ret);
     };
 
-  auto rtest = micro_benchmark::register_test (with_constraints, "lambda",
+  auto rtest = micro_benchmark::register_test (with_constraints, "auto",
                                                constraints, test_factorial,
+                                               set_up);
+
+  auto test_factorial2 =
+    [init = 1] (micro_benchmark::state& s, size_t value)
+    {
+      while (s.keep_running ())
+        {
+          size_t ret = init;
+          micro_benchmark::compiler_barrier ();
+          for (size_t i = value; i > 1; --i)
+            ret *= i;
+          micro_benchmark::do_not_optimize (ret);
+        }
+    };
+
+  auto dtest = micro_benchmark::register_test (with_constraints, "directed",
+                                               constraints, test_factorial2,
                                                set_up);
 }
