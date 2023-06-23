@@ -57,7 +57,8 @@ TAP_LOG_DRIVER = env AM_TAP_AWK='$(AWK)' $(SHELL) \
 # From Guix
 SCM_LOG_DRIVER = $(GUILE) --no-auto-compile -e main \
 	$(top_srcdir)/%D%/test-driver.scm
-AM_SCM_LOG_DRIVER_FLAGS = --brief=yes
+# This is not available with tap-driver.sh, keep it the same.
+#AM_SCM_LOG_DRIVER_FLAGS = --brief=yes
 
 # Variables filled on different fragments
 CLEANFILES =

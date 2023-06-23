@@ -29,7 +29,7 @@
   #:export (main))
 
 (define (main args)
-  (cond ((or (null? args) (eqv? (length args) 0))
+  (cond ((null? args)
          (raise-exception-with-message "Missing arguments"))
         ((and (> (length args) 2) (equal? (cadr args) "--"))
          (main/internal (cons (car args) (cddr args))))
