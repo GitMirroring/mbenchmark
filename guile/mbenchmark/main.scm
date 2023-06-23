@@ -32,5 +32,8 @@
   (cond ((null? args)
          (raise-exception-with-message "Missing arguments"))
         ((and (> (length args) 2) (equal? (cadr args) "--"))
+         (display "WARNING: Removing leading '--'.  ")
+         (display "Check guile --help for options that stop argument processing.")
+         (newline)
          (main/internal (cons (car args) (cddr args))))
         (else (main/internal args))))
