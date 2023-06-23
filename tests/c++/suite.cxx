@@ -72,6 +72,7 @@ static auto r =
 class test
 {
   static bool setup_run;
+  static bool constraints_run;
   static bool teardown_run;
   static bool test_run;
 public:
@@ -81,23 +82,30 @@ public:
     assert (setup_run);
     assert (test_run);
     assert (teardown_run);
+    assert (constraints_run);
     setup_run = false;
     teardown_run = false;
     test_run = false;
+    constraints_run = false;
   }
 
   static void
-  ready ()
+  ready (bool should_cons)
   {
     assert (!setup_run);
     assert (!test_run);
     assert (!teardown_run);
+    if (should_cons)
+      assert (constraints_run);
+    else
+      assert (!constraints_run);
   }
 
   template <typename T>
   static void
   constraints (T&& t)
   {
+    constraints_run = true;
     ::constraints (t);
   }
 
@@ -127,11 +135,12 @@ public:
 bool test::setup_run = false;
 bool test::teardown_run = false;
 bool test::test_run = false;
+bool test::constraints_run = false;
 
 static void
 test_runtime ()
 {
-  test::ready ();
+  test::ready (false);
   std::string name{"runtime"};
   micro_benchmark::suite s(name);
   assert (s.name () == name);
@@ -148,25 +157,25 @@ test_runtime ()
   assert (!static_executed);
   assert (runtime_executed);
   runtime_executed = false;
-  test::ready ();
+  test::ready (false);
 }
 
 void
 test_main (int argc, char *argv[])
 {
-  test::ready ();
+  test::ready (false);
   assert (!static_executed);
   assert (!runtime_executed);
   micro_benchmark::main (argc, argv);
   assert (static_executed);
   assert (!runtime_executed);
-  test::ready ();
+  test::ready (false);
 }
 
 void
 test_class ()
 {
-  test::ready ();
+  test::ready (false);
   assert (!static_executed);
   assert (!runtime_executed);
   micro_benchmark::suite s("rclass");
@@ -175,7 +184,7 @@ test_class ()
   auto tests = s.tests ();
   assert (tests.size () == 1);
 
-  test::ready ();
+  test::ready (true);
   assert (!static_executed);
   assert (!runtime_executed);
   s.run ();
