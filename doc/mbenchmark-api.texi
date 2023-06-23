@@ -38,14 +38,6 @@
 @{ \a\ @}
 @end macro
 
-@c Macros for template arguments
-@macro targzero{a}
-<>
-@end macro
-@macro targn{a}
-<\a\>
-@end macro
-
 @c Macro for requisite titles
 @ifnotinfo
 @macro reqtit{a}

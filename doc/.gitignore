@@ -4,12 +4,13 @@
 # are permitted in any medium without royalty.  This file is offered
 # as-is, without any warranty.
 #
-/mbenchmark.info
-/mbenchmark.info-*
-/mbenchmark.dvi
-/mbenchmark.pdf
-/mbenchmark.html/
-/mbenchmark.t2d/
-/mbenchmark.t2p/
-/stamp-vti
-/version.texi
+/*.info
+/*.info-*
+/*.dvi
+/*.pdf
+/*.html
+/*.t2d/
+/*.t2p/
+
+/stamp-*
+/version*.texi
