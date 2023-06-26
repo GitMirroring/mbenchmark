@@ -47,15 +47,23 @@
 	(list (- size))))
   (apply doit (state-sizes state)))
 
+(define (tear-down state n)
+  (let ((base (if (equal? (state-name state) "fibit") "fibit/" "fibrec/")))
+    (set-state-name! state (string-append base (number->string n)))))
+
 (register-test! "fibit"
                 #:test fibit
                 #:set-up set-up
-                #:dimensions '((0 20 40 500 2000) (0 1))
+                #:tear-down tear-down
+                #:dimensions '((10 50 100 500 1000 5000 10000 50000 100000)
+                               (0 1))
                 #:max-iterations 1000000)
 (register-test! "fibrec"
                 #:test fibrec
                 #:set-up set-up
-                #:dimensions '((0 20 25 30) (0 1))
+                #:tear-down tear-down
+                #:dimensions '((10 12 14 16 18 20 22 24 26 28 30)
+                               (0 1))
                 #:max-iterations 1000000)
 
 (main (command-line))

@@ -1,0 +1,58 @@
+@c Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+@c
+@c This file is part of MicroBenchmark.
+@c
+@c Permission is granted to copy, distribute and/or modify this
+@c document under the terms of the GNU Free Documentation License,
+@c Version 1.3 or any later version published by the Free Software
+@c Foundation; with no Invariant Sections, no Front-Cover Texts, and
+@c no Back-Cover Texts.
+@c
+@c Aadditionally, this example is licensed under the GNU General
+@c Public License, Version 3 or any later version published by the
+@c Free Software Foundation.
+@c
+@c A copy of the GNU Free Documentation License and the GNU General
+@c Public License are distributed along with MicroBenchmark. If not,
+@c see <http://www.gnu.org/licenses/>.
+@c
+The usual output looks like this:
+@example
+@verbatim
+Suite: console (2 tests)
+========================================================================
+           Test Name	Iterations	It.Time(μ/σ)	Total Time
+========================================================================
+           Self-Test
+               empty	65536     	22.2ns/7.4ns	0.307715s
+             barrier	65536     	20.1ns/2.4ns	0.310021s
+          read+write	65536     	25.8ns/1.2ns	0.306190s
+            addition	65536     	29.1ns/7.3ns	0.308449s
+      multiplication	65536     	29.9ns/1.4ns	0.305607s
+               empty	65536     	21.3ns/8.3ns	0.308406s
+------------------------------------------------------------------------
+                test	3959      	1.3ms/0.1ms	5.091723s
+@end verbatim
+@end example
+
+
+And here are all the possible values:
+@example
+@verbatim
+Suite: console (2 tests)
+========================================================================
+           Test Name	Iter.Total	Iterations	It.Time(μ/σ²/σ)	Samp.Total	Samples   	Samp. Time(μ/σ²/σ)	Samp.Iter.(μ/σ²/σ)	Total Time	Sizes     
+========================================================================
+           Self-Test
+               empty	65536     	65536     	20.4ns/28.1ns²/5.3ns	55        	55        	22.6μs/163.9μs²/12.8μs	1191.5636/481410.3246/693.8374	0.297479s	{0}
+             barrier	65536     	65536     	19.3ns/2.2ns²/1.5ns	56        	56        	22.5μs/161.6μs²/12.7μs	1170.2857/432448.3896/657.6081	0.304151s	{1}
+          read+write	65536     	65536     	26.5ns/2.3ns²/1.5ns	56        	56        	30.8μs/303.2μs²/17.4μs	1170.2857/440424.7532/663.6451	0.306284s	{2}
+            addition	65536     	65536     	29.1ns/1.2ns²/1.1ns	56        	56        	33.9μs/380.3μs²/19.5μs	1170.2857/442159.9169/664.9511	0.308359s	{3}
+      multiplication	65536     	65536     	31.9ns/2.6ns²/1.6ns	56        	56        	37.3μs/452.6μs²/21.3μs	1170.2857/447873.3714/669.2334	0.308896s	{4}
+               empty	65536     	65536     	20.0ns/6.0ns²/2.5ns	56        	56        	23.1μs/169.0μs²/13.0μs	1170.2857/443744.3532/666.1414	0.308842s	{5}
+------------------------------------------------------------------------
+                test	3888      	3888      	1.3ms/0.0ms²/0.0ms	311       	311       	16.0ms/79.3ms²/8.9ms	12.5016/48.9153/6.9939	5.083458s	∅
+Self-Test
+------------------------------------------------------------------------
+@end verbatim
+@end example

@@ -23,13 +23,9 @@
 ;; in the section entitled "GNU Free Documentation License".
 ;;
 (use-modules (mbenchmark))
-(set-log-level! 'warn)
 
-(define (test n)
-  (usleep n))
+(define (test . args)
+  (usleep 1000))
 
-(let* ((suite (make-suite "basic-guile"))
-       (test-case (add-test! suite "test" #:test test)))
-  (add-dimension! test-case '(10 100 1000 10000 100000))
-  (run-suite! suite)
-  (print-report (get-report suite)))
+(register-test! "test" #:test test)
+(main (command-line))

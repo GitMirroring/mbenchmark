@@ -17,13 +17,13 @@
 @c see <http://www.gnu.org/licenses/>.
 @c
 @example
+@command{basic --brief --log-level=warn}
+@result{}
 @verbatim
-$ ./basic --suite-name=basic-c --brief --log-level=warn
-
-Suite: basic-c (2 tests)
+Suite: basic (2 tests)
 ========================================================================
-           Test Name	Iterations	It.Time(μ/σ)	Total Time
+           Test Name	Iterations	It.Time(μ)
 ========================================================================
-                test	3903      	1.3ms/0.1ms	5.082009s
+                test	3965      	1.2453ms
 @end verbatim
 @end example

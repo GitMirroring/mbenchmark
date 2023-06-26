@@ -1,0 +1,237 @@
+@c Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+@c
+@c This file is part of MicroBenchmark.
+@c
+@c Permission is granted to copy, distribute and/or modify this
+@c document under the terms of the GNU Free Documentation License,
+@c Version 1.3 or any later version published by the Free Software
+@c Foundation; with no Invariant Sections, no Front-Cover Texts, and
+@c no Back-Cover Texts.
+@c
+@c Aadditionally, this example is licensed under the GNU General
+@c Public License, Version 3 or any later version published by the
+@c Free Software Foundation.
+@c
+@c A copy of the GNU Free Documentation License and the GNU General
+@c Public License are distributed along with MicroBenchmark. If not,
+@c see <http://www.gnu.org/licenses/>.
+@c
+The usual output looks like this:
+@example
+@verbatim
+(suite (name "lisp")
+  (test (name "Self-Test")
+    (execution (number 0)
+      (name "empty")
+      (total-time 0.317408390 "s")
+      (iterations 65536)
+      (iteration-time
+        (mean 21.109163 "ns")
+        (std-deviation 6.592728 "ns")))
+    (execution (number 1)
+      (name "barrier")
+      (total-time 0.327314065 "s")
+      (iterations 65536)
+      (iteration-time
+        (mean 21.211260 "ns")
+        (std-deviation 0.907161 "ns")))
+    (execution (number 2)
+      (name "read+write")
+      (total-time 0.333670842 "s")
+      (iterations 65536)
+      (iteration-time
+        (mean 30.072352 "ns")
+        (std-deviation 4.253252 "ns")))
+    (execution (number 3)
+      (name "addition")
+      (total-time 0.327708067 "s")
+      (iterations 65536)
+      (iteration-time
+        (mean 31.686822 "ns")
+        (std-deviation 2.329178 "ns")))
+    (execution (number 4)
+      (name "multiplication")
+      (total-time 0.331704575 "s")
+      (iterations 65536)
+      (iteration-time
+        (mean 33.744266 "ns")
+        (std-deviation 2.749893 "ns")))
+    (execution (number 5)
+      (name "empty")
+      (total-time 0.329198467 "s")
+      (iterations 65536)
+      (iteration-time
+        (mean 21.325097 "ns")
+        (std-deviation 1.362022 "ns")))
+    (number-of-runs 6))
+  (test (name "test")
+    (execution (number 0)
+      (name "test")
+      (total-time 5.084015392 "s")
+      (iterations 3847)
+      (iteration-time
+        (mean 1.291234 "ms")
+        (std-deviation 0.034356 "ms")))
+    (number-of-runs 1))
+  (number-of-tests 2))
+@end verbatim
+@end example
+
+
+And here are all the possible values:
+@example
+@verbatim
+(suite (name "lisp")
+  (test (name "Self-Test")
+    (execution (number 0)
+      (name "empty")
+      (dimensions (0))
+      (total-time 0.307266188 "s")
+      (total-iterations 65536)
+      (iterations 65536)
+      (total-samples 56)
+      (used-samples 56)
+      (iteration-time
+        (mean 20.696013 "ns")
+        (std-deviation 9.652313 "ns")
+        (variance 93.167137 "ns²"))
+      (sample-time
+        (mean 23.008018 "μs")
+        (std-deviation 13.069051 "μs")
+        (variance 170.800102 "μs²"))
+      (sample-iterations
+        (mean 1170.285714)
+        (std-deviation 637.595418)
+        (variance 406527.916883))
+      (custom-meters (total 0)))
+    (execution (number 1)
+      (name "barrier")
+      (dimensions (1))
+      (total-time 0.319344198 "s")
+      (total-iterations 65536)
+      (iterations 65536)
+      (total-samples 57)
+      (used-samples 57)
+      (iteration-time
+        (mean 20.755205 "ns")
+        (std-deviation 1.732450 "ns")
+        (variance 3.001384 "ns²"))
+      (sample-time
+        (mean 23.929877 "μs")
+        (std-deviation 13.909284 "μs")
+        (variance 193.468193 "μs²"))
+      (sample-iterations
+        (mean 1149.754386)
+        (std-deviation 642.821467)
+        (variance 413219.438596))
+      (custom-meters (total 0)))
+    (execution (number 2)
+      (name "read+write")
+      (dimensions (2))
+      (total-time 0.321193791 "s")
+      (total-iterations 65536)
+      (iterations 65536)
+      (total-samples 57)
+      (used-samples 57)
+      (iteration-time
+        (mean 28.672778 "ns")
+        (std-deviation 1.148049 "ns")
+        (variance 1.318017 "ns²"))
+      (sample-time
+        (mean 32.746298 "μs")
+        (std-deviation 18.485809 "μs")
+        (variance 341.725145 "μs²"))
+      (sample-iterations
+        (mean 1149.754386)
+        (std-deviation 651.638382)
+        (variance 424632.581454))
+      (custom-meters (total 0)))
+    (execution (number 3)
+      (name "addition")
+      (dimensions (3))
+      (total-time 0.321650780 "s")
+      (total-iterations 65536)
+      (iterations 65536)
+      (total-samples 57)
+      (used-samples 57)
+      (iteration-time
+        (mean 30.050594 "ns")
+        (std-deviation 1.386339 "ns")
+        (variance 1.921935 "ns²"))
+      (sample-time
+        (mean 34.632018 "μs")
+        (std-deviation 19.909997 "μs")
+        (variance 396.407992 "μs²"))
+      (sample-iterations
+        (mean 1149.754386)
+        (std-deviation 648.929841)
+        (variance 421109.938596))
+      (custom-meters (total 0)))
+    (execution (number 4)
+      (name "multiplication")
+      (dimensions (4))
+      (total-time 0.322088214 "s")
+      (total-iterations 65536)
+      (iterations 65536)
+      (total-samples 57)
+      (used-samples 57)
+      (iteration-time
+        (mean 32.350759 "ns")
+        (std-deviation 0.952378 "ns")
+        (variance 0.907024 "ns²"))
+      (sample-time
+        (mean 37.131088 "μs")
+        (std-deviation 21.112533 "μs")
+        (variance 445.739061 "μs²"))
+      (sample-iterations
+        (mean 1149.754386)
+        (std-deviation 651.129658)
+        (variance 423969.831454))
+      (custom-meters (total 0)))
+    (execution (number 5)
+      (name "empty")
+      (dimensions (5))
+      (total-time 0.322034857 "s")
+      (total-iterations 65536)
+      (iterations 65536)
+      (total-samples 57)
+      (used-samples 57)
+      (iteration-time
+        (mean 20.703158 "ns")
+        (std-deviation 0.601326 "ns")
+        (variance 0.361593 "ns²"))
+      (sample-time
+        (mean 23.749298 "μs")
+        (std-deviation 13.445035 "μs")
+        (variance 180.768966 "μs²"))
+      (sample-iterations
+        (mean 1149.754386)
+        (std-deviation 652.697077)
+        (variance 426013.474311))
+      (custom-meters (total 0)))
+    (number-of-runs 6))
+  (test (name "test")
+    (execution (number 0)
+      (name "test")
+      (total-time 5.083019986 "s")
+      (total-iterations 3840)
+      (iterations 3840)
+      (total-samples 311)
+      (used-samples 311)
+      (iteration-time
+        (mean 1.293991 "ms")
+        (std-deviation 0.035385 "ms")
+        (variance 0.001252 "ms²"))
+      (sample-time
+        (mean 15.970881 "ms")
+        (std-deviation 8.849885 "ms")
+        (variance 78.320464 "ms²"))
+      (sample-iterations
+        (mean 12.347267)
+        (std-deviation 6.839755)
+        (variance 46.782243))
+      (custom-meters (total 0)))
+    (number-of-runs 1))
+  (number-of-tests 2))
+@end verbatim
+@end example

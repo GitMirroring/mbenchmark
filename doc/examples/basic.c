@@ -25,13 +25,11 @@
 #include <mbenchmark/all.h>
 #include <unistd.h>
 
-#define USLEEP_TIME 1000
-
 static void
 test (void *unused)
 {
   (void) unused;
-  usleep (USLEEP_TIME);
+  usleep (1000);
 }
 
 MICRO_BENCHMARK_REGISTER_SIMPLE_TEST (test);

@@ -124,6 +124,7 @@ rec_constraints (micro_benchmark_test_case test)
   micro_benchmark_test_case_set_max_time (test, mt);
   micro_benchmark_test_case_limit_iterations (test, 0, 1000000);
 }
+
 MICRO_BENCHMARK_CONSTRAINT_TEST ("test_fibrec", rec_constraints);
 
 /* Constraints on the iterative test, this is enough.  */

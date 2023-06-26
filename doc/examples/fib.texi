@@ -17,54 +17,56 @@
 @c see <http://www.gnu.org/licenses/>.
 @c
 @example
+@command{fib --brief --log-level=warn}
+@result{}
 @verbatim
-$ ./fib --suite-name=fib-c --log-level=warn
-
-Suite: fib-c (3 tests)
+Suite: fib (3 tests)
 ========================================================================
-           Test Name	Iterations	It.Time(μ/σ)	Total Time
+           Test Name	Iterations	It.Time(μ)
 ========================================================================
-           Self-Test
-               empty	65536     	19.8ns/4.2ns	0.296461s
-             barrier	65536     	19.2ns/0.7ns	0.295062s
-          read+write	65536     	26.7ns/1.0ns	0.295874s
-            addition	65536     	26.2ns/1.1ns	0.296821s
-      multiplication	65536     	28.4ns/0.8ns	0.297329s
-               empty	65536     	19.3ns/1.5ns	0.294983s
+               fibit
+            fibit/10	1000000   	0.3897μs
+            fibit/50	1000000   	545.3216ns
+           fibit/100	1000000   	1.6272μs
+           fibit/500	112158    	45.7377μs
+          fibit/1000	41138     	125.0724μs
+          fibit/5000	3355      	1.4835ms
+         fibit/10000	826       	6.0314ms
+         fibit/50000	39        	131.5954ms
+        fibit/100000	11        	478.2949ms
+           fibit/-10	1000000   	0.5380μs
+           fibit/-50	1000000   	700.9824ns
+          fibit/-100	1000000   	2.4231μs
+          fibit/-500	90805     	56.7298μs
+         fibit/-1000	33369     	151.9051μs
+         fibit/-5000	2603      	1.9263ms
+        fibit/-10000	645       	7.8718ms
+        fibit/-50000	35        	144.4438ms
+       fibit/-100000	10        	520.9757ms
 ------------------------------------------------------------------------
-         test_fibrec
-          fibrec/-10	1000000   	394.5ns/22.5ns	5.008276s
-          fibrec/-12	1000000   	1.0μs/0.0μs	5.778656s
-          fibrec/-14	849673    	2.7μs/0.1μs	6.500817s
-          fibrec/-16	357759    	7.5μs/0.1μs	4.531954s
-          fibrec/-18	141597    	20.2μs/0.2μs	3.634863s
-          fibrec/-20	53881     	54.6μs/0.8μs	3.251034s
-          fibrec/-22	20467     	146.5μs/7.9μs	3.096781s
-          fibrec/-24	7859      	380.9μs/8.4μs	3.037727s
-          fibrec/-26	3042      	1.0ms/0.1ms	3.015621s
-          fibrec/-28	1168      	2.6ms/0.0ms	3.008198s
-          fibrec/-30	448       	6.7ms/0.1ms	3.007709s
-           fibrec/10	1000000   	280.4ns/5.9ns	5.192258s
-           fibrec/12	1000000   	729.8ns/9.2ns	5.854817s
-           fibrec/14	1000000   	2.0μs/0.0μs	7.267946s
-           fibrec/16	486697    	5.3μs/0.1μs	5.217702s
-           fibrec/18	198457    	14.2μs/0.3μs	3.925208s
-           fibrec/20	77561     	37.7μs/0.1μs	3.368652s
-           fibrec/22	29954     	99.3μs/1.2μs	3.143309s
-           fibrec/24	11473     	260.0μs/3.4μs	3.055686s
-           fibrec/26	4405      	679.3μs/6.3μs	3.022020s
-           fibrec/28	1694      	1.8ms/0.0ms	3.009863s
-           fibrec/30	647       	4.6ms/0.0ms	3.003899s
-------------------------------------------------------------------------
-          test_fibit
-          fibrec/-10	1000000   	27.4ns/0.8ns	5.141095s
-          fibrec/-20	1000000   	33.7ns/1.2ns	5.221465s
-          fibrec/-30	1000000   	39.5ns/0.9ns	5.274697s
-          fibrec/-40	1000000   	45.3ns/0.6ns	5.198234s
-           fibrec/10	1000000   	26.2ns/0.5ns	5.211137s
-           fibrec/20	1000000   	31.3ns/3.4ns	5.364021s
-           fibrec/30	1000000   	34.9ns/2.1ns	5.341753s
-           fibrec/40	1000000   	38.1ns/0.4ns	5.315601s
+              fibrec
+           fibrec/10	1000000   	2.0694μs
+           fibrec/12	904437    	4.5094μs
+           fibrec/14	410073    	11.1561μs
+           fibrec/16	165109    	29.0430μs
+           fibrec/18	65062     	75.8043μs
+           fibrec/20	25237     	197.4524μs
+           fibrec/22	9756      	512.4342μs
+           fibrec/24	3804      	1.3153ms
+           fibrec/26	1463      	3.4176ms
+           fibrec/28	559       	8.9510ms
+           fibrec/30	214       	23.3732ms
+          fibrec/-10	1000000   	2.8636μs
+          fibrec/-12	634033    	7.0306μs
+          fibrec/-14	266753    	17.6846μs
+          fibrec/-16	103914    	46.9528μs
+          fibrec/-18	40165     	123.2889μs
+          fibrec/-20	15456     	322.9633μs
+          fibrec/-22	5950      	0.8404ms
+          fibrec/-24	2286      	2.1894ms
+          fibrec/-26	875       	5.7172ms
+          fibrec/-28	330       	15.1082ms
+          fibrec/-30	127       	39.4175ms
 ------------------------------------------------------------------------
 @end verbatim
 @end example
