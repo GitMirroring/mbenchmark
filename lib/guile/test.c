@@ -109,7 +109,7 @@ static void
 mbguile_tear_down (micro_benchmark_test_state state, mbguile_test_data_ *data)
 {
   SCM scm_state = make_state (state);
-  scm_call_2 (data->tear_down, scm_state, data->args);
+  scm_apply_1 (data->tear_down, scm_state, data->args);
   scm_gc_unprotect_object (data->args);
   data->args = SCM_EOL;
 }
