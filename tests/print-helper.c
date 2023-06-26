@@ -102,21 +102,17 @@ main (int argc, char **argv)
 
       /* Test printing default values, lisp format.  */
     case 2:
-      micro_benchmark_write_report (rep, stdout,
-                                    MICRO_BENCHMARK_LISP_OUTPUT);
+      micro_benchmark_write_report (rep, stdout, MICRO_BENCHMARK_LISP_OUTPUT);
       micro_benchmark_write_custom_report (rep, stdout,
-                                           MICRO_BENCHMARK_LISP_OUTPUT,
-                                           &def);
+                                           MICRO_BENCHMARK_LISP_OUTPUT, &def);
       break;
 
 
       /* Test printing default values, text format.  */
     case 3:
-      micro_benchmark_write_report (rep, stdout,
-                                    MICRO_BENCHMARK_TEXT_OUTPUT);
+      micro_benchmark_write_report (rep, stdout, MICRO_BENCHMARK_TEXT_OUTPUT);
       micro_benchmark_write_custom_report (rep, stdout,
-                                           MICRO_BENCHMARK_TEXT_OUTPUT,
-                                           &def);
+                                           MICRO_BENCHMARK_TEXT_OUTPUT, &def);
       break;
 
 
@@ -138,8 +134,7 @@ main (int argc, char **argv)
     case 5:
       micro_benchmark_set_default_output_values (all_values);
 
-      micro_benchmark_write_report (rep, stdout,
-                                    MICRO_BENCHMARK_LISP_OUTPUT);
+      micro_benchmark_write_report (rep, stdout, MICRO_BENCHMARK_LISP_OUTPUT);
       micro_benchmark_write_custom_report (rep, stdout,
                                            MICRO_BENCHMARK_LISP_OUTPUT,
                                            &all_values);
@@ -150,8 +145,7 @@ main (int argc, char **argv)
     case 6:
       micro_benchmark_set_default_output_values (all_values);
 
-      micro_benchmark_write_report (rep, stdout,
-                                    MICRO_BENCHMARK_TEXT_OUTPUT);
+      micro_benchmark_write_report (rep, stdout, MICRO_BENCHMARK_TEXT_OUTPUT);
       micro_benchmark_write_custom_report (rep, stdout,
                                            MICRO_BENCHMARK_TEXT_OUTPUT,
                                            &all_values);

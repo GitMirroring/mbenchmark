@@ -15,13 +15,13 @@ Please send MicroBenchmark bug reports to <bug-mbenchmark@nongnu.org>.
    - [X] Bug reports: bug-mbenchmark@nongnu.org
    - [X] Web Page
 
-** TODO C Library [66%]
+** TODO C Library [83%]
    - [X] Suite
    - [X] Test Case
    - [X] Test Case Constraints
-   - [-] Output Control
+   - [X] Output Control
      - [X] API
-     - [-] main
+     - [X] main
      - [X] Console Output
      - [X] Lisp Output
      - [X] Recutils Output
@@ -44,11 +44,11 @@ Please send MicroBenchmark bug reports to <bug-mbenchmark@nongnu.org>.
      - [ ] Custom Statistics
    - [X] Code Coverage Generation
 
-** TODO C++ Library [83%]
+** TODO C++ Library [100%]
    - [X] Suite
-   - [-] Test Case
+   - [X] Test Case
      - [X] Auto Test Case
-     - [-] Directed Test Case
+     - [X] Directed Test Case
    - [X] Test Case Constraints
    - [X] Report
      - [X] Report Access
@@ -56,7 +56,7 @@ Please send MicroBenchmark bug reports to <bug-mbenchmark@nongnu.org>.
    - [X] Output Control
    - [X] Code Coverage Generation
 
-** TODO Guile Library [66%]
+** TODO Guile Library [77%]
    - [X] Suite
    - [X] Test Case
      - [X] Auto Test
@@ -66,18 +66,17 @@ Please send MicroBenchmark bug reports to <bug-mbenchmark@nongnu.org>.
      - [X] Report Access
      - [X] Fold Reports
    - [X] Output Control
-   - [-] Main
+   - [X] Main
    - [X] Log
    - [-] Error handling
-   - [ ] Code Coverage Generation
-
-** TODO Documentation [72%]
+ 
+** TODO Documentation [83%]
    - [X] README
-   - [-] NEWS
+   - [X] NEWS
    - [X] Introduction
    - [X] Installation
    - [X] Configuration
-   - [-] Examples
+   - [X] Examples
    - [-] Advanced usage
    - [X] C API
    - [X] C++ API
@@ -107,6 +106,7 @@ Please send MicroBenchmark bug reports to <bug-mbenchmark@nongnu.org>.
    - [ ] Test suite
    - [ ] Bug fixes
    - [ ] Optimizations
+   - [ ] Code Coverage Generation
 
 ** TODO Emacs Lisp Library
    - [ ] Suite

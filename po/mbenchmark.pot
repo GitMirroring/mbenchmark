@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mbenchmark 0.0\n"
 "Report-Msgid-Bugs-To: bug-mbenchmark@nongnu.org\n"
-"POT-Creation-Date: 2023-06-14 21:15+0200\n"
+"POT-Creation-Date: 2023-06-26 21:04+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -219,7 +219,7 @@ msgstr ""
 msgid "'"
 msgstr ""
 
-#: lib/output/common.c:64 lib/output/console.c:234 lib/output/lisp.c:107
+#: lib/output/common.c:64 lib/output/console.c:280 lib/output/lisp.c:107
 msgid "s"
 msgstr ""
 
@@ -347,22 +347,37 @@ msgstr ""
 msgid "%.*f%s"
 msgstr ""
 
-#: lib/output/console.c:266
+#: lib/output/console.c:189
+#, c-format
+msgid "%.*f/%.*f/%.*f"
+msgstr ""
+
+#: lib/output/console.c:194 lib/output/console.c:199 lib/output/console.c:203
+#, c-format
+msgid "%.*f/%.*f"
+msgstr ""
+
+#: lib/output/console.c:208 lib/output/console.c:212 lib/output/console.c:216
+#, c-format
+msgid "%.*f"
+msgstr ""
+
+#: lib/output/console.c:312
 #, c-format
 msgid "%s: Extra data"
 msgstr ""
 
-#: lib/output/console.c:273
+#: lib/output/console.c:319
 #, c-format
 msgid "Start of %s\n"
 msgstr ""
 
-#: lib/output/console.c:275
+#: lib/output/console.c:321
 #, c-format
 msgid "%s=\"%s\"\n"
 msgstr ""
 
-#: lib/output/console.c:277
+#: lib/output/console.c:323
 #, c-format
 msgid "End of %s\n"
 msgstr ""
@@ -632,12 +647,12 @@ msgstr ""
 msgid "micro_benchmark_suite_run was called twice on the suite %s (%p).\n"
 msgstr ""
 
-#: src/test/runner.c:211 src/test/runner.c:218
+#: src/test/runner.c:210 src/test/runner.c:217
 #, c-format
 msgid "Running test \"%s\"...\n"
 msgstr ""
 
-#: src/test/runner.c:245
+#: src/test/runner.c:244
 #, c-format
 msgid "End of test \"%s\".\n"
 msgstr ""
@@ -647,16 +662,16 @@ msgstr ""
 msgid "Unknown log level %s\n"
 msgstr ""
 
-#: src/utility/main.c:85
+#: src/utility/main.c:112
 #, c-format
 msgid "Usage: %s [OPTIONS]\n"
 msgstr ""
 
-#: src/utility/main.c:92
+#: src/utility/main.c:119
 msgid "Copyright (C) 2023 Miguel Ángel Arruga Vivas"
 msgstr ""
 
-#: src/utility/main.c:93
+#: src/utility/main.c:120
 #, c-format
 msgid ""
 "%s is free software; see the source for copying conditions.\n"
@@ -665,160 +680,298 @@ msgid ""
 "\n"
 msgstr ""
 
-#: src/utility/main.c:101
+#: src/utility/main.c:128 src/utility/main.c:172
 #, c-format
-msgid "%s: Micro Benchmark executable.\n"
+msgid "%s: MicroBenchmark executable.\n"
 msgstr ""
 
-#: src/utility/main.c:102
+#: src/utility/main.c:129 src/utility/main.c:173
 #, c-format
 msgid ""
 "  %s [OPTIONS]\n"
 "\n"
 msgstr ""
 
-#: src/utility/main.c:104
+#: src/utility/main.c:131
 #, c-format
 msgid "\t-h|--help\t\t%s\n"
 msgstr ""
 
-#: src/utility/main.c:104
+#: src/utility/main.c:131
 msgid "Show this information"
 msgstr ""
 
-#: src/utility/main.c:105
+#: src/utility/main.c:132
 #, c-format
 msgid "\t-v|--version\t\t%s\n"
 msgstr ""
 
-#: src/utility/main.c:106
+#: src/utility/main.c:133
 msgid "Show the version of the program and exit"
 msgstr ""
 
-#: src/utility/main.c:107
+#: src/utility/main.c:134
 #, c-format
 msgid "\t-s|--suite-name=NAME\t%s\n"
 msgstr ""
 
-#: src/utility/main.c:108
-msgid "Name used for the suite instead of argv[0]"
+#: src/utility/main.c:135
+msgid "Use NAME for the suite instead of argv[0]"
 msgstr ""
 
-#: src/utility/main.c:110
+#: src/utility/main.c:138 src/utility/main.c:175
 #, c-format
 msgid "\t-o|--output=FILE\t%s\n"
 msgstr ""
 
-#: src/utility/main.c:111
-msgid ""
-"Print the result on the provided file\n"
-"\t\t\t\tinstead of stdout"
+#: src/utility/main.c:139 src/utility/main.c:176
+msgid "Print the result to FILE instead of stdout"
 msgstr ""
 
-#: src/utility/main.c:113
+#: src/utility/main.c:140 src/utility/main.c:177
 #, c-format
 msgid "\t--output-type=TYPE\t%s\n"
 msgstr ""
 
-#: src/utility/main.c:114
-msgid "Select the output type (console, text, lisp)"
+#. TRANSLATORS: console, text and lisp are literal
+#. values for TYPE.
+#: src/utility/main.c:143 src/utility/main.c:178
+msgid "Select the output TYPE (console, text, lisp)"
 msgstr ""
 
-#: src/utility/main.c:115
+#: src/utility/main.c:144 src/utility/main.c:179
 #, c-format
 msgid "\t-b|--brief\t\t%s\n"
 msgstr ""
 
-#: src/utility/main.c:116
-msgid "Omit self test results from the output"
+#: src/utility/main.c:144 src/utility/main.c:179
+msgid "Print only the main vailes"
 msgstr ""
 
-#: src/utility/main.c:117
+#: src/utility/main.c:145 src/utility/main.c:180
+#, c-format
+msgid "\t-f|--full\t\t%s\n"
+msgstr ""
+
+#: src/utility/main.c:145 src/utility/main.c:180
+msgid "Print all collected data"
+msgstr ""
+
+#: src/utility/main.c:146
+#, c-format
+msgid "\t--help-output\t\t%s\n"
+msgstr ""
+
+#: src/utility/main.c:147
+msgid "Print the options controlling the output values"
+msgstr ""
+
+#: src/utility/main.c:149
 #, c-format
 msgid "\t-l|--log-file=FILE\t%s\n"
 msgstr ""
 
-#: src/utility/main.c:118
+#: src/utility/main.c:150
 msgid "Select the file used for logging"
 msgstr ""
 
-#: src/utility/main.c:119
+#: src/utility/main.c:151
 #, c-format
 msgid ""
 "\t--log-level=LEVEL\t%s\n"
 "\t\t\t\t(%s)%s\n"
 msgstr ""
 
-#: src/utility/main.c:120
+#: src/utility/main.c:152
 msgid "Logging level of the framework"
 msgstr ""
 
-#: src/utility/main.c:122
+#: src/utility/main.c:154
 msgid "debug, info, warn, error"
 msgstr ""
 
-#: src/utility/main.c:124
+#: src/utility/main.c:156
 msgid "trace, debug, info, warn, error"
 msgstr ""
 
-#: src/utility/main.c:128
+#: src/utility/main.c:160
 #, c-format
 msgid "\t--enable-test=TEST\t%s\n"
 msgstr ""
 
-#: src/utility/main.c:129
+#: src/utility/main.c:161
 msgid "Enable the execution of the selected TEST"
 msgstr ""
 
-#: src/utility/main.c:130
+#: src/utility/main.c:162
 #, c-format
 msgid "\t--disable-test=TEST\t%s\n"
 msgstr ""
 
-#: src/utility/main.c:131
+#: src/utility/main.c:163
 msgid "Disable the execution of the selected TEST"
 msgstr ""
 
-#: src/utility/main.c:132
+#: src/utility/main.c:164 src/utility/main.c:207
 #, c-format
 msgid ""
 "\n"
 "Report bugs to <%s>\n"
 msgstr ""
 
-#: src/utility/main.c:140
+#: src/utility/main.c:183
+#, c-format
+msgid "\t--print-self-test[=yes|no]\t%s\n"
+msgstr ""
+
+#: src/utility/main.c:184
+msgid "Print self test results"
+msgstr ""
+
+#: src/utility/main.c:185
+#, c-format
+msgid "\t--print-sizes[=yes|no]\t%s\n"
+msgstr ""
+
+#: src/utility/main.c:185
+msgid "Print size constraints"
+msgstr ""
+
+#: src/utility/main.c:186
+#, c-format
+msgid ""
+"\t--print-total-time[=yes|no]\n"
+"\t\t%s\n"
+msgstr ""
+
+#: src/utility/main.c:187
+msgid "Print the total time of each execution "
+msgstr ""
+
+#: src/utility/main.c:188
+#, c-format
+msgid ""
+"\t--print-total-iterations[=yes|no]\n"
+"\t\t%s\n"
+msgstr ""
+
+#: src/utility/main.c:189
+msgid "Print the total iterations of each execution "
+msgstr ""
+
+#: src/utility/main.c:190
+#, c-format
+msgid ""
+"\t--print-total-samples[=yes|no]\n"
+"\t\t%s\n"
+msgstr ""
+
+#: src/utility/main.c:191
+msgid "Print the total number of samples taken"
+msgstr ""
+
+#: src/utility/main.c:192
+#, c-format
+msgid ""
+"\t--print-samples[=yes|no]\n"
+"\t\t%s\n"
+msgstr ""
+
+#: src/utility/main.c:193
+msgid "Print the samples used for statistical calculations"
+msgstr ""
+
+#: src/utility/main.c:194
+#, c-format
+msgid ""
+"\t--print-iteration-time[=STAT]\t%s\n"
+"\t\t\t\t\t%s\n"
+msgstr ""
+
+#: src/utility/main.c:195
+msgid "Print STAT calculated iteration time, values"
+msgstr ""
+
+#. TRANSLATORS: none, mean, var, stdd, basic and all are
+#. literal values for STAT.
+#: src/utility/main.c:198 src/utility/main.c:201 src/utility/main.c:204
+msgid "none, mean, var, stdd, basic, all"
+msgstr ""
+
+#: src/utility/main.c:199
+#, c-format
+msgid ""
+"\t--print-sample-time[=STAT]\t%s\n"
+"\t\t\t\t\t%s\n"
+msgstr ""
+
+#: src/utility/main.c:200
+msgid "Print STAT calculated sample time, values"
+msgstr ""
+
+#: src/utility/main.c:202
+#, c-format
+msgid ""
+"\t--print-sample-iterations[=STAT]\t%s\n"
+"\t\t\t\t\t%s\n"
+msgstr ""
+
+#: src/utility/main.c:203
+msgid "Print STAT calculated sample iterations, values"
+msgstr ""
+
+#: src/utility/main.c:205
+#, c-format
+msgid "\t--print-extra-data[=yes|no]\t%s\n"
+msgstr ""
+
+#: src/utility/main.c:206
+msgid "Print extra data collected by the test"
+msgstr ""
+
+#: src/utility/main.c:215
 #, c-format
 msgid ""
 "%s: %s %s\n"
 "\n"
 msgstr ""
 
-#: src/utility/main.c:163
+#: src/utility/main.c:238
 #, c-format
 msgid "Error: Unknown log level %s\n"
 msgstr ""
 
-#: src/utility/main.c:174
+#: src/utility/main.c:249
 #, c-format
 msgid "Error: Unable to open file %s\n"
 msgstr ""
 
-#: src/utility/main.c:190
+#: src/utility/main.c:265
 #, c-format
 msgid "Error: Unknown output type %s\n"
 msgstr ""
 
-#: src/utility/main.c:264
+#: src/utility/main.c:277
+#, c-format
+msgid "Error: yes/no parameter %s is not valid\n"
+msgstr ""
+
+#: src/utility/main.c:297
+#, c-format
+msgid "Error: stat parameter %s is not valid\n"
+msgstr ""
+
+#: src/utility/main.c:454
 #, c-format
 msgid "%s %s\n"
 msgstr ""
 
-#: src/utility/main.c:278
+#: src/utility/main.c:464
 #, c-format
 msgid "Running suite %s...\n"
 msgstr ""
 
-#: src/utility/main.c:281
+#: src/utility/main.c:467
 #, c-format
 msgid "Writing suite %s report...\n"
 msgstr ""
