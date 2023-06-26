@@ -30,6 +30,8 @@ dist_html_DATA = %D%/manual.css
 info_TEXINFOS = %D%/mbenchmark.texi
 %C%_mbenchmark_TEXINFOS = \
 	%D%/fdl-1.3.texi \
+	%D%/gpl-3.0.texi \
+	%D%/lgpl-3.0.texi \
 	%D%/mbenchmark-api.texi \
 	%D%/mbenchmark-c.texi \
 	%D%/mbenchmark-c++.texi \

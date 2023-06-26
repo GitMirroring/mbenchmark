@@ -52,14 +52,14 @@
 @c ---------------------------
 @c C++ Free Function Template
 @c ---------------------------
-@macro cpplcfunctiont{r, f, t, a}
+@macro cpplcfunctiont{r, f, a}
 @cpplcindex \f\
-@deftypefn {C++ Function Template} {\r\} \f\ \t\ \a\
+@deftypefn {C++ Function Template} {\r\} \f\ \a\
 @end macro
 
-@macro cpplcfunctiontx{r, f, t, a}
+@macro cpplcfunctiontx{r, f, a}
 @cpplcindex \f\
-@deftypefnx {C++ Function Template} {\r\} \f\ \t\ \a\
+@deftypefnx {C++ Function Template} {\r\} \f\ \a\
 @end macro
 
 @macro endcpplcfunctiont
@@ -797,7 +797,7 @@ the test pointed by @code{this}.
 @c *********************************************************************
 @c          void test_case::skip_iterations (std::size_t)
 @c *********************************************************************
-@cpplcmethod{Method, void, test_case::skip_iterations.@
+@cpplcmethod{Method, void, test_case::skip_iterations,@
 @argn{std::size_t @var{it}},}
 
 @reqtit{Preconditions}:
@@ -850,6 +850,7 @@ perform before start taking measurements.
 @endcpplcmethod
 
 
+@subheading Iteration Limits
 @cindex test case @subentry iteration limits
 The following function control the number of iterations performed by
 the code under test.
@@ -2200,7 +2201,7 @@ generated the report represented by @code{*this}.
 @c *********************************************************************
 
 
-@heading Test Report Iteration
+@subheading Test Report Iteration
 
 The following functions allow the iteration over the test reports.
 You may write on your code@comma{} being @code{rep} an object of type
@@ -3054,7 +3055,7 @@ The following functions detail optimization (defeating) functionality
 (@pxref{Optimizer Tips}).
 
 @c *********************************************************************
-@c                      do_not_optimize<T> (T@&)
+@c                      do_not_optimize<T> (T@&)
 @c *********************************************************************
 @cpplcfunctiont{void, do_not_optimize,@
 @argn{@var{T}@&@tie{}@var{lvalue}}}
@@ -3068,7 +3069,7 @@ The following functions detail optimization (defeating) functionality
 @reqtit{Effects}:
 @enumerate
 @item
-Simulate read+write on @var{lvalue}.
+Simulate read and write on @var{lvalue}.
 @end enumerate
 
 @reqtit{Postconditions}:
