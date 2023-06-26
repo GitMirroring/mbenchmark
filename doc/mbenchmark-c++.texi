@@ -1055,9 +1055,98 @@ test represented by @code{*this}.
 @c *********************************************************************
 
 
+The following functions limit the test time:
 
-@c @cindex test case @subentry time limits
-@c Time limits: TODO
+@c *********************************************************************
+@c           void test_case::max_time (std::chrono::seconds)
+@c         void test_case::max_time (std::chrono::nanoseconds)
+@c *********************************************************************
+@cpplcmethod{Method, void, test_case::max_time,@
+@argn{std::chrono::seconds@tie{}@var{s}},}
+@cpplcmethodx{Method, void, test_case::max_time,@
+@argn{std::chrono::nanoseconds@tie{}@var{ns}},}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is in a valid state.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Any value provided to this function previously stop taking effect.
+@item
+The provided value will be used as time limit for the test
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The test represented by @code{*this} will have the provided time as
+its time limit.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+@c *********************************************************************
+@c           void test_case::max_time (std::chrono::seconds)
+@c         void test_case::max_time (std::chrono::nanoseconds)
+@c *********************************************************************
+@cpplcmethod{Method, void, test_case::max_time,@
+@argn{std::chrono::seconds@tie{}@var{s}, std::chrono::nanoseconds@tie{}@var{ns}},}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is in a valid state.
+@item
+@var{ns} is less than 1 second.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Any value provided to this function previously stop taking effect.
+@item
+The provided value will be used as time limit for the test
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The test represented by @code{*this} will have the provided time as
+its time limit.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
+
+
+@c *********************************************************************
+@c std::pair<std::chrono::seconds, std::chrono::nanoseconds>  test_case::max_time () const
+@c *********************************************************************
+@cpplcmethod{Method, std::pair<std::chrono::seconds@comma{} std::chrono::nanoseconds>,
+test_case::max_time, @argzero{}, const}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@code{*this} is in a valid state.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value represents the time limit stored on @code{*this}.
+@end enumerate
+@endcpplcmethod
+@c *********************************************************************
 
 
 @c ................................................................

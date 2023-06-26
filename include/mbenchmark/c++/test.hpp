@@ -25,7 +25,9 @@
 #include "mbenchmark/c++/state.hpp"
 #include "mbenchmark/c++/traits.hpp"
 
+#include <chrono>
 #include <cstddef>
+#include <cstdint>
 #include <initializer_list>
 #include <memory>
 #include <vector>
@@ -305,6 +307,14 @@ namespace micro_benchmark
       register_data_ (std::move (ptr));
     }
 
+    struct max_time_type_
+    {
+      std::int32_t seconds;
+      std::int32_t nanoseconds;
+    };
+
+    void max_time_ (max_time_type_);
+    max_time_type_ max_time_ () const;
   public:
     ~test_case () = default;
     test_case (test_case&&) = default;
@@ -348,6 +358,38 @@ namespace micro_benchmark
     void limit_samples (std::size_t min, std::size_t max);
     std::size_t min_sample_iterations () const;
     std::size_t max_sample_iterations () const;
+
+    void
+    max_time (std::chrono::seconds s)
+    {
+      std::int32_t is = s.count ();
+      max_time_ (max_time_type_ { is, 0 });
+    }
+
+    void
+    max_time (std::chrono::nanoseconds s)
+    {
+      std::int32_t is = s.count () / 1000000000;
+      std::int32_t ins = s.count () % 1000000000;
+      max_time_ (max_time_type_ { is, ins });
+    }
+
+    void
+    max_time (std::chrono::seconds s, std::chrono::nanoseconds ns)
+    {
+      std::int32_t is = s.count ();
+      std::int32_t ins = ns.count ();
+      max_time_ (max_time_type_ { is, ins });
+    }
+
+    std::pair<std::chrono::seconds, std::chrono::nanoseconds>
+    max_time () const
+    {
+      auto r = max_time_ ();
+      return std::make_pair (std::chrono::seconds (r.seconds),
+                             std::chrono::nanoseconds (r.nanoseconds));
+    }
+
   };
   MICRO_BENCHMARK_END_VERSION_NAMESPACE
 }

@@ -130,5 +130,21 @@ namespace micro_benchmark
     micro_benchmark_test_case tc = as<micro_benchmark_test_case> ();
     return micro_benchmark_test_case_max_sample_iterations (tc);
   }
+
+  void
+  test_case::max_time_ (max_time_type_ t)
+  {
+    micro_benchmark_test_case tc = as<micro_benchmark_test_case> ();
+    micro_benchmark_clock_time ct = { t.seconds, t.nanoseconds };
+    micro_benchmark_test_case_set_max_time (tc, ct);
+  }
+
+  test_case::max_time_type_
+  test_case::max_time_ () const
+  {
+    micro_benchmark_test_case tc = as<micro_benchmark_test_case> ();
+    auto t = micro_benchmark_test_case_get_max_time (tc);
+    return { t.seconds, t.nanoseconds };
+  }
   MICRO_BENCHMARK_END_VERSION_NAMESPACE
 }
