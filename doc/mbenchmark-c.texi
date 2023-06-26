@@ -200,7 +200,7 @@ The returned value is equivalent to the one provided @ to the call of
 @c *********************************************************************
 @clcfunction{Suite Function, micro_benchmark_test_case,
 micro_benchmark_suite_register_test,
-@argn{micro_benchmark_suite @var{suite},
+@argn{micro_benchmark_suite @var{suite}, @
 const char *@var{name}, micro_benchmark_test @var{test}}}
 
 @reqtit{Preconditions}:
@@ -419,10 +419,11 @@ Its prototype is @code{void (*) (micro_benchmark_test_state)}.
 
 
 @c *********************************************************************
-@clcdata{micro_benchmark_test_definition, @memn{@code{bool} is_auto,
-@code{micro_benchmark_set_up_fun} set_up,
-@code{micro_benchmark_tear_down_fun} tear_down,
-@code{micro_benchmark_auto_test_fun} auto_test,
+@clcdata{micro_benchmark_test_definition,
+@memn{@code{bool} is_auto, @
+@code{micro_benchmark_set_up_fun} set_up, @
+@code{micro_benchmark_tear_down_fun} tear_down, @
+@code{micro_benchmark_auto_test_fun} auto_test, @
 @code{micro_benchmark_test_fun} test}}
 
 Definition of a test case.
@@ -450,13 +451,16 @@ Either:
 @itemize
 @item
 @var{test} has been obtained through
-@code{micro_benchmark_suite_register_test},
-@code{micro_benchmark_suite_get_test} and the associated
-@code{micro_benchmark_suite} is still valid.
+@code{micro_benchmark_suite_register_test}.
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_get_test}.
 @item
 @var{test} has been received as a parameter on a constraint definition
-and the scope of the function call is still active.
+and the scope of that function call is still active.
 @end itemize
+@item
+The suite associated to @var{test} is still valid.
 @end enumerate
 
 @reqtit{Effects}:
@@ -488,13 +492,16 @@ Either:
 @itemize
 @item
 @var{test} has been obtained through
-@code{micro_benchmark_suite_register_test},
-@code{micro_benchmark_suite_get_test} and the associated
-@code{micro_benchmark_suite} is still valid.
+@code{micro_benchmark_suite_register_test}.
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_get_test}.
 @item
 @var{test} has been received as a parameter on a constraint definition
-and the scope of the function call is still active.
+and the scope of that function call is still active.
 @end itemize
+@item
+The suite associated to @var{test} is still valid.
 @end enumerate
 
 @reqtit{Effects}:
@@ -529,13 +536,16 @@ Either:
 @itemize
 @item
 @var{test} has been obtained through
-@code{micro_benchmark_suite_register_test},
-@code{micro_benchmark_suite_get_test} and the associated
-@code{micro_benchmark_suite} is still valid.
+@code{micro_benchmark_suite_register_test}.
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_get_test}.
 @item
 @var{test} has been received as a parameter on a constraint definition
-and the scope of the function call is still active.
+and the scope of that function call is still active.
 @end itemize
+@item
+The suite associated to @var{test} is still valid.
 @end enumerate
 
 @reqtit{Effects}:
@@ -562,7 +572,7 @@ value contains the same values as the one the provided to
 
 @c *********************************************************************
 @clcfunction{Test Function, void, micro_benchmark_test_case_set_data,
-@argn{micro_benchmark_test_case @var{test}, void *@var{data},
+@argn{micro_benchmark_test_case @var{test}, void *@var{data}, @
 void (*@var{cleanup}) (void *)}}
 
 @reqtit{Preconditions}:
@@ -572,15 +582,16 @@ Either:
 @itemize
 @item
 @var{test} has been obtained through
-@code{micro_benchmark_suite_register_test},
-@code{micro_benchmark_suite_get_test} and the associated
-@code{micro_benchmark_suite} is still valid.
+@code{micro_benchmark_suite_register_test}.
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_get_test}.
 @item
 @var{test} has been received as a parameter on a constraint definition
-and the scope of the function call is still active.
+and the scope of that function call is still active.
 @end itemize
 @item
-@var{data} points to a valid object.
+The suite associated to @var{test} is still valid.
 @item
 @var{cleanup} points to a valid function for this signature.
 @end enumerate
@@ -615,13 +626,18 @@ Either:
 @itemize
 @item
 @var{test} has been obtained through
-@code{micro_benchmark_suite_register_test},
-@code{micro_benchmark_suite_get_test} and the associated
-@code{micro_benchmark_suite} is still valid.
+@code{micro_benchmark_suite_register_test}.
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_get_test}.
 @item
 @var{test} has been received as a parameter on a constraint definition
-and the scope of the function call is still active.
+and the scope of that function call is still active.
 @end itemize
+@item
+The suite associated to @var{test} is still valid.
+@item
+@var{cleanup} points to a valid function for this signature.
 @end enumerate
 
 @reqtit{Effects}:
@@ -656,7 +672,7 @@ case execution:
 @c *********************************************************************
 @clcfunction{Test Function, void,
 micro_benchmark_test_case_add_dimension,
-@argn{micro_benchmark_test_case @var{test}, size_t @var{num_sizes},
+@argn{micro_benchmark_test_case @var{test}, size_t @var{num_sizes}, @
 const size_t *@var{sizes}}}
 
 @reqtit{Preconditions}:
@@ -666,13 +682,16 @@ Either:
 @itemize
 @item
 @var{test} has been obtained through
-@code{micro_benchmark_suite_register_test},
-@code{micro_benchmark_suite_get_test} and the associated
-@code{micro_benchmark_suite} is still valid.
+@code{micro_benchmark_suite_register_test}.
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_get_test}.
 @item
 @var{test} has been received as a parameter on a constraint definition
-and the scope of the function call is still active.
+and the scope of that function call is still active.
 @end itemize
+@item
+The suite associated to @var{test} is still valid.
 @item
 @var{sizes} points to a valid object or an array of them.
 @item
@@ -741,7 +760,7 @@ The returned value is the number of dimensions provided to @var{test}
 @c *********************************************************************
 @clcfunction{Test Function, void,
 micro_benchmark_test_case_get_dimension,
-@argn{micro_benchmark_test_case @var{test}, size_t @var{dimension},
+@argn{micro_benchmark_test_case @var{test}, size_t @var{dimension}, @
 size_t *@var{n_sizes}, const size_t **@var{sizes}}}
 
 @reqtit{Preconditions}:
@@ -751,13 +770,16 @@ Either:
 @itemize
 @item
 @var{test} has been obtained through
-@code{micro_benchmark_suite_register_test},
-@code{micro_benchmark_suite_get_test} and the associated
-@code{micro_benchmark_suite} is still valid.
+@code{micro_benchmark_suite_register_test}.
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_get_test}.
 @item
 @var{test} has been received as a parameter on a constraint definition
-and the scope of the function call is still active.
+and the scope of that function call is still active.
 @end itemize
+@item
+The suite associated to @var{test} is still valid.
 @item
 @var{dimension} is less than the value returned by
 @code{micro_benchmark_test_case_dimensions}.
@@ -799,13 +821,16 @@ Either:
 @itemize
 @item
 @var{test} has been obtained through
-@code{micro_benchmark_suite_register_test},
-@code{micro_benchmark_suite_get_test} and the associated
-@code{micro_benchmark_suite} is still valid.
+@code{micro_benchmark_suite_register_test}.
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_get_test}.
 @item
 @var{test} has been received as a parameter on a constraint definition
-and the scope of the function call is still active.
+and the scope of that function call is still active.
 @end itemize
+@item
+The suite associated to @var{test} is still valid.
 @end enumerate
 
 @reqtit{Effects}:
@@ -836,13 +861,16 @@ Either:
 @itemize
 @item
 @var{test} has been obtained through
-@code{micro_benchmark_suite_register_test},
-@code{micro_benchmark_suite_get_test} and the associated
-@code{micro_benchmark_suite} is still valid.
+@code{micro_benchmark_suite_register_test}.
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_get_test}.
 @item
 @var{test} has been received as a parameter on a constraint definition
-and the scope of the function call is still active.
+and the scope of that function call is still active.
 @end itemize
+@item
+The suite associated to @var{test} is still valid.
 @end enumerate
 
 @reqtit{Effects}:
@@ -873,7 +901,7 @@ the code under test.
 @c *********************************************************************
 @clcfunction{Test Function, void,
 micro_benchmark_test_case_limit_iterations,
-@argn{micro_benchmark_test_case @var{test},
+@argn{micro_benchmark_test_case @var{test}, @
 size_t @var{min_iterations}, size_t @var{max_iterations}}}
 
 @reqtit{Preconditions}:
@@ -883,13 +911,16 @@ Either:
 @itemize
 @item
 @var{test} has been obtained through
-@code{micro_benchmark_suite_register_test},
-@code{micro_benchmark_suite_get_test} and the associated
-@code{micro_benchmark_suite} is still valid.
+@code{micro_benchmark_suite_register_test}.
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_get_test}.
 @item
 @var{test} has been received as a parameter on a constraint definition
-and the scope of the function call is still active.
+and the scope of that function call is still active.
 @end itemize
+@item
+The suite associated to @var{test} is still valid.
 @item
 Either:
 @itemize
@@ -934,13 +965,16 @@ Either:
 @itemize
 @item
 @var{test} has been obtained through
-@code{micro_benchmark_suite_register_test},
-@code{micro_benchmark_suite_get_test} and the associated
-@code{micro_benchmark_suite} is still valid.
+@code{micro_benchmark_suite_register_test}.
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_get_test}.
 @item
 @var{test} has been received as a parameter on a constraint definition
-and the scope of the function call is still active.
+and the scope of that function call is still active.
 @end itemize
+@item
+The suite associated to @var{test} is still valid.
 @end enumerate
 
 @reqtit{Effects}:
@@ -976,13 +1010,16 @@ Either:
 @itemize
 @item
 @var{test} has been obtained through
-@code{micro_benchmark_suite_register_test},
-@code{micro_benchmark_suite_get_test} and the associated
-@code{micro_benchmark_suite} is still valid.
+@code{micro_benchmark_suite_register_test}.
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_get_test}.
 @item
 @var{test} has been received as a parameter on a constraint definition
-and the scope of the function call is still active.
+and the scope of that function call is still active.
 @end itemize
+@item
+The suite associated to @var{test} is still valid.
 @end enumerate
 
 @reqtit{Effects}:
@@ -1013,7 +1050,7 @@ measurement sample taken, or query these limits.
 @c *********************************************************************
 @clcfunction{Test Function, void,
 micro_benchmark_test_case_limit_samples,
-@argn{micro_benchmark_test_case @var{test},
+@argn{micro_benchmark_test_case @var{test}, @
 size_t @var{min_iterations}, size_t @var{max_iterations}}}
 
 @reqtit{Preconditions}:
@@ -1078,13 +1115,16 @@ Either:
 @itemize
 @item
 @var{test} has been obtained through
-@code{micro_benchmark_suite_register_test},
-@code{micro_benchmark_suite_get_test} and the associated
-@code{micro_benchmark_suite} is still valid.
+@code{micro_benchmark_suite_register_test}.
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_get_test}.
 @item
 @var{test} has been received as a parameter on a constraint definition
-and the scope of the function call is still active.
+and the scope of that function call is still active.
 @end itemize
+@item
+The suite associated to @var{test} is still valid.
 @end enumerate
 
 @reqtit{Effects}:
@@ -1119,13 +1159,16 @@ Either:
 @itemize
 @item
 @var{test} has been obtained through
-@code{micro_benchmark_suite_register_test},
-@code{micro_benchmark_suite_get_test} and the associated
-@code{micro_benchmark_suite} is still valid.
+@code{micro_benchmark_suite_register_test}.
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_get_test}.
 @item
 @var{test} has been received as a parameter on a constraint definition
-and the scope of the function call is still active.
+and the scope of that function call is still active.
 @end itemize
+@item
+The suite associated to @var{test} is still valid.
 @end enumerate
 
 @reqtit{Effects}:
@@ -1155,7 +1198,7 @@ test code.
 @c *********************************************************************
 @clcfunction{Test Function, void,
 micro_benchmark_test_case_set_max_time,
-@argn{micro_benchmark_test_case @var{test},
+@argn{micro_benchmark_test_case @var{test}, @
 micro_benchmark_clock_time @var{deadline}}}
 
 @reqtit{Preconditions}:
@@ -1165,13 +1208,16 @@ Either:
 @itemize
 @item
 @var{test} has been obtained through
-@code{micro_benchmark_suite_register_test},
-@code{micro_benchmark_suite_get_test} and the associated
-@code{micro_benchmark_suite} is still valid.
+@code{micro_benchmark_suite_register_test}.
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_get_test}.
 @item
 @var{test} has been received as a parameter on a constraint definition
-and the scope of the function call is still active.
+and the scope of that function call is still active.
 @end itemize
+@item
+The suite associated to @var{test} is still valid.
 @end enumerate
 
 @reqtit{Effects}:
@@ -1204,13 +1250,16 @@ Either:
 @itemize
 @item
 @var{test} has been obtained through
-@code{micro_benchmark_suite_register_test},
-@code{micro_benchmark_suite_get_test} and the associated
-@code{micro_benchmark_suite} is still valid.
+@code{micro_benchmark_suite_register_test}.
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_get_test}.
 @item
 @var{test} has been received as a parameter on a constraint definition
-and the scope of the function call is still active.
+and the scope of that function call is still active.
 @end itemize
+@item
+The suite associated to @var{test} is still valid.
 @end enumerate
 
 @reqtit{Effects}:
@@ -1233,8 +1282,8 @@ function.
 @c *********************************************************************
 @clcfunction{Test Function, void,
 micro_benchmark_test_case_set_chrono,
-@argn{micro_benchmark_test_case @var{test},
-micro_benchmark_clock_type @var{type},
+@argn{micro_benchmark_test_case @var{test}, @
+micro_benchmark_clock_type @var{type}, @
 micro_benchmark_chronometer_provider @var{provider}}}
 
 @reqtit{Preconditions}:
@@ -1244,13 +1293,16 @@ Either:
 @itemize
 @item
 @var{test} has been obtained through
-@code{micro_benchmark_suite_register_test},
-@code{micro_benchmark_suite_get_test} and the associated
-@code{micro_benchmark_suite} is still valid.
+@code{micro_benchmark_suite_register_test}.
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_get_test}.
 @item
 @var{test} has been received as a parameter on a constraint definition
-and the scope of the function call is still active.
+and the scope of that function call is still active.
 @end itemize
+@item
+The suite associated to @var{test} is still valid.
 @item
 @var{provider} is not
 @code{MICRO_BENCHMARK_CHRONO_PROVIDER_USER_PROVIDED}.
@@ -1279,8 +1331,8 @@ perform time measurements during @var{test} execution.
 @c *********************************************************************
 @clcfunction{Test Function, void,
 micro_benchmark_test_case_set_custom_chrono,
-@argn{micro_benchmark_test_case @var{test},
-micro_benchmark_clock_type @var{type},
+@argn{micro_benchmark_test_case @var{test}, @
+micro_benchmark_clock_type @var{type}, @
 micro_benchmark_meter @var{meter}}}
 
 @reqtit{Preconditions}:
@@ -1290,13 +1342,16 @@ Either:
 @itemize
 @item
 @var{test} has been obtained through
-@code{micro_benchmark_suite_register_test},
-@code{micro_benchmark_suite_get_test} and the associated
-@code{micro_benchmark_suite} is still valid.
+@code{micro_benchmark_suite_register_test}.
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_get_test}.
 @item
 @var{test} has been received as a parameter on a constraint definition
-and the scope of the function call is still active.
+and the scope of that function call is still active.
 @end itemize
+@item
+The suite associated to @var{test} is still valid.
 @item
 @var{meter} is a chronometer.
 @item
@@ -1323,7 +1378,7 @@ measurements during @var{test} execution.
 @c *********************************************************************
 @clcfunction{Test Function, void,
 micro_benchmark_test_case_set_calculator,
-@argn{micro_benchmark_test_case @var{test},
+@argn{micro_benchmark_test_case @var{test}, @
 micro_benchmark_custom_time_calculator @var{calculator}}}
 
 @c TODO
@@ -1334,7 +1389,7 @@ Set custom statistical @var{calculator} for @var{test}.
 
 @c *********************************************************************
 @clcdata{micro_benchmark_custom_meter,
-@memn{@code{micro_benchmark_meter} meter,
+@memn{@code{micro_benchmark_meter} meter, @
 @code{micro_benchmark_custom_sample_collector} collector}}
 
 @c TODO
@@ -1345,7 +1400,7 @@ Custom meter definition.
 
 @c *********************************************************************
 @clcfunction{Test Function, void, micro_benchmark_test_case_add_meter,
-@argn{micro_benchmark_test_case @var{test},
+@argn{micro_benchmark_test_case @var{test}, @
 micro_benchmark_custom_meter @var{meter}}}
 
 Add custom @var{meter} to @var{test}.  Data pointer provided by the
@@ -1860,7 +1915,7 @@ representing the name of this test execution.
 @c *********************************************************************
 @clcfunction{Report Function, void,
 micro_benchmark_exec_report_get_sizes,
-@argn{micro_benchmark_exec_report @var{report},
+@argn{micro_benchmark_exec_report @var{report}, @
 const size_t **@var{sizes}, size_t *@var{dimensions}}}
 
 @reqtit{Preconditions}:
@@ -2199,9 +2254,9 @@ Note: This API is still on a very early stage, expect changes.
 
 @c *********************************************************************
 @clcdata{micro_benchmark_report_extra_data,
-@memn{@code{const char*}name,
-@code{size_t} size,
-@code{const char **}keys,
+@memn{@code{const char*}name, @
+@code{size_t} size, @
+@code{const char **}keys, @
 @code{const char**}values}}
 
 @c TODO: Define memory management (point to meter collection?)
@@ -2265,7 +2320,7 @@ Return the type of samples collected by @var{meter} onto @var{report}.
 @c *********************************************************************
 @clcfunction{Report Function, micro_benchmark_stats_generic_sample,
 micro_benchmark_exec_report_meter_get_sample,
-@argn{micro_benchmark_exec_report @var{report}, size_t @var{meter},
+@argn{micro_benchmark_exec_report @var{report}, size_t @var{meter}, @
 size_t @var{pos}}}
 
 Note: Not specified yet.
@@ -2302,8 +2357,8 @@ This section documents the output of the reported data.
 
 @c *********************************************************************
 @clcdata{micro_benchmark_output_type,
-@dmem{@code{MICRO_BENCHMARK_CONSOLE_OUTPUT},
-@code{MICRO_BENCHMARK_TEXT_OUTPUT},
+@dmem{@code{MICRO_BENCHMARK_CONSOLE_OUTPUT}, @
+@code{MICRO_BENCHMARK_TEXT_OUTPUT}, @
 @code{MICRO_BENCHMARK_LISP_OUTPUT}}}
 
 Predefined output formats:
@@ -2324,10 +2379,10 @@ produced by @code{MICRO_BENCHMARK_LISP_OUTPUT}.
 
 @c *********************************************************************
 @clcdata{micro_benchmark_output_stat,
-@dmem{@code{MICRO_BENCHMARK_STAT_NONE},
-@code{MICRO_BENCHMARK_STAT_MEAN},
-@code{MICRO_BENCHMARK_STAT_VARIANCE},
-@code{MICRO_BENCHMARK_STAT_STD_DEVIATION},
+@dmem{@code{MICRO_BENCHMARK_STAT_NONE}, @
+@code{MICRO_BENCHMARK_STAT_MEAN}, @
+@code{MICRO_BENCHMARK_STAT_VARIANCE}, @
+@code{MICRO_BENCHMARK_STAT_STD_DEVIATION}, @
 @code{MICRO_BENCHMARK_STAT_BASIC}, @code{MICRO_BENCHMARK_STAT_ALL}}}
 
 Provided statistical values.
@@ -2346,12 +2401,17 @@ STD_DEVIATION}.
 
 
 @c *********************************************************************
-@clcdata{micro_benchmark_output_values, @memn{@code{bool} self_test,
-@code{bool} size_constraints, @code{bool} total_time, @code{bool}
-total_iterations, @code{bool} iterations, @code{bool} total_samples,
-@code{bool} samples, @code{bool} extra_data,
-@code{micro_benchmark_output_stat} iteration_times,
-@code{micro_benchmark_output_stat} sample_times,
+@clcdata{micro_benchmark_output_values,
+@memn{@code{bool} self_test, @
+@code{bool} size_constraints, @
+@code{bool} total_time, @
+@code{bool} total_iterations, @
+@code{bool} iterations, @
+@code{bool} total_samples, @
+@code{bool} samples, @
+@code{bool} extra_data, @
+@code{micro_benchmark_output_stat} iteration_times, @
+@code{micro_benchmark_output_stat} sample_times, @
 @code{micro_benchmark_output_stat} batch_stats}}
 
 Each field determines the output of a value of the report.
@@ -2416,7 +2476,7 @@ The output functions that do not accept a parameter of type
 
 @c *********************************************************************
 @clcfunction{Output Function, void, micro_benchmark_write_report,
-@argn{micro_benchmark_report @var{report}, FILE *@var{out},
+@argn{micro_benchmark_report @var{report}, FILE *@var{out}, @
 micro_benchmark_output_type @var{type}}}
 
 @reqtit{Preconditions}:
@@ -2448,8 +2508,9 @@ output format @var{type}.
 
 @c *********************************************************************
 @clcfunction{Output Function, void,
-micro_benchmark_write_custom_report, @argn{micro_benchmark_report
-@var{report}, FILE *@var{out}, micro_benchmark_output_type @var{type},
+micro_benchmark_write_custom_report,
+@argn{micro_benchmark_report @var{report}, @
+FILE *@var{out}, micro_benchmark_output_type @var{type}, @
 const micro_benchmark_output_values *@var{values}}}
 
 @reqtit{Preconditions}:
@@ -2513,7 +2574,7 @@ stored on @var{report}.
 @c *********************************************************************
 @clcfunction{Output Function, void,
 micro_benchmark_print_custom_report,
-@argn{micro_benchmark_report @var{report},
+@argn{micro_benchmark_report @var{report}, @
 const micro_benchmark_output_values *@var{values}}}
 
 @reqtit{Preconditions}:
@@ -2555,11 +2616,11 @@ MicroBenchmark.
 
 @c *********************************************************************
 @clcdata{micro_benchmark_stats_sample_type,
-@dmem{@code{MICRO_BENCHMARK_SAMPLE_INT64},
-@code{MICRO_BENCHMARK_SAMPLE_UINT64},
-@code{MICRO_BENCHMARK_SAMPLE_DOUBLE},
-@code{MICRO_BENCHMARK_SAMPLE_TIME},
-@code{MICRO_BENCHMARK_SAMPLE_SMALL_BUFFER},
+@dmem{@code{MICRO_BENCHMARK_SAMPLE_INT64}, @
+@code{MICRO_BENCHMARK_SAMPLE_UINT64}, @
+@code{MICRO_BENCHMARK_SAMPLE_DOUBLE}, @
+@code{MICRO_BENCHMARK_SAMPLE_TIME}, @
+@code{MICRO_BENCHMARK_SAMPLE_SMALL_BUFFER}, @
 @code{MICRO_BENCHMARK_SAMPLE_USER_PROVIDED}}}
 
 Type of data collected.
@@ -2568,11 +2629,13 @@ Type of data collected.
 
 
 @c *********************************************************************
-@clcdata{micro_benchmark_stats_meter_sample, @dmem{@code{int64_t}
-integer, @code{uint64_t} modular, @code{double} floating_point,
-@code{micro_benchmark_clock_time} time, @code{unsigned char}
-buffer@code{[MICRO_BENCHMARK_SAMPLE_SB_SIZE]}, @code{void
-*}user_provided}}
+@clcdata{micro_benchmark_stats_meter_sample,
+@dmem{@code{int64_t} integer, @
+@code{uint64_t} modular, @
+@code{double} floating_point, @
+@code{micro_benchmark_clock_time} time, @
+@code{unsigned char} buffer@code{[MICRO_BENCHMARK_SAMPLE_SB_SIZE]}, @
+@code{void *}user_provided}}
 
 Union of the data collection types.
 @endclcdata
@@ -2580,8 +2643,9 @@ Union of the data collection types.
 
 
 @c *********************************************************************
-@clcdata{micro_benchmark_stats_generic_sample_data, @memn{@code{bool}
-discarded, @code{size_t} iterations,
+@clcdata{micro_benchmark_stats_generic_sample_data,
+@memn{@code{bool} discarded, @
+@code{size_t} iterations, @
 @code{micro_benchmark_stats_meter_sample} value}}
 
 Generic data sampled on a test execution.
@@ -2639,10 +2703,10 @@ micro_benchmark_stats_generic_samples)}.
 
 @c *********************************************************************
 @clcdata{micro_benchmark_custom_sample_collector,
-@memn{@code{micro_benchmark_custom_sample_create_data_fun}
-create_data, @code{micro_benchmark_custom_sample_release_data_fun}
-release_data, @code{micro_benchmark_custom_sample_collector_fun}
-parse_samples, @code{micro_benchmark_report_extractor_fun} get_data}}
+@memn{@code{micro_benchmark_custom_sample_create_data_fun} create_data, @
+@code{micro_benchmark_custom_sample_release_data_fun} release_data, @
+@code{micro_benchmark_custom_sample_collector_fun} parse_samples, @
+@code{micro_benchmark_report_extractor_fun} get_data}}
 
 Custom data collection.
 @endclcdata
@@ -2668,9 +2732,11 @@ Currently, the only meters provide by the library are chronometers
 (@pxref{Chronometer Reference}.)
 
 @c *********************************************************************
-@clcdata{micro_benchmark_meter_data, @memn{@code{void *}ptr,
-@code{const char *}name, @code{micro_benchmark_stats_sample_type}
-sample_type, @code{micro_benchmark_stats_meter_sample} min_resolution,
+@clcdata{micro_benchmark_meter_data,
+@memn{@code{void *}ptr, @
+@code{const char *}name, @
+@code{micro_benchmark_stats_sample_type} sample_type, @
+@code{micro_benchmark_stats_meter_sample} min_resolution, @
 @code{micro_benchmark_stats_meter_sample} max_resolution}}
 
 Data of a meter implementation.
@@ -2739,12 +2805,12 @@ Extract the measure performed by the meter.  Its prototype is
 
 @c *********************************************************************
 @clcdata{micro_benchmark_meter_definition,
-@memn{@code{micro_benchmark_meter_data} data,
-@code{micro_benchmark_meter_init_fun} init,
-@code{micro_benchmark_meter_cleanup_fun} cleanup,
-@code{micro_benchmark_meter_start_fun} start,
-@code{micro_benchmark_meter_stop_fun} stop,
-@code{micro_benchmark_meter_restart_fun} restart,
+@memn{@code{micro_benchmark_meter_data} data, @
+@code{micro_benchmark_meter_init_fun} init, @
+@code{micro_benchmark_meter_cleanup_fun} cleanup, @
+@code{micro_benchmark_meter_start_fun} start, @
+@code{micro_benchmark_meter_stop_fun} stop, @
+@code{micro_benchmark_meter_restart_fun} restart, @
 @code{micro_benchmark_meter_get_sample_fun} get_sample}}
 
 Meter definition.
@@ -2806,7 +2872,7 @@ The value @var{meter} is valid.
 @c *********************************************************************
 @clcfunction{Meter Function, void,
 micro_benchmark_stats_meter_init_with_data,
-@argn{micro_benchmark_meter_definition *@var{meter},
+@argn{micro_benchmark_meter_definition *@var{meter}, @
 const void *@var{extra_data}}}
 
 @reqtit{Preconditions}:
@@ -3159,9 +3225,9 @@ Structure used by the framework for time measuring.
 
 @c *********************************************************************
 @clcdata{micro_benchmark_clock_type,
-@dmem{@code{MICRO_BENCHMARK_CLOCK_REALTIME},
-@code{MICRO_BENCHMARK_CLOCK_MONOTONIC},
-@code{MICRO_BENCHMARK_CLOCK_PROCESS},
+@dmem{@code{MICRO_BENCHMARK_CLOCK_REALTIME}, @
+@code{MICRO_BENCHMARK_CLOCK_MONOTONIC}, @
+@code{MICRO_BENCHMARK_CLOCK_PROCESS}, @
 @code{MICRO_BENCHMARK_CLOCK_THREAD}}}
 
 Clock type enumeration (@pxref{Predefined Clocks}.)
@@ -3170,8 +3236,10 @@ Clock type enumeration (@pxref{Predefined Clocks}.)
 
 
 @c *********************************************************************
-@clcdata{micro_benchmark_time_sample_, @memn{@code{bool} discarded,
-@code{size_t} iterations, @code{micro_benchmark_clock_time} elapsed}}
+@clcdata{micro_benchmark_time_sample_,
+@memn{@code{bool} discarded, @
+@code{size_t} iterations, @
+@code{micro_benchmark_clock_time} elapsed}}
 
 Time sample value.  This data type contains, at least, the specified
 values @code{discarded}, @code{iterations} and @code{elapsed}.
@@ -3200,12 +3268,12 @@ documentation purposes.
 
 @c *********************************************************************
 @clcdata{micro_benchmark_stats_unit,
-@dmem{@code{MICRO_BENCHMARK_STATS_UNIT_NONE},
-@code{MICRO_BENCHMARK_STATS_ITERATIONS},
-@code{MICRO_BENCHMARK_STATS_TIME_MIN},
-@code{MICRO_BENCHMARK_STATS_TIME_S},
-@code{MICRO_BENCHMARK_STATS_TIME_MS},
-@code{MICRO_BENCHMARK_STATS_TIME_US},
+@dmem{@code{MICRO_BENCHMARK_STATS_UNIT_NONE}, @
+@code{MICRO_BENCHMARK_STATS_ITERATIONS}, @
+@code{MICRO_BENCHMARK_STATS_TIME_MIN}, @
+@code{MICRO_BENCHMARK_STATS_TIME_S}, @
+@code{MICRO_BENCHMARK_STATS_TIME_MS}, @
+@code{MICRO_BENCHMARK_STATS_TIME_US}, @
 @code{MICRO_BENCHMARK_STATS_TIME_NS}}}
 
 Unit of measure.
@@ -3215,8 +3283,10 @@ Unit of measure.
 
 @c *********************************************************************
 @clcdata{micro_benchmark_stats_value,
-@memn{@code{micro_benchmark_stats_unit} unit, @code{double} mean,
-@code{double} variance, @code{double} std_deviation}}
+@memn{@code{micro_benchmark_stats_unit} unit, @
+@code{double} mean, @
+@code{double} variance, @
+@code{double} std_deviation}}
 
 Aggregated statistical values.
 @endclcdata
@@ -3224,10 +3294,12 @@ Aggregated statistical values.
 
 
 @c *********************************************************************
-@clcdata{micro_benchmark_time_stats_values, @memn{@code{size_t}
-total_samples, @code{size_t} samples, @code{size_t} iterations,
-@code{micro_benchmark_stats_value} iteration_time,
-@code{micro_benchmark_stats_value} sample_time,
+@clcdata{micro_benchmark_time_stats_values,
+@memn{@code{size_t} total_samples, @
+@code{size_t} samples, @
+@code{size_t} iterations, @
+@code{micro_benchmark_stats_value} iteration_time, @
+@code{micro_benchmark_stats_value} sample_time, @
 @code{micro_benchmark_stats_value} sample_iterations}}
 
 @c TODO
@@ -3247,11 +3319,11 @@ duration.
 
 @c *********************************************************************
 @clcdata{micro_benchmark_chronometer_provider,
-@dmem{@code{MICRO_BENCHMARK_CHRONO_PROVIDER_DEFAULT},
-@code{MICRO_BENCHMARK_CHRONO_PROVIDER_TIME_T},
-@code{MICRO_BENCHMARK_CHRONO_PROVIDER_CLOCK_T},
-@code{MICRO_BENCHMARK_CHRONO_PROVIDER_GETTIMEOFDAY},
-@code{MICRO_BENCHMARK_CHRONO_PROVIDER_CLOCK_GETTIME},
+@dmem{@code{MICRO_BENCHMARK_CHRONO_PROVIDER_DEFAULT}, @
+@code{MICRO_BENCHMARK_CHRONO_PROVIDER_TIME_T}, @
+@code{MICRO_BENCHMARK_CHRONO_PROVIDER_CLOCK_T}, @
+@code{MICRO_BENCHMARK_CHRONO_PROVIDER_GETTIMEOFDAY}, @
+@code{MICRO_BENCHMARK_CHRONO_PROVIDER_CLOCK_GETTIME}, @
 @code{MICRO_BENCHMARK_CHRONO_PROVIDER_USER_PROVIDED}}}
 
 Chronometer type (@pxref{Predefined Chronometers}.)
@@ -3291,7 +3363,7 @@ call.
 @c *********************************************************************
 @clcfunction{Chronometer Function, micro_benchmark_meter,
 micro_benchmark_chronometer_create,
-@argn{micro_benchmark_clock_type @var{clock_type},
+@argn{micro_benchmark_clock_type @var{clock_type}, @
 micro_benchmark_chronometer_provider @var{provider}}}
 
 @reqtit{Preconditions}:
@@ -3326,7 +3398,7 @@ The returned value is a valid chronometer.
 @c *********************************************************************
 @clcfunction{Chronometer Function, micro_benchmark_meter,
 micro_benchmark_chronometer_from_meter,
-@argn{micro_benchmark_clock_type @var{clock_type},
+@argn{micro_benchmark_clock_type @var{clock_type}, @
 micro_benchmark_meter @var{base}}}
 
 @reqtit{Preconditions}:
@@ -3468,8 +3540,9 @@ returned value is equivalent to the last value provided to that call.
 Timers are devices triggered after some time.
 
 @c *********************************************************************
-@clcdata{micro_benchmark_timer_data, @memn{void *@var{ptr}, const char
-*@var{name}, micro_benchmark_clock_type @var{type},
+@clcdata{micro_benchmark_timer_data,
+@memn{void *@var{ptr}, const char *@var{name}, @
+micro_benchmark_clock_type @var{type}, @
 micro_benchmark_clock_time @var{resolution}}}
 
 Timer instance data.
@@ -3543,13 +3616,13 @@ Its prototype is @code{micro_benchmark_clock_time (*) (void *)}.
 
 @c *********************************************************************
 @clcdata{micro_benchmark_timer_definition,
-@memn{@code{micro_benchmark_timer_data} data,
-@code{micro_benchmark_timer_init_fun} init,
-@code{micro_benchmark_timer_cleanup_fun} release,
-@code{micro_benchmark_timer_start_fun} start,
-@code{micro_benchmark_timer_stop_fun} stop,
-@code{micro_benchmark_timer_restart_fun} restart,
-@code{micro_benchmark_timer_running_fun} is_running,
+@memn{@code{micro_benchmark_timer_data} data, @
+@code{micro_benchmark_timer_init_fun} init, @
+@code{micro_benchmark_timer_cleanup_fun} release, @
+@code{micro_benchmark_timer_start_fun} start, @
+@code{micro_benchmark_timer_stop_fun} stop, @
+@code{micro_benchmark_timer_restart_fun} restart, @
+@code{micro_benchmark_timer_running_fun} is_running, @
 @code{micro_benchmark_timer_elapsed_fun} elapsed}}
 
 Timer definition.
@@ -3568,7 +3641,7 @@ Pointer to a timer instance.
 
 @c *********************************************************************
 @clcfunction{Timer Function, void, micro_benchmark_timer_init,
-@argn{micro_benchmark_timer_definition *@var{timer},
+@argn{micro_benchmark_timer_definition *@var{timer}, @
 micro_benchmark_clock_type @var{type}}}
 
 @reqtit{Preconditions}:
@@ -3614,7 +3687,7 @@ The value @var{timer} is not counting.
 @c *********************************************************************
 @clcfunction{Timer Function, void,
 micro_benchmark_timer_init_with_extra,
-@argn{micro_benchmark_timer_definition *@var{timer},
+@argn{micro_benchmark_timer_definition *@var{timer}, @
 micro_benchmark_clock_type @var{type}, const void *@var{extra}}}
 
 @reqtit{Preconditions}:
@@ -3772,7 +3845,7 @@ The returned value is @code{@var{timer}->data.resolution};
 
 @c *********************************************************************
 @clcfunction{Timer Function, void, micro_benchmark_timer_start,
-@argn{cro_benchmark_timer @var{timer},
+@argn{cro_benchmark_timer @var{timer}, @
 micro_benchmark_clock_time @var{deadline}}}
 
 @reqtit{Preconditions}:
@@ -4037,11 +4110,11 @@ value is equivalent to the last value provided to that call.
 
 @c *********************************************************************
 @clcdata{micro_benchmark_timer_provider,
-@dmem{@code{MICRO_BENCHMARK_TIMER_PROVIDER_DEFAULT},
-@code{MICRO_BENCHMARK_TIMER_PROVIDER_ITIMER},
-@code{MICRO_BENCHMARK_TIMER_PROVIDER_TIMER_T},
-@code{MICRO_BENCHMARK_TIMER_PROVIDER_TIMERFD},
-@code{MICRO_BENCHMARK_TIMER_PROVIDER_FROM_METER},
+@dmem{@code{MICRO_BENCHMARK_TIMER_PROVIDER_DEFAULT}, @
+@code{MICRO_BENCHMARK_TIMER_PROVIDER_ITIMER}, @
+@code{MICRO_BENCHMARK_TIMER_PROVIDER_TIMER_T}, @
+@code{MICRO_BENCHMARK_TIMER_PROVIDER_TIMERFD}, @
+@code{MICRO_BENCHMARK_TIMER_PROVIDER_FROM_METER}, @
 @code{MICRO_BENCHMARK_TIMER_PROVIDER_USER_PROVIDED}}}
 
 Timer type (@pxref{Predefined Timers}.)
@@ -4081,7 +4154,7 @@ call.
 @c *********************************************************************
 @clcfunction{Timer Function, micro_benchmark_timer,
 micro_benchmark_timer_create,
-@argn{micro_benchmark_clock_type @var{clock_type},
+@argn{micro_benchmark_clock_type @var{clock_type}, @
 micro_benchmark_timer_provider @var{provider}}}
 
 @reqtit{Preconditions}:
@@ -4119,7 +4192,7 @@ The returned value is a valid timer.
 @c *********************************************************************
 @clcfunction{Timer Function, micro_benchmark_timer,
 micro_benchmark_timer_from_meter,
-@argn{micro_benchmark_clock_type @var{clock_type},
+@argn{micro_benchmark_clock_type @var{clock_type}, @
 micro_benchmark_chronometer_provider @var{chrono_provider}}}
 
 @reqtit{Preconditions}:
@@ -4151,7 +4224,7 @@ The returned value is a valid chronometer.
 @c *********************************************************************
 @clcfunction{Timer Function, micro_benchmark_timer,
 micro_benchmark_timer_from_provided_meter,
-@argn{micro_benchmark_clock_type @var{clock_type},
+@argn{micro_benchmark_clock_type @var{clock_type}, @
 micro_benchmark_meter @var{chrono_base}}}
 
 @reqtit{Preconditions}:
@@ -4193,7 +4266,7 @@ The returned value is a valid chronometer.
 @c *********************************************************************
 @clcfunction{Timer Function, micro_benchmark_timer,
 micro_benchmark_timer_from_template,
-@argn{micro_benchmark_clock_type @var{clock_type},
+@argn{micro_benchmark_clock_type @var{clock_type}, @
 micro_benchmark_meter @var{base}}}
 
 @reqtit{Preconditions}:
@@ -4640,7 +4713,7 @@ The following functions are used to implement the registration macros:
 
 @c *********************************************************************
 @clcfunction{Utility Function, void,
-micro_benchmark_register_static_test, @argn{const char *@var{name},
+micro_benchmark_register_static_test, @argn{const char *@var{name}, @
 micro_benchmark_test @var{test}}}
 
 @reqtit{Preconditions}:
@@ -4671,7 +4744,7 @@ disabled through its parameters or the constraints associated to
 @c *********************************************************************
 @clcfunction{Utility Function, void,
 micro_benchmark_register_static_constraint,
-@argn{const char *@var{name},
+@argn{const char *@var{name}, @
 micro_benchmark_static_constraint @var{constraint}}}
 
 @reqtit{Preconditions}:
@@ -4780,9 +4853,10 @@ The library produce messages at different levels of verbosity.
 
 @c *********************************************************************
 @clcdata{micro_benchmark_log_level,
-@dmem{@code{MICRO_BENCHMARK_ERROR_LEVEL},
-@code{MICRO_BENCHMARK_WARNING_LEVEL},
-@code{MICRO_BENCHMARK_INFO_LEVEL}, @code{MICRO_BENCHMARK_DEBUG_LEVEL},
+@dmem{@code{MICRO_BENCHMARK_ERROR_LEVEL}, @
+@code{MICRO_BENCHMARK_WARNING_LEVEL}, @
+@code{MICRO_BENCHMARK_INFO_LEVEL}, @
+@code{MICRO_BENCHMARK_DEBUG_LEVEL}, @
 @code{MICRO_BENCHMARK_TRACE_LEVEL}}}
 
 Levels used by the library (@pxref{Configuration}).
@@ -4876,7 +4950,7 @@ to the next call to @var{micro_benchmark_set_log_level}.
 
 @c *********************************************************************
 @clcfunction{Log Function, void, micro_benchmark_set_module_log_level,
-@argn{const char *@var{module},
+@argn{const char *@var{module}, @
 micro_benchmark_log_level @var{level}}}
 
 @reqtit{Preconditions}:
