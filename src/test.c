@@ -248,3 +248,11 @@ micro_benchmark_test_case_set_max_time (micro_benchmark_test_case tc,
   mbtest_constraints_ *c = get_constraints (tc);
   micro_benchmark_test_constraints_set_max_time_ (c, d);
 }
+
+micro_benchmark_clock_time
+micro_benchmark_test_case_get_max_time (micro_benchmark_test_case tc)
+{
+  assert (tc);
+  mbtest_constraints_ *c = get_constraints (tc);
+  return micro_benchmark_test_constraints_get_max_time_ (c);
+}

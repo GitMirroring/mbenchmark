@@ -1193,6 +1193,44 @@ iterations has been reached.
 
 
 @c *********************************************************************
+@clcfunction{Test Function, micro_benchmark_clock_time,
+micro_benchmark_test_case_get_max_time,
+@argn{micro_benchmark_test_case @var{test}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+Either:
+@itemize
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_register_test},
+@code{micro_benchmark_suite_get_test} and the associated
+@code{micro_benchmark_suite} is still valid.
+@item
+@var{test} has been received as a parameter on a constraint definition
+and the scope of the function call is still active.
+@end itemize
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+If @code{micro_benchmark_test_case_set_max_time} was called, the
+returned value is equivalent to the last value provided to that
+function.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
 @clcfunction{Test Function, void,
 micro_benchmark_test_case_set_chrono,
 @argn{micro_benchmark_test_case @var{test},
