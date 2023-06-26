@@ -323,6 +323,29 @@ max_sample_iterations (SCM test)
   return scm_from_size_t (it);
 }
 
+static SCM
+set_max_time (SCM test, SCM sec, SCM ns)
+{
+  micro_benchmark_test_case c_test = get_test (test);
+  micro_benchmark_clock_time t;
+  t.seconds = scm_to_int32 (sec);
+  t.nanoseconds = scm_to_int32 (ns);
+  micro_benchmark_test_case_set_max_time (c_test, t);
+  return SCM_UNSPECIFIED;
+}
+
+
+static SCM
+max_time (SCM test)
+{
+  micro_benchmark_test_case c_test = get_test (test);
+  micro_benchmark_clock_time t =
+    micro_benchmark_test_case_get_max_time (c_test);
+  return scm_cons (scm_from_int32 (t.seconds),
+                   scm_from_int32 (t.nanoseconds));
+}
+
+
 static void
 empty_finalizer (SCM test)
 {
@@ -360,4 +383,7 @@ micro_benchmark_guile_init_test (void)
                       min_sample_iterations);
   scm_c_define_gsubr ("min-sample-iterations/internal", 1, 0, 0,
                       max_sample_iterations);
+
+  scm_c_define_gsubr ("set-max-time!/internal", 3, 0, 0, set_max_time);
+  scm_c_define_gsubr ("max-time/internal", 1, 0, 0, max_time);
 }

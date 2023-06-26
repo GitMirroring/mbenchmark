@@ -281,7 +281,7 @@ by the following function.
 @c ****************************************************************
 @glcmake{add-test!, @var{suite} @var{name} #:key test direct @
 dimensions skip-iterations min-iterations max-iterations @
-min-sample-iterations max-sample-iterations set-up tear-down}
+min-sample-iterations max-sample-iterations max-time set-up tear-down}
 
 @reqtit{Preconditions}:
 @enumerate
@@ -306,13 +306,16 @@ If @code{#:direct} is not provided or it is @code{#f}, @code{(apply
 @var{test} (set-up <state-object>))}, being @var{test} the value
 provided through @code{#:test}, is a valid call.
 @item
-If @code{#:dimensions} is provided, it must be a list of lists of
+If @code{#:dimensions} is provided, its value is a list of lists of
 non-negative integers.
 @item
-If @code{#:skip-iterations}, @code{#:min-iterations},
+If @code{#:skip-iterations!}, @code{#:min-iterations},
 @code{#:max-iterations}, @code{#:min-sample-iterations} or
-@code{#:max-sample-iterations} is provided, the value provided is
-non-negative integers.
+@code{#:max-sample-iterations} is provided, its value is a
+non-negative integer.
+@item
+If @code{#:max-time} is provided, its value is either a non-negative
+integer or a pair of non-negative integers.
 @end enumerate
 
 @reqtit{Effects}:
@@ -333,9 +336,8 @@ The registered test is prepared to be executed by @var{suite}.
 If @code{#:dimensions} was provided, the returned test has the value
 provided as size its constraints.
 @item
-If @code{#:skip-iterations} was provided, the returned test will
-perform the provided value of iterations before start taking
-measurements.
+If @code{#:skip-iterations!} was provided, the returned test will
+perform this number of of iterations before start taking measurements.
 @item
 If @code{#:min-iterations} or @var{#:max-iterations} was provided, the
 returned test will perform a number of iterations in the range
@@ -349,6 +351,9 @@ measurement sample in the range [@var{min}, @var{max}], being
 @var{min} the value provided to @code{#:min-sample-iterations} or
 zero, and @var{max}. the value provided to
 @code{#:max-sample-iterations} or an implementation upper limit.
+@item
+If @code{#:max-time} was provided, its value will be used as the time
+limit of the registered test.
 @end enumerate
 @endglcmake
 @c ****************************************************************
@@ -379,7 +384,7 @@ The value returned is @code{#t} if @var{object} is of type
 
 
 @c ****************************************************************
-@glcfn{set-constraints!,  @var{test} #:key skip-iterations @
+@glcfn{test-set-constraints!,  @var{test} #:key skip-iterations! @
 min-iterations max-iterations min-sample-iterations max-sample-iterations}
 
 @reqtit{Preconditions}:
@@ -387,16 +392,16 @@ min-iterations max-iterations min-sample-iterations max-sample-iterations}
 @item
 @var{test} was returned by @code{add-test!}.
 @item
-If @code{#:skip-iterations}, @code{#:min-iterations},
+If @code{#:skip-iterations!}, @code{#:min-iterations},
 @code{#:max-iterations}, @code{#:min-sample-iterations} or
-@code{#:max-sample-iterations} is provided, the provided values is a
+@code{#:max-sample-iterations} is provided, its value is a
 non-negative integer.
 @end enumerate
 
 @reqtit{Effects}:
 @enumerate
 @item
-If @code{#:skip-iterations} was provided, any previous value of
+If @code{#:skip-iterations!} was provided, any previous value of
 iterations to skip stops taking effect.
 @item
 If @code{#:min-iterations} or @var{#:max-iterations} was provided, any
@@ -410,7 +415,7 @@ effect.
 @reqtit{Postconditions}:
 @enumerate
 @item
-If @code{#:skip-iterations} was provided, this will be number of
+If @code{#:skip-iterations!} was provided, this will be number of
 iterations performed on the test code represented by @code{test}
 before taking measurements.
 @item
@@ -432,7 +437,7 @@ upper limit.
 
 
 @c ****************************************************************
-@glcfn{add-dimension!, @var{test} @var{dim}}
+@glcfn{test-add-dimension!, @var{test} @var{dim}}
 
 @reqtit{Preconditions}:
 @enumerate
@@ -459,7 +464,7 @@ values.
 
 
 @c ****************************************************************
-@glcfn{dimensions, @var{test}}
+@glcfn{test-dimensions, @var{test}}
 
 @reqtit{Preconditions}:
 @enumerate
@@ -484,7 +489,7 @@ for @var{test}.
 
 
 @c ****************************************************************
-@glcfn{skip-iterations!, @var{test} @var{iterations}}
+@glcfn{test-skip-iterations!, @var{test} @var{iterations}}
 
 @reqtit{Preconditions}:
 @enumerate
@@ -508,7 +513,7 @@ Any previous value of iterations to skip stops taking effect.
 
 
 @c ****************************************************************
-@glcfn{iterations-to-skip, @var{test}}
+@glcfn{test-iterations-to-skip, @var{test}}
 
 @reqtit{Preconditions}:
 @enumerate
@@ -533,7 +538,7 @@ before taking measurements.
 
 
 @c ****************************************************************
-@glcfn{limit-iterations!, @var{test} #:key min max}
+@glcfn{test-limit-iterations!, @var{test} #:key min max}
 
 @reqtit{Preconditions}:
 @enumerate
@@ -563,7 +568,7 @@ implementation upper limit.
 
 
 @c ****************************************************************
-@glcfn{min-iterations, @var{test}}
+@glcfn{test-min-iterations, @var{test}}
 
 @reqtit{Preconditions}:
 @enumerate
@@ -588,7 +593,7 @@ The minimum number of iterations that @var{test} will perform
 
 
 @c ****************************************************************
-@glcfn{max-iterations, @var{test}}
+@glcfn{test-max-iterations, @var{test}}
 
 @reqtit{Preconditions}:
 @enumerate
@@ -614,7 +619,7 @@ been provided by the user.
 
 
 @c ****************************************************************
-@glcfn{limit-samples!, @var{test} #:key min max}
+@glcfn{test-limit-samples!, @var{test} #:key min max}
 
 @reqtit{Preconditions}:
 @enumerate
@@ -644,7 +649,7 @@ provided to @code{#:min} or zero, and @var{max}. the value provided to
 
 
 @c ****************************************************************
-@glcfn{max-sample-iterations, @var{test}}
+@glcfn{test-max-sample-iterations, @var{test}}
 
 @reqtit{Preconditions}:
 @enumerate
@@ -670,7 +675,7 @@ been provided by the user.
 
 
 @c ****************************************************************
-@glcfn{min-sample-iterations, @var{test}}
+@glcfn{test-min-sample-iterations, @var{test}}
 
 @reqtit{Preconditions}:
 @enumerate
@@ -695,6 +700,63 @@ been provided by the user.
 @c ****************************************************************
 
 
+@c ****************************************************************
+@glcfn{test-set-max-time!, @var{test} @var{time}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{test} was returned by @code{add-test!}.
+@item
+@var{time} is a positive integer or a pair of non-negative integers.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Any previous time limit value stops taking effect.
+@item
+If time is a pair@comma{} use its @code{car} value as the number of
+seconds of the time limit and its @code{cdr} value as the number of
+milliseconds.
+@item
+Otherwise, use @var{time} as the number of seconds.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The time limit provided will be used for @var{test} execution.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
+@c ****************************************************************
+@glcfn{test-max-time!, @var{test}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{test} was returned by @code{add-test!}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+The returned value is a pair whose contents are the number of seconds
+and the number of milliseconds stored as time limit for @var{test}.
+@end enumerate
+@endglcfn
+@c ****************************************************************
+
+
 The following function does not return a @code{<test-case>} object.
 The tests registered by this function are executed by the @code{main}
 function (@pxref{Guile Utilities Reference}.)
@@ -702,7 +764,7 @@ function (@pxref{Guile Utilities Reference}.)
 @c ****************************************************************
 @glcfn{register-test!, @var{name} #:key test direct dimensions @
 skip-iterations min-iterations max-iterations min-sample-iterations @
-max-sample-iterations set-up tear-down}
+max-sample-iterations set-up tear-down max-time}
 
 @reqtit{Preconditions}:
 @enumerate
@@ -728,10 +790,13 @@ provided through @code{#:test}, is a valid call.
 If @code{#:dimensions} is provided, it must be a list of lists of
 non-negative integers.
 @item
-If @code{#:skip-iterations}, @code{#:min-iterations},
+If @code{#:skip-iterations!}, @code{#:min-iterations},
 @code{#:max-iterations}, @code{#:min-sample-iterations} or
 @code{#:max-sample-iterations} is provided, the value provided is
 non-negative integers.
+@item
+If @code{#:max-time} is provided, its value is either a non-negative
+integer or a pair of non-negative integers.
 @end enumerate
 
 @reqtit{Effects}:

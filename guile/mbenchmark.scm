@@ -50,17 +50,19 @@
                register-test!
                add-test!
                test-case?
-               set-constraints!
-               add-dimension!
-               dimensions
-               skip-iterations!
-               iterations-to-skip
-               limit-iterations!
-               min-iterations
-               max-iterations
-               limit-samples!
-               max-sample-iterations
-               min-sample-iterations
+               test-set-constraints!
+               test-add-dimension!
+               test-dimensions
+               test-skip-iterations!
+               test-iterations-to-skip
+               test-limit-iterations!
+               test-min-iterations
+               test-max-iterations
+               test-limit-samples!
+               test-max-sample-iterations
+               test-min-sample-iterations
+               test-set-max-time!
+               test-max-time
 
                ;; From (mbenchmark state)
                state?

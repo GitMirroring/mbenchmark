@@ -32,17 +32,19 @@
             add-test!
             test-case?
 
-            set-constraints!
-            add-dimension!
-            dimensions
-            skip-iterations!
-            iterations-to-skip
-            limit-iterations!
-            min-iterations
-            max-iterations
-            limit-samples!
-            max-sample-iterations
-            min-sample-iterations))
+            test-set-constraints!
+            test-add-dimension!
+            test-dimensions
+            test-skip-iterations!
+            test-iterations-to-skip
+            test-limit-iterations!
+            test-min-iterations
+            test-max-iterations
+            test-limit-samples!
+            test-max-sample-iterations
+            test-min-sample-iterations
+            test-set-max-time!
+            test-max-time))
 
 (define-record-type <test-case>
   (make-test-case suite test)
@@ -56,7 +58,8 @@
 ;; Dimensions doesn't *set* dimensions, but adds them.
 (define (set-constraints-int test dimensions skip-iterations
                              min-iterations max-iterations
-                             min-sample-iterations max-sample-iterations)
+                             min-sample-iterations max-sample-iterations
+                             max-time)
   (when dimensions
     (for-each (lambda (sizes)
                 (add-dimension!/internal test sizes))
@@ -73,15 +76,22 @@
   (when (or min-sample-iterations max-sample-iterations)
     (let ((min (or min-sample-iterations 0))
           (max (or max-sample-iterations 0)))
-      (limit-samples!/internal test min max))))
+      (limit-samples!/internal test min max)))
+
+  (when max-time
+    (if (pair? max-time)
+        (set-max-time!/internal test (car max-time) (cdr max-time))
+        (set-max-time!/internal test max-time 0))))
 
 
-(define* (set-constraints! test #:key skip-iterations
-                           min-iterations max-iterations
-                           min-sample-iterations max-sample-iterations)
+(define* (test-set-constraints! test #:key skip-iterations!
+                                min-iterations max-iterations
+                                min-sample-iterations max-sample-iterations
+                                max-time)
   (set-constraints-int (test-case-c-object test) #f skip-iterations!
                        min-iterations max-iterations
-                       min-sample-iterations max-sample-iterations))
+                       min-sample-iterations max-sample-iterations
+                       max-time))
 
 (define (make-test-function f direct)
   (define (auto-function state args)
@@ -92,15 +102,16 @@
     (apply f state args))
   (if direct directed-function auto-function))
 
-(define* (register-test! name #:key test direct dimensions skip-iterations
+(define* (register-test! name #:key test direct dimensions skip-iterations!
                          min-iterations max-iterations
                          min-sample-iterations max-sample-iterations
-                         set-up tear-down)
+                         max-time set-up tear-down)
 
   (define (apply-constraints tc)
-    (set-constraints-int tc dimensions skip-iterations
+    (set-constraints-int tc dimensions skip-iterations!
                          min-iterations max-iterations
-                         min-sample-iterations max-sample-iterations))
+                         min-sample-iterations max-sample-iterations
+                         max-time))
 
   (register-test!/internal name
                            (make-test-function test direct)
@@ -108,48 +119,54 @@
                            (or tear-down default-tear-down))
   (register-constraint!/internal name apply-constraints))
 
-(define* (add-test! suite name #:key test direct dimensions skip-iterations
+(define* (add-test! suite name #:key test direct dimensions skip-iterations!
                     min-iterations max-iterations
                     max-sample-iterations min-sample-iterations
-                    set-up tear-down)
+                    max-time set-up tear-down)
   (let ((c-test (add-test!/internal suite name
                                     (make-test-function test direct)
                                     (or set-up default-set-up)
                                     (or tear-down default-tear-down))))
-    (set-constraints-int c-test dimensions skip-iterations
+    (set-constraints-int c-test dimensions skip-iterations!
                          min-iterations max-iterations
-                         min-sample-iterations max-sample-iterations)
+                         min-sample-iterations max-sample-iterations
+                         max-time)
     (make-test-case suite c-test)))
 
-;; XXX: Name collisions??
-(define (add-dimension! test sizes)
+(define (test-add-dimension! test sizes)
   (add-dimension!/internal (test-case-c-object test) sizes))
 
-(define (dimensions test)
+(define (test-dimensions test)
   (dimensions/internal (test-case-c-object test)))
 
-(define (skip-iterations! test it)
+(define (test-skip-iterations! test it)
   (skip-iterations!/internal (test-case-c-object test) it))
 
-(define (iterations-to-skip test)
+(define (test-iterations-to-skip test)
   (iterations-to-skip/internal (test-case-c-object test)))
 
-(define* (limit-iterations! test #:key (min 0) (max 0))
+(define* (test-limit-iterations! test #:key (min 0) (max 0))
   (limit-iterations!/internal (test-case-c-object test) min max))
 
-(define (max-iterations test)
+(define (test-max-iterations test)
   (max-iterations/internal (test-case-c-object test)))
 
-(define (min-iterations test)
+(define (test-min-iterations test)
   (min-iterations/internal (test-case-c-object test)))
 
-(define* (limit-samples! test #:key (min 0) (max 0))
-  (limit-iterations!/internal (test-case-c-object test) min-iterations
-                              max-iterations))
+(define* (test-limit-samples! test #:key (min 0) (max 0))
+  (limit-iterations!/internal (test-case-c-object test) min max))
 
-(define (max-sample-iterations test)
+(define (test-max-sample-iterations test)
   (max-sample-iterations/internal (test-case-c-object test)))
 
-(define (min-sample-iterations test)
+(define (test-min-sample-iterations test)
   (min-sample-iterations/internal (test-case-c-object test)))
 
+(define (set-test-max-time! test time)
+  (if (pair? time)
+      (set-max-time!/internal (test-case-c-object test) (car time) (cdr time))
+      (set-max-time!/internal (test-case-c-object test) time 0)))
+
+(define (test-max-time test)
+  (max-time/internal (test-case-c-object test)))

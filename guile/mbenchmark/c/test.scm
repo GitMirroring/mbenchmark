@@ -38,6 +38,8 @@
             max-iterations/internal
             min-iterations/internal
             max-sample-iterations/internal
-            min-sample-iterations/internal))
+            min-sample-iterations/internal
+            set-max-time!/internal
+            max-time/internal))
 
 (load-from-lib "test")
