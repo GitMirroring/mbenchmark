@@ -272,13 +272,14 @@ ChangeLog: build-aux/gitlog-to-changelog
 	  exit 1; \
 	fi
 
+PHONY += check-ChangeLog
 MB_DISTCHECK_HOOKS += check-ChangeLog
 check-ChangeLog: ChangeLog
 	$(MB_CL_V)( cd $(distdir); \
 	  for f in `find * -type f`; do \
-	    c=`cat $$f`; \
+	    c=`du $$f | cut -f1`; \
 	    test "x$$f" = xChangeLog \
-	      || test -z "$$c" \
+	      || test x0 = "x$$c" \
 	      || $(FGREP) "$$f" ChangeLog >/dev/null 2>&1 \
 	      || { echo "Missing file $$f on $@"; exit 1; }; \
 	  done; )
