@@ -75,11 +75,13 @@ noinst_LTLIBRARIES =
 # Project test hooks
 MB_CHECK_TARGETS =
 MB_CLEAN_TARGETS =
+MB_INSTALLCHECK_TARGETS =
 MB_DISTCHECK_HOOKS =
 MB_INSTALL_EXEC_HOOKS =
 MB_INSTALL_DATA_HOOKS =
 clean-local: $(MB_CLEAN_TARGETS)
 check-local: $(MB_CHECK_TARGETS)
+installcheck-local: $(MB_INSTALLCHECK_TARGETS)
 distcheck-hook: $(MB_DISTCHECK_HOOKS)
 install-data-hook: $(MB_INSTALL_DATA_HOOKS)
 install-exec-hook: $(MB_INSTALL_EXEC_HOOKS)

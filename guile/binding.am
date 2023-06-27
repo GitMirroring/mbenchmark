@@ -23,9 +23,21 @@ include $(top_srcdir)/%D%/mbenchmark/binding.am
 guilesrcdir = $(datarootdir)/$(GUILE_SCM_BASE)
 dist_guilesrc_DATA = %D%/mbenchmark.scm
 
-guileexecgodir = $(libdir)/$(GUILE_GO_BASE)
-guileexecgo_DATA = $(dist_guilesrc_DATA:%.scm=%.go)
+guilegodir = $(libdir)/$(GUILE_GO_BASE)
+guilego_DATA = $(dist_guilesrc_DATA:%.scm=%.go)
 
-GO_FILES += $(guileexecgo_DATA)
+GO_FILES += $(guilego_DATA)
 
 $(GO_FILES): $(MB_LIB_GUILE_NAME)
+
+PHONY += update-date-installed-go
+MB_INSTALL_DATA_HOOKS += update-date-installed-go
+update-date-installed-go:
+	$(AM_V_at)set -e; \
+	  for fname in $(GO_FILES); do \
+	    f=`echo $$fname | $(SED) -e 's,guile/,,g'`; \
+	    if test -e "$(DESTDIR)$(guilegodir)/$$f"; then \
+	      echo "Updating $$f date"; \
+	      touch "$(DESTDIR)$(guilegodir)/$$f"; \
+	    fi; \
+	  done

@@ -38,10 +38,10 @@ dist_guilembsrc_DATA = \
 	%D%/time.scm \
 	$(END)
 
-guileexecmbgodir = $(guileexecgodir)/mbenchmark
-guileexecmbgo_DATA = \
+guilembgodir = $(guilegodir)/mbenchmark
+guilembgo_DATA = \
 	$(dist_guilembsrc_DATA:%.scm=%.go) \
 	$(nodist_guilembsrc_DATA:%.scm=%.go) \
 	$(END)
 
-GO_FILES += $(guileexecmbgo_DATA)
+GO_FILES += $(guilembgo_DATA)

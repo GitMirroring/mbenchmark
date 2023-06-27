@@ -34,13 +34,13 @@ dist_guilembcsrc_DATA = \
 	%D%/test.scm \
 	$(END)
 
-guileexecmbcgodir = $(guileexecmbgodir)/c
-guileexecmbcgo_DATA = \
+guilembcgodir = $(guilembgodir)/c
+guilembcgo_DATA = \
 	$(dist_guilembcsrc_DATA:%.scm=%.go) \
 	$(nodist_guilembcsrc_DATA:%.scm=%.go) \
 	$(END)
 
-GO_FILES += $(guileexecmbcgo_DATA)
+GO_FILES += $(guilembcgo_DATA)
 
 DISTCLEANFILES += %D%/config-installed.scm
 %D%/config-installed.scm: %D%/config-installed.scm.in
@@ -50,15 +50,14 @@ DISTCLEANFILES += %D%/config-installed.scm
 	         '$<' > '$@-t'; \
 	  mv '$@-t' '$@'
 
-PHONY += post-install-exec-guile-config post-install-data-guile-config
-MB_INSTALL_EXEC_HOOKS += post-install-exec-guile-config
-post-install-exec-guile-config:
-	$(AM_V_at)set -e; echo "Setting installation config.go"; \
-	  mv $(DESTDIR)$(guileexecmbcgodir)/config-installed.go \
-	    $(DESTDIR)$(guileexecmbcgodir)/config.go
-
+PHONY += post-install-data-guile-config
 MB_INSTALL_DATA_HOOKS += post-install-data-guile-config
 post-install-data-guile-config:
-	$(AM_V_at)set -e; echo "Setting installation config.scm"; \
+	$(AM_V_at)set -e; \
+	  echo "Setting installation config.scm"; \
 	  mv $(DESTDIR)$(guilembcsrcdir)/config-installed.scm \
-	    $(DESTDIR)$(guilembcsrcdir)/config.scm
+	    $(DESTDIR)$(guilembcsrcdir)/config.scm; \
+	  echo "Setting installation config.go"; \
+	  mv $(DESTDIR)$(guilembcgodir)/config-installed.go \
+	    $(DESTDIR)$(guilembcgodir)/config.go; \
+	  touch $(DESTDIR)$(guilembcgodir)/config.go

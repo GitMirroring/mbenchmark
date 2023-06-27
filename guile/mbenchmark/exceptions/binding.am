@@ -29,7 +29,7 @@ else
 guilembesrc_DATA = %D%/old.scm
 endif
 
-guileexecmbegodir = $(guileexecmbgodir)/exceptions
-guileexecmbego_DATA = $(dist_guilembesrc_DATA:%.scm=%.go)
+guilembegodir = $(guilembgodir)/exceptions
+guilembego_DATA = $(guilembesrc_DATA:%.scm=%.go)
 
-GO_FILES += $(guileexecmbego_DATA)
+GO_FILES += $(guilembego_DATA)
