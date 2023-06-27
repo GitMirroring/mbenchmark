@@ -88,7 +88,7 @@ static const struct option options[] = {
   {"output-type", required_argument, NULL, output_type_id},
   {"brief", no_argument, NULL, 'b'},
   {"full", no_argument, NULL, 'f'},
-  {"print-self-test", no_argument, NULL, self_test_id},
+  {"print-self-test", optional_argument, NULL, self_test_id},
   {"print-sizes", optional_argument, NULL, sizes_id},
   {"print-total-time", optional_argument, NULL, total_time_id},
   {"print-total-iterations", optional_argument, NULL, total_iterations_id},
