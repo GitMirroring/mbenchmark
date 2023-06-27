@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mbenchmark 0.0\n"
 "Report-Msgid-Bugs-To: bug-mbenchmark@nongnu.org\n"
-"POT-Creation-Date: 2023-06-26 21:04+0200\n"
+"POT-Creation-Date: 2023-06-27 22:22+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -50,7 +50,7 @@ msgid ""
 "chronometer\n"
 msgstr ""
 
-#: lib/clock/chrono-provider.c:96 lib/clock/timer.c:116
+#: lib/clock/chrono-provider.c:96 lib/clock/timer.c:124
 #, c-format
 msgid "The selected implementation %d is not available, using default timer\n"
 msgstr ""
@@ -101,21 +101,25 @@ msgstr ""
 msgid "gettimeofday only implements realtime but %d was provided\n"
 msgstr ""
 
-#: lib/clock/timer.c:96
+#: lib/clock/timer.c:99
+msgid "The itimer implementation is not available, using default timer\n"
+msgstr ""
+
+#: lib/clock/timer.c:104
 msgid "The timer_t implementation is not available, using default timer\n"
 msgstr ""
 
-#: lib/clock/timer.c:101
+#: lib/clock/timer.c:109
 msgid "The timerfd implementation is not available, using default timer\n"
 msgstr ""
 
-#: lib/clock/timer.c:106
+#: lib/clock/timer.c:114
 msgid ""
 "Expected user provided chronometer but it was not provided. Using default "
 "timer.\n"
 msgstr ""
 
-#: lib/clock/timer.c:111
+#: lib/clock/timer.c:119
 msgid ""
 "Expected user provided timer but it was not provided. Using default timer.\n"
 msgstr ""

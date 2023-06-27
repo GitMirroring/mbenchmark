@@ -25,6 +25,7 @@ dist_noinst_HEADERS += \
 	%D%/clock-gettime.h \
 	%D%/clock-t.h \
 	%D%/gettimeofday.h \
+	%D%/itimer.h \
 	%D%/time-t.h \
 	%D%/timer-t.h \
 	%D%/timerfd.h \

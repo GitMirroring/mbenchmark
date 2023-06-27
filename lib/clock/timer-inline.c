@@ -29,4 +29,7 @@
 #ifdef HAVE_TIMER_T
 #include "internal/clock/timer-t.h"
 #endif
+#ifdef HAVE_ITIMER
+#include "internal/clock/itimer.h"
+#endif
 #include "internal/clock/chrono-adapter-def.h"

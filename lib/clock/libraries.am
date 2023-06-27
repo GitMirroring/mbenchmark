@@ -52,6 +52,10 @@ if HAVE_GETTIMEOFDAY
 %C%_libclock_la_SOURCES += %D%/gettimeofday.c
 endif
 
+if HAVE_ITIMER
+%C%_libclock_la_SOURCES += %D%/itimer.c
+endif
+
 if HAVE_TIMER_T
 %C%_libclock_la_SOURCES += %D%/timer-t.c
 %C%_libclock_la_LIBADD += $(TIMER_T_LIBS)

@@ -30,6 +30,9 @@
 #ifdef HAVE_TIMER_T
 #include "internal/clock/timer-t.h"
 #endif
+#ifdef HAVE_ITIMER
+#include "internal/clock/itimer.h"
+#endif
 #include "internal/clock/chrono-adapter.h"
 #include "internal/clock/chrono-provider.h"
 #include "internal/utility/log.h"
@@ -92,6 +95,11 @@ handle_missing_implementation (micro_benchmark_timer_provider prov)
 {
   switch (prov)
     {
+    case MICRO_BENCHMARK_TIMER_PROVIDER_ITIMER:
+      MB_WARN ("The itimer implementation is not available, "
+               "using default timer\n");
+      break;
+
     case MICRO_BENCHMARK_TIMER_PROVIDER_TIMER_T:
       MB_WARN ("The timer_t implementation is not available, "
                "using default timer\n");
@@ -137,6 +145,11 @@ timer_template (micro_benchmark_timer_provider prov)
       /*  Fallthrough  */
     case MICRO_BENCHMARK_TIMER_PROVIDER_DEFAULT:
       return NULL;
+
+#ifdef HAVE_ITIMER
+    case MICRO_BENCHMARK_TIMER_PROVIDER_ITIMER:
+      return micro_benchmark_itimer_timer_ ();
+#endif
 
 #ifdef HAVE_TIMER_T
     case MICRO_BENCHMARK_TIMER_PROVIDER_TIMER_T:

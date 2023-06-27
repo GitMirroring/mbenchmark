@@ -379,20 +379,31 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_GETOPT],
  ])
 
 AC_DEFUN([MICRO_BENCHMARK_CHECK_TIME_TYPES],
- [AC_CHECK_HEADERS([time.h], [], [AC_MSG_ERROR([time.h not found])])
+ [AC_CHECK_HEADERS([time.h],
+   [AC_CHECK_TYPE([struct timespec],
+     [micro_benchmark_have_timespec=yes
+      AC_DEFINE([HAVE_STRUCT_TIMESPEC], [1],
+       [struct timespec is available on this system])],
+     [micro_benchmark_have_timespec=no],
+     [[#include <time.h>
+     ]])
+   ],
+   [AC_MSG_ERROR([time.h not found])])
 
-  AC_CHECK_TYPE([struct timespec],
-    [micro_benchmark_have_timespec=yes
-     AC_DEFINE([HAVE_STRUCT_TIMESPEC], [1], [Use struct timespect for time keeping])],
-    [micro_benchmark_have_timespec=no],
-    [[#include <time.h>]])
+  AC_CHECK_HEADERS([sys/time.h],
+   [micro_benchmark_have_sys_time=yes
+    AC_CHECK_TYPE([struct timeval],
+     [micro_benchmark_have_timeval=yes
+      AC_DEFINE([HAVE_STRUCT_TIMEVAL], [1],
+       [struct timeval is available on this system])],
+     [micro_benchmark_have_timeval=no],
+     [[#include <sys/time.h>
+     ]])
+   ],
+   [micro_benchmark_have_sys_time=no
+    micro_benchmark_have_timeval=no])
+
   AM_CONDITIONAL([HAVE_TIMESPEC], [test "x$micro_benchmark_have_timespec" = xyes])
-
-  AC_CHECK_TYPE([struct timeval],
-    [micro_benchmark_have_timeval=yes
-     AC_DEFINE([HAVE_STRUCT_TIMEVAL], [1], [Use struct timesval for time keeping])],
-    [micro_benchmark_have_timeval=no],
-    [[#include <sys/time.h>]])
   AM_CONDITIONAL([HAVE_TIMEVAL], [test "x$micro_benchmark_have_timeval" = xyes])
 
   AS_IF([test "x$micro_benchmark_have_timeval" = xno \
@@ -407,7 +418,7 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_CLOCK_TYPES],
      [[#include <time.h>
      ]],
      [[clockid_t c = CLOCK_TAI]])],
-   [AC_DEFINE([HAVE_CLOCK_TAI], [1], [Defined if the system has CLOCK_TAI])
+   [AC_DEFINE([HAVE_CLOCK_TAI], [1], [The system has CLOCK_TAI])
     AC_MSG_RESULT([yes])],
    [AC_MSG_RESULT([no])])
 
@@ -418,7 +429,7 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_CLOCK_TYPES],
      ]],
      [[clockid_t c = CLOCK_PROCESS_CPUTIME_ID]])],
    [AC_DEFINE([HAVE_CLOCK_PROCESS_CPUTIME_ID], [1],
-     [Defined if the system has CLOCK_PROCESS_CPUTIME_ID])
+     [The system has CLOCK_PROCESS_CPUTIME_ID])
     AC_MSG_RESULT([yes])],
    [AC_MSG_RESULT([no])])
 
@@ -429,7 +440,7 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_CLOCK_TYPES],
      ]],
      [[clockid_t c = CLOCK_THREAD_CPUTIME_ID]])],
    [AC_DEFINE([HAVE_CLOCK_THREAD_CPUTIME_ID], [1],
-     [Defined if the system has CLOCK_THREAD_CPUTIME_ID])
+     [The system has CLOCK_THREAD_CPUTIME_ID])
     AC_MSG_RESULT([yes])],
    [AC_MSG_RESULT([no])])
  ])
@@ -441,8 +452,18 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_CLOCK_GETTIME],
    [micro_benchmark_have_clock_gettime=$enableval],
    [micro_benchmark_have_clock_gettime=check])
 
-  AC_MSG_CHECKING([if clock_gettime is requested])
+  AC_MSG_CHECKING([if clock_gettime support is requested])
   AC_MSG_RESULT([$micro_benchmark_have_clock_gettime])
+
+  AS_IF([test "x$micro_benchmark_have_clock_gettime" != xno],
+   [AC_MSG_CHECKING([if struct timespec is available])
+    AC_MSG_RESULT([$micro_benchmark_have_timespec])
+    AS_IF([test "x$micro_benchmark_have_timespec" != xyes],
+     [AS_IF([test "x$micro_benchmark_have_clock_gettime" != xcheck],
+       [AC_MSG_ERROR([struct timespec is needed for clock gettime])],
+       [micro_benchmark_have_clock_gettime=no])
+     ])
+   ])
 
   AS_IF([test "x$micro_benchmark_have_clock_gettime" != xno],
    [oldLIBS=$LIBS
@@ -469,13 +490,18 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_GETTIMEOFDAY],
    [micro_benchmark_have_gettimeofday=$enableval],
    [micro_benchmark_have_gettimeofday=check])
 
-  AC_MSG_CHECKING([if gettimeofday is requested])
+  AC_MSG_CHECKING([if gettimeofday support is requested])
   AC_MSG_RESULT([$micro_benchmark_have_gettimeofday])
 
-  AC_CHECK_HEADERS([sys/time.h], [],
+  AS_IF([test "x$micro_benchmark_have_gettimeofday" != xno],
+   [AC_MSG_CHECKING([if struct timeval is available])
+    AC_MSG_RESULT([$micro_benchmark_have_timeval])
+    AS_IF([test "x$micro_benchmark_have_timeval" != xyes],
      [AS_IF([test "x$micro_benchmark_have_gettimeofday" != xcheck],
-       [AC_MSG_ERROR([gettimeofday was enabled but was not found])],
-       [micro_benchmark_have_gettimeofday=no])])
+       [AC_MSG_ERROR([struct timeval is needed for gettimeofday])],
+       [micro_benchmark_have_gettimeofday=no])
+     ])
+   ])
 
   AS_IF([test "x$micro_benchmark_have_gettimeofday" != xno],
    [AC_CHECK_FUNC([gettimeofday],
@@ -489,6 +515,79 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_GETTIMEOFDAY],
     [test "x$micro_benchmark_have_gettimeofday" = xyes])
  ])
 
+AC_DEFUN([MICRO_BENCHMARK_CHECK_ITIMER],
+ [AC_ARG_ENABLE([itimer],
+   [AS_HELP_STRING([--enable-itimer],
+     [Enable the setitimer interface])],
+   [micro_benchmark_have_itimer=$enableval],
+   [micro_benchmark_have_itimer=check])
+
+  AC_MSG_CHECKING([if itimer support is requested])
+  AC_MSG_RESULT([$micro_benchmark_have_itimer])
+
+  AS_IF([test "x$micro_benchmark_have_itimer" != xno],
+   [AC_MSG_CHECKING([if struct timeval is available])
+    AC_MSG_RESULT([$micro_benchmark_have_timeval])
+    AS_IF([test "x$micro_benchmark_have_timeval" != xyes],
+     [AS_IF([test "x$micro_benchmark_have_itimer" != xcheck],
+       [AC_MSG_ERROR([struct timeval is needed for itimer])],
+       [micro_benchmark_have_itimer=no])
+     ])
+   ])
+
+  AS_IF([test "x$micro_benchmark_have_itimer" != xno],
+   [AC_MSG_CHECKING([if the required signals are available])
+    AC_LANG_PUSH([C])
+    AC_COMPILE_IFELSE(
+     [AC_LANG_PROGRAM(
+       [[#include <signal.h>
+       ]],
+       [[int sig = SIGALRM;
+         sig = SIGVTALRM;
+         sig = SIGPROF;
+       ]])],
+     [AC_MSG_RESULT([yes])],
+     [AS_IF([test "x$micro_benchmark_have_itimer" = xcheck],
+       [AC_MSG_RESULT([no])
+        micro_benchmark_have_itimer=no],
+       [AC_MSG_FAILURE([A needed alarm symbol cannot be found])])
+     ])
+   ])
+
+  AS_IF([test "x$micro_benchmark_have_itimer" != xno],
+   [AC_MSG_CHECKING([if the required timers are available])
+    AC_LANG_PUSH([C])
+    AC_COMPILE_IFELSE(
+     [AC_LANG_PROGRAM(
+       [[#include <sys/time.h>
+       ]],
+       [[int timer = ITIMER_PROF;
+         timer = ITIMER_VIRTUAL;
+         timer = ITIMER_REAL;
+       ]])],
+     [AC_MSG_RESULT([yes])],
+     [AS_IF([test "x$micro_benchmark_have_itimer" = xcheck],
+       [AC_MSG_RESULT([no])
+        micro_benchmark_have_itimer=no],
+       [AC_MSG_FAILURE([A needed timer symbol cannot be found])])
+     ])
+   ])
+
+  AS_IF([test "x$micro_benchmark_have_itimer" != xno],
+   [AC_CHECK_FUNC([setitimer],
+     [micro_benchmark_have_itimer=yes
+      AC_DEFINE([HAVE_ITIMER], [1], [Have itimer functions])],
+     [AS_IF([test "x$micro_benchmark_have_itimer" = xcheck],
+       [AC_MSG_RESULT([no])
+        micro_benchmark_have_itimer=no],
+       [AC_MSG_FAILURE([itimer was requested but it was not found])])
+     ])
+   ])
+
+  AM_CONDITIONAL([HAVE_ITIMER],
+    [test "x$micro_benchmark_have_itimer" = xyes])
+ ])
+
 AC_DEFUN([MICRO_BENCHMARK_CHECK_TIMER_T],
  [AC_ARG_ENABLE([timer-t],
    [AS_HELP_STRING([--enable-timer-t],
@@ -496,8 +595,18 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_TIMER_T],
    [micro_benchmark_have_timer_t=$enableval],
    [micro_benchmark_have_timer_t=check])
 
-  AC_MSG_CHECKING([if create_timer is requested])
+  AC_MSG_CHECKING([if timer_t support is requested])
   AC_MSG_RESULT([$micro_benchmark_have_timer_t])
+
+  AS_IF([test "x$micro_benchmark_have_timer_t" != xno],
+   [AC_MSG_CHECKING([if struct timespec is available])
+    AC_MSG_RESULT([$micro_benchmark_have_timespec])
+    AS_IF([test "x$micro_benchmark_have_timespec" != xyes],
+     [AS_IF([test "x$micro_benchmark_have_timer_t" != xcheck],
+       [AC_MSG_ERROR([struct timespec is needed for timer_t])],
+       [micro_benchmark_have_timer_t=no])
+     ])
+   ])
 
   AS_IF([test "x$micro_benchmark_have_timer_t" != xno],
    [AC_CHECK_HEADERS([signal.h], [],
@@ -509,7 +618,7 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_TIMER_T],
     LIBS=
     AC_SEARCH_LIBS([timer_create], [rt],
      [micro_benchmark_have_timer_t=yes
-      AC_DEFINE([HAVE_TIMER_T], [1], [Have per-process timer functions])],
+      AC_DEFINE([HAVE_TIMER_T], [1], [Have timer_t functions])],
      [AS_IF([test "x$micro_benchmark_have_timer_t" != xcheck],
        [AC_MSG_ERROR([create_timer was enabled but was not found])],
        [micro_benchmark_have_timer_t=no])])
@@ -530,6 +639,16 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_TIMERFD],
 
   AC_MSG_CHECKING([if create_timerfd is requested])
   AC_MSG_RESULT([$micro_benchmark_have_timerfd])
+
+  AS_IF([test "x$micro_benchmark_have_timerfd" != xno],
+   [AC_MSG_CHECKING([if struct timespec is available])
+    AC_MSG_RESULT([$micro_benchmark_have_timespec])
+    AS_IF([test "x$micro_benchmark_have_timespec" != xyes],
+     [AS_IF([test "x$micro_benchmark_have_timerfd" != xcheck],
+       [AC_MSG_ERROR([struct timespec is needed for timerfd])],
+       [micro_benchmark_have_timerfd=no])
+     ])
+   ])
 
   AS_IF([test "x$micro_benchmark_have_timerfd" != xno],
    [AC_CHECK_HEADERS([sys/timerfd.h], [],
@@ -574,6 +693,7 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_CLOCKS],
   MICRO_BENCHMARK_CHECK_GETTIMEOFDAY
   MICRO_BENCHMARK_CHECK_CLOCK_T
   MICRO_BENCHMARK_CHECK_TIME_T
+  MICRO_BENCHMARK_CHECK_ITIMER
   MICRO_BENCHMARK_CHECK_TIMER_T
   MICRO_BENCHMARK_CHECK_TIMERFD
  ])

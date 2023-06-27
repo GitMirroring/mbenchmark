@@ -47,6 +47,10 @@ if HAVE_TIMER_T
 MB_TESTS += %D%/timer-t
 endif
 
+if HAVE_ITIMER
+MB_TESTS += %D%/itimer
+endif
+
 if HAVE_TIMERFD
 MB_TESTS += %D%/timerfd
 endif
@@ -92,6 +96,10 @@ check_PROGRAMS += \
 %C%_iterations_SOURCES = %D%/iterations.c
 %C%_iterations_CFLAGS = $(AM_CFLAGS)
 %C%_iterations_LDADD = $(MB_LIB_NAME)
+
+%C%_itimer_SOURCES = %D%/itimer.c
+%C%_itimer_CFLAGS = $(AM_CFLAGS)
+%C%_itimer_LDADD = $(MB_LIB_NAME)
 
 %C%_print_helper_SOURCES = %D%/print-helper.c
 %C%_print_helper_CFLAGS = $(AM_CFLAGS)

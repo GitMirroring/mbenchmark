@@ -491,6 +491,14 @@ Timer adapter from a provided chronometer (@pxref{Timer Provider
 Reference}.)
 
 @item
+@dfn{itimer}:
+
+@cindex timer @subentry @code{itimer}
+@cindex @code{setitimer}
+Timer based on the @code{setitimer} API.  This timer only supports
+@strong{one timer per type}.
+
+@item
 @dfn{timer-t}:
 
 @cindex timer @subentry @code{timer_t}
@@ -502,8 +510,8 @@ Timer based on the @code{timer_t} API.
 
 @cindex timer @subentry @code{timerfd}
 @cindex @code{timerfd_create ()}
-Timer based on the @code{timerfd} API, currently only implemented by
-Linux kernel.
+Timer based on the @code{timerfd} API, currently only supported on GNU
+systems based on Linux kernel.
 @end itemize
 
 @c ----------------------------------------------------------------
@@ -1035,6 +1043,15 @@ Enable or disable @code{gettimeofday} chronometer implementation
 (@pxref{Predefined Chronometers}.)  If this parameter is not provided,
 this chronometer will be compiled if @code{gettimeofday} is
 available.
+
+@item
+@code{--enable-itimer}
+@item
+@code{--disable-itimer}
+
+Enable or disable @code{itimer} timer implementation
+(@pxref{Predefined Timers}.)  If this parameter is not provided, this
+timer will be compiled if @code{setitimer} is available.
 
 @item
 @code{--enable-timer-t}

@@ -25,7 +25,7 @@ Please send MicroBenchmark bug reports to <bug-mbenchmark@nongnu.org>.
      - [X] Console Output
      - [X] Lisp Output
      - [X] Recutils Output
-   - [-] Test Suite [68%]
+   - [-] Test Suite [70%]
      - [X] Allocations
      - [X] Suite functionality
      - [X] Size Constraints
@@ -36,6 +36,7 @@ Please send MicroBenchmark bug reports to <bug-mbenchmark@nongnu.org>.
      - [X] time_t
      - [X] timer_t
      - [X] timerfd
+     - [X] itimer
      - [X] Chronometer Adapter
      - [-] Console Output
      - [-] Lisp Output
