@@ -46,30 +46,24 @@ static volatile sig_atomic_t real_expired;
 static void
 handle_sigalarm (int sig)
 {
-  if (sig == SIGALRM)
-    real_expired = true;
-  else
-    abort ();
+  assert (sig == SIGALRM);
+  real_expired = true;
 }
 
 static volatile sig_atomic_t virtual_expired;
 static void
 handle_sigvtalarm (int sig)
 {
-  if (sig == SIGVTALRM)
-    virtual_expired = true;
-  else
-    abort ();
+  assert (sig == SIGVTALRM);
+  virtual_expired = true;
 }
 
 static volatile sig_atomic_t prof_expired;
 static void
 handle_sigprof (int sig)
 {
-  if (sig == SIGPROF)
-    prof_expired = true;
-  else
-    abort ();
+  assert (sig == SIGPROF);
+  prof_expired = true;
 }
 
 typedef micro_benchmark_timer_data timer_data;
@@ -172,11 +166,11 @@ mb_timer_start (data *d, micro_benchmark_clock_time time)
   assert (old_sig == SIG_DFL || old_sig == SIG_IGN || old_sig == d->handler);
   int res = setitimer (d->timer, &d->left, &old);
   MB_HANDLE_ERROR (res == -1, "Error arming timer");
-  MB_HANDLE_ERROR(old.it_value.tv_sec != 0
-                  || old.it_value.tv_usec != 0
-                  || old.it_interval.tv_sec != 0
-                  || old.it_interval.tv_usec != 0,
-                  "Multiple timers are not allowed by itimer");
+  MB_HANDLE_ERROR (old.it_value.tv_sec != 0
+                   || old.it_value.tv_usec != 0
+                   || old.it_interval.tv_sec != 0
+                   || old.it_interval.tv_usec != 0,
+                   "Multiple timers are not allowed by itimer");
 }
 
 static void
@@ -221,11 +215,11 @@ mb_timer_restart (data *d)
   struct itimerval old;
   int res = setitimer (d->timer, &d->left, &old);
   MB_HANDLE_ERROR (res == -1, "Error arming timer");
-  MB_HANDLE_ERROR(old.it_value.tv_sec != 0
-                  || old.it_value.tv_usec != 0
-                  || old.it_interval.tv_sec != 0
-                  || old.it_interval.tv_usec != 0,
-                  "Multiple timers of the same clock are not allowed by itimer");
+  MB_HANDLE_ERROR (old.it_value.tv_sec != 0
+                   || old.it_value.tv_usec != 0
+                   || old.it_interval.tv_sec != 0
+                   || old.it_interval.tv_usec != 0,
+                   "Multiple timers of the same clock are not allowed by itimer");
 }
 
 static bool
@@ -249,7 +243,7 @@ mb_timer_is_running (data *d)
             (int) curr.it_interval.tv_sec, (int) curr.it_interval.tv_usec);
   if (!d->running)
     micro_benchmark_timeval_add_ (&curr.it_value, &curr.it_value,
-                                   &d->left.it_value);
+                                  &d->left.it_value);
   return curr.it_value.tv_sec != 0 || curr.it_value.tv_usec != 0;
 }
 

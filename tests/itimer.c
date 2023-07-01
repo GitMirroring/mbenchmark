@@ -110,8 +110,7 @@ test_signal (micro_benchmark_clock_type type)
   static const struct itimerval zero;
   setitimer_expected = mbclock_to_itimer (type);
   getitimer_expected = mbclock_to_itimer (type);
-  micro_benchmark_timer_provider prov =
-     MICRO_BENCHMARK_TIMER_PROVIDER_ITIMER;
+  micro_benchmark_timer_provider prov = MICRO_BENCHMARK_TIMER_PROVIDER_ITIMER;
 
   signal_called = false;
   getitimer_called = false;
@@ -171,8 +170,7 @@ test_clock (micro_benchmark_clock_type type)
   static const struct itimerval zero;
   setitimer_expected = mbclock_to_itimer (type);
   getitimer_expected = mbclock_to_itimer (type);
-  micro_benchmark_timer_provider prov =
-     MICRO_BENCHMARK_TIMER_PROVIDER_ITIMER;
+  micro_benchmark_timer_provider prov = MICRO_BENCHMARK_TIMER_PROVIDER_ITIMER;
 
   signal_called = false;
   getitimer_called = false;

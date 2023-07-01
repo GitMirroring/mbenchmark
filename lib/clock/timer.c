@@ -42,29 +42,27 @@
 #include <assert.h>
 #include <stddef.h>
 
+#ifndef MICRO_BENCHMARK_DEFAULT_TIMER_TYPE
+#define MICRO_BENCHMARK_DEFAULT_TIMER_TYPE MICRO_BENCHMARK_CLOCK_MONOTONIC
+#endif
+
 #ifdef HAVE_TIMER_T
 #ifndef MICRO_BENCHMARK_DEFAULT_TIMER_TMPL
 #define MICRO_BENCHMARK_DEFAULT_TIMER_TMPL mbtimer_timer_t_tmpl_
-#endif
-#ifndef MICRO_BENCHMARK_DEFAULT_TIMER_TYPE
-#define MICRO_BENCHMARK_DEFAULT_TIMER_TYPE MICRO_BENCHMARK_CLOCK_MONOTONIC
+#define MICRO_BENCHMARK_DEFAULT_TIMER_FUN micro_benchmark_timer_timer_t_ ()
 #endif
 #endif
 
 #ifdef HAVE_TIMERFD
 #ifndef MICRO_BENCHMARK_DEFAULT_TIMER_TMPL
 #define MICRO_BENCHMARK_DEFAULT_TIMER_TMPL mbtimer_timerfd_tmpl_
-#endif
-#ifndef MICRO_BENCHMARK_DEFAULT_TIMER_TYPE
-#define MICRO_BENCHMARK_DEFAULT_TIMER_TYPE MICRO_BENCHMARK_CLOCK_MONOTONIC
+#define MICRO_BENCHMARK_DEFAULT_TIMER_FUN micro_benchmark_timer_timerfd_ ()
 #endif
 #endif
 
 #ifndef MICRO_BENCHMARK_DEFAULT_TIMER_TMPL
 #define MICRO_BENCHMARK_DEFAULT_TIMER_TMPL mbtimer_chrono_adapter_tmpl_
-#endif
-#ifndef MICRO_BENCHMARK_DEFAULT_TIMER_TYPE
-#define MICRO_BENCHMARK_DEFAULT_TIMER_TYPE MICRO_BENCHMARK_CLOCK_MONOTONIC
+#define MICRO_BENCHMARK_DEFAULT_TIMER_FUN micro_benchmark_timer_chrono_adapter_ ()
 #endif
 
 #define MICRO_BENCHMARK_SUBMODULE "provider"
@@ -81,7 +79,7 @@ micro_benchmark_timer_set_default (micro_benchmark_timer c)
   if (c)
     default_timer = c;
   else
-    default_timer = &MICRO_BENCHMARK_DEFAULT_TIMER_TMPL;
+    default_timer = MICRO_BENCHMARK_DEFAULT_TIMER_FUN;
 }
 
 micro_benchmark_timer
@@ -153,7 +151,7 @@ timer_template (micro_benchmark_timer_provider prov)
 
 #ifdef HAVE_TIMER_T
     case MICRO_BENCHMARK_TIMER_PROVIDER_TIMER_T:
-      return micro_benchmark_timer_t_timer_ ();
+      return micro_benchmark_timer_timer_t_ ();
 #endif
 
 #ifdef HAVE_TIMERFD

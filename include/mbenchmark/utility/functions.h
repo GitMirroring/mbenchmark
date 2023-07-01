@@ -59,7 +59,7 @@ void micro_benchmark_cleanup (void);
  * Call the provided handler when a postcondition cannot be met.  The
  * provided function must not return.
  */
-void micro_benchmark_set_error_handler (void (*) (void));
+void micro_benchmark_set_error_handler (void (*)(void));
 
 /**
  * \brief Main function.

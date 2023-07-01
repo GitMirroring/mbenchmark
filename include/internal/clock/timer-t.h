@@ -31,7 +31,7 @@ MICRO_BENCHMARK_BEGIN_DECLS
 extern const micro_benchmark_timer_definition mbtimer_timer_t_tmpl_;
 
 MICRO_BENCHMARK_INLINE micro_benchmark_timer
-micro_benchmark_timer_t_timer_ (void)
+micro_benchmark_timer_timer_t_ (void)
 {
   return &mbtimer_timer_t_tmpl_;
 }
