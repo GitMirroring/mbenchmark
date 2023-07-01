@@ -90,7 +90,7 @@ write_header (FILE *out, const micro_benchmark_output_values *v,
   fprintf (out, SEPARATOR_EQ_72);
   fprintf (out, "%*s", test_name_size, _("Test Name"));
   if (v->total_iterations)
-    fprintf (out, "\t%-*s", field_min_size, _("Iter.Total"));
+    fprintf (out, "\t%-*s", field_min_size, _("Total It."));
 
   if (v->iterations)
     fprintf (out, "\t%-*s", field_min_size, _("Iterations"));
@@ -123,11 +123,22 @@ write_header (FILE *out, const micro_benchmark_output_values *v,
   fprintf (out, SEPARATOR_EQ_72);
 }
 
+static int
+get_precision (double value)
+{
+  if (value > 99.9)
+    return 0;
+  else if (value > 9.99)
+    return 1;
+  else if (value > 0.999)
+    return 2;
+  return 3;
+}
+
 static void
 print_time_value (FILE *out, micro_benchmark_stats_value v,
                   micro_benchmark_output_stat stat)
 {
-  static const int precision = 4;
   const char *units = micro_benchmark_time_units_to_string_ (v.unit);
   const char *unitssqrd = micro_benchmark_time_units_sqrd_to_string_ (v.unit);
 
@@ -138,36 +149,39 @@ print_time_value (FILE *out, micro_benchmark_stats_value v,
       assert (0);
 
     case MICRO_BENCHMARK_STAT_ALL:
-      fprintf (out, _("%.*f%s/%.*f%s/%.*f%s"), precision / 4, v.mean, units,
-               precision / 4, v.variance, unitssqrd,
-               precision / 4, v.std_deviation, units);
+      fprintf (out, _("%.*f%s/%.*f%s/%.*f%s"), get_precision (v.mean), v.mean,
+               units, get_precision (v.variance), v.variance, unitssqrd,
+               get_precision (v.std_deviation), v.std_deviation, units);
       break;
 
     case MICRO_BENCHMARK_STAT_BASIC:
-      fprintf (out, _("%.*f%s/%.*f%s"), precision / 4, v.mean, units,
-               precision / 4, v.std_deviation, units);
+      fprintf (out, _("%.*f%s/%.*f%s"), get_precision (v.mean), v.mean, units,
+               get_precision (v.std_deviation), v.std_deviation, units);
       break;
 
     case MICRO_BENCHMARK_STAT_MEAN | MICRO_BENCHMARK_STAT_VARIANCE:
-      fprintf (out, _("%.*f%s/%.*f%s"), precision / 4, v.mean, units,
-               precision / 4, v.variance, unitssqrd);
+      fprintf (out, _("%.*f%s/%.*f%s"), get_precision (v.mean), v.mean, units,
+               get_precision (v.variance), v.variance, unitssqrd);
       break;
 
     case MICRO_BENCHMARK_STAT_VARIANCE | MICRO_BENCHMARK_STAT_STD_DEVIATION:
-      fprintf (out, _("%.*f%s/%.*f%s"), precision / 4, v.variance, unitssqrd,
-               precision / 4, v.std_deviation, units);
+      fprintf (out, _("%.*f%s/%.*f%s"), get_precision (v.variance),
+               v.variance, unitssqrd, get_precision (v.std_deviation),
+               v.std_deviation, units);
       break;
 
     case MICRO_BENCHMARK_STAT_STD_DEVIATION:
-      fprintf (out, _("%.*f%s"), precision, v.std_deviation, units);
+      fprintf (out, _("%.*f%s"), get_precision (v.std_deviation),
+               v.std_deviation, units);
       break;
 
     case MICRO_BENCHMARK_STAT_VARIANCE:
-      fprintf (out, _("%.*f%s"), precision, v.variance, unitssqrd);
+      fprintf (out, _("%.*f%s"), get_precision (v.variance), v.variance,
+               unitssqrd);
       break;
 
     case MICRO_BENCHMARK_STAT_MEAN:
-      fprintf (out, _("%.*f%s"), precision, v.mean, units);
+      fprintf (out, _("%.*f%s"), get_precision (v.mean), v.mean, units);
       break;
     }
 }
@@ -176,8 +190,7 @@ static void
 print_iteration_value (FILE *out, micro_benchmark_stats_value v,
                        micro_benchmark_output_stat stat)
 {
-  static const int precision = 4;
-  assert (v.unit == MICRO_BENCHMARK_STATS_ITERATIONS);
+  const char *units = micro_benchmark_iteration_units_to_string_ (v.unit);
 
   fprintf (out, "\t");
   switch ((int) stat)
@@ -186,34 +199,39 @@ print_iteration_value (FILE *out, micro_benchmark_stats_value v,
       assert (0);
 
     case MICRO_BENCHMARK_STAT_ALL:
-      fprintf (out, _("%.*f/%.*f/%.*f"), precision, v.mean,
-               precision, v.variance, precision, v.std_deviation);
+      fprintf (out, _("%.*f%s/%.*f%s/%.*f%s"), get_precision (v.mean), v.mean,
+               units, get_precision (v.variance), v.variance, units,
+               get_precision (v.std_deviation), v.std_deviation, units);
       break;
 
     case MICRO_BENCHMARK_STAT_BASIC:
-      fprintf (out, _("%.*f/%.*f"), precision, v.mean, precision,
-               v.std_deviation);
+      fprintf (out, _("%.*f%s/%.*f%s"), get_precision (v.mean), v.mean, units,
+               get_precision (v.std_deviation), v.std_deviation, units);
       break;
 
     case MICRO_BENCHMARK_STAT_MEAN | MICRO_BENCHMARK_STAT_VARIANCE:
-      fprintf (out, _("%.*f/%.*f"), precision, v.mean, precision, v.variance);
+      fprintf (out, _("%.*f%s/%.*f%s"), get_precision (v.mean), v.mean, units,
+               get_precision (v.variance), v.variance, units);
       break;
 
     case MICRO_BENCHMARK_STAT_VARIANCE | MICRO_BENCHMARK_STAT_STD_DEVIATION:
-      fprintf (out, _("%.*f/%.*f"), precision, v.variance,
-               precision, v.std_deviation);
+      fprintf (out, _("%.*f%s/%.*f%s"), get_precision (v.variance),
+               v.variance, units, get_precision (v.std_deviation),
+               v.std_deviation, units);
       break;
 
     case MICRO_BENCHMARK_STAT_STD_DEVIATION:
-      fprintf (out, _("%.*f"), precision, v.std_deviation);
+      fprintf (out, _("%.*f%s"), get_precision (v.std_deviation),
+               v.std_deviation, units);
       break;
 
     case MICRO_BENCHMARK_STAT_VARIANCE:
-      fprintf (out, _("%.*f"), precision, v.variance);
+      fprintf (out, _("%.*f%s"), get_precision (v.variance), v.variance,
+               units);
       break;
 
     case MICRO_BENCHMARK_STAT_MEAN:
-      fprintf (out, _("%.*f"), precision, v.mean);
+      fprintf (out, _("%.*f%s"), get_precision (v.mean), v.mean, units);
       break;
     }
 }
@@ -293,7 +311,7 @@ write_execution_report (micro_benchmark_exec_report report, FILE *out,
           fprintf (out, "}");
         }
       else
-        fprintf (out, "\t∅");
+        fprintf (out, "\t%s", _("∅"));
     }
 
   fprintf (out, "\n");

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mbenchmark 0.0\n"
 "Report-Msgid-Bugs-To: bug-mbenchmark@nongnu.org\n"
-"POT-Creation-Date: 2023-06-27 22:22+0200\n"
+"POT-Creation-Date: 2023-07-01 15:15+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -50,7 +50,7 @@ msgid ""
 "chronometer\n"
 msgstr ""
 
-#: lib/clock/chrono-provider.c:96 lib/clock/timer.c:124
+#: lib/clock/chrono-provider.c:96 lib/clock/timer.c:122
 #, c-format
 msgid "The selected implementation %d is not available, using default timer\n"
 msgstr ""
@@ -101,25 +101,25 @@ msgstr ""
 msgid "gettimeofday only implements realtime but %d was provided\n"
 msgstr ""
 
-#: lib/clock/timer.c:99
+#: lib/clock/timer.c:97
 msgid "The itimer implementation is not available, using default timer\n"
 msgstr ""
 
-#: lib/clock/timer.c:104
+#: lib/clock/timer.c:102
 msgid "The timer_t implementation is not available, using default timer\n"
 msgstr ""
 
-#: lib/clock/timer.c:109
+#: lib/clock/timer.c:107
 msgid "The timerfd implementation is not available, using default timer\n"
 msgstr ""
 
-#: lib/clock/timer.c:114
+#: lib/clock/timer.c:112
 msgid ""
 "Expected user provided chronometer but it was not provided. Using default "
 "timer.\n"
 msgstr ""
 
-#: lib/clock/timer.c:119
+#: lib/clock/timer.c:117
 msgid ""
 "Expected user provided timer but it was not provided. Using default timer.\n"
 msgstr ""
@@ -214,6 +214,10 @@ msgstr ""
 msgid "Invalid iteration unit %d.\n"
 msgstr ""
 
+#: lib/output/common.c:43 lib/output/common.c:59 lib/output/common.c:83
+msgid "*"
+msgstr ""
+
 #: lib/output/common.c:56 lib/output/common.c:80
 #, c-format
 msgid "Invalid time unit %d.\n"
@@ -223,7 +227,7 @@ msgstr ""
 msgid "'"
 msgstr ""
 
-#: lib/output/common.c:64 lib/output/console.c:280 lib/output/lisp.c:107
+#: lib/output/common.c:64 lib/output/console.c:298 lib/output/lisp.c:107
 msgid "s"
 msgstr ""
 
@@ -301,10 +305,10 @@ msgid "Test Name"
 msgstr ""
 
 #: lib/output/console.c:93
-msgid "Iter.Total"
+msgid "Total It."
 msgstr ""
 
-#: lib/output/console.c:96
+#: lib/output/console.c:96 lib/output/text.c:94
 msgid "Iterations"
 msgstr ""
 
@@ -316,7 +320,7 @@ msgstr ""
 msgid "Samp.Total"
 msgstr ""
 
-#: lib/output/console.c:106
+#: lib/output/console.c:106 lib/output/text.c:100
 msgid "Samples"
 msgstr ""
 
@@ -336,52 +340,43 @@ msgstr ""
 msgid "Sizes"
 msgstr ""
 
-#: lib/output/console.c:141
+#: lib/output/console.c:152 lib/output/console.c:202
 #, c-format
 msgid "%.*f%s/%.*f%s/%.*f%s"
 msgstr ""
 
-#: lib/output/console.c:147 lib/output/console.c:152 lib/output/console.c:157
+#: lib/output/console.c:158 lib/output/console.c:163 lib/output/console.c:168
+#: lib/output/console.c:208 lib/output/console.c:213 lib/output/console.c:218
 #, c-format
 msgid "%.*f%s/%.*f%s"
 msgstr ""
 
-#: lib/output/console.c:162 lib/output/console.c:166 lib/output/console.c:170
+#: lib/output/console.c:174 lib/output/console.c:179 lib/output/console.c:184
+#: lib/output/console.c:224 lib/output/console.c:229 lib/output/console.c:234
 #, c-format
 msgid "%.*f%s"
 msgstr ""
 
-#: lib/output/console.c:189
-#, c-format
-msgid "%.*f/%.*f/%.*f"
+#: lib/output/console.c:314
+msgid "∅"
 msgstr ""
 
-#: lib/output/console.c:194 lib/output/console.c:199 lib/output/console.c:203
-#, c-format
-msgid "%.*f/%.*f"
-msgstr ""
-
-#: lib/output/console.c:208 lib/output/console.c:212 lib/output/console.c:216
-#, c-format
-msgid "%.*f"
-msgstr ""
-
-#: lib/output/console.c:312
+#: lib/output/console.c:330
 #, c-format
 msgid "%s: Extra data"
 msgstr ""
 
-#: lib/output/console.c:319
+#: lib/output/console.c:337
 #, c-format
 msgid "Start of %s\n"
 msgstr ""
 
-#: lib/output/console.c:321
+#: lib/output/console.c:339
 #, c-format
 msgid "%s=\"%s\"\n"
 msgstr ""
 
-#: lib/output/console.c:323
+#: lib/output/console.c:341
 #, c-format
 msgid "End of %s\n"
 msgstr ""
@@ -410,7 +405,7 @@ msgstr ""
 msgid "total-iterations"
 msgstr ""
 
-#: lib/output/lisp.c:119 lib/output/text.c:149 lib/output/text.c:153
+#: lib/output/lisp.c:119 lib/output/text.c:151 lib/output/text.c:154
 #: lib/output/text.c:157
 msgid "iterations"
 msgstr ""
@@ -476,125 +471,79 @@ msgid "number-of-tests"
 msgstr ""
 
 #: lib/output/text.c:48
-#, c-format
-msgid "Suite: %s\n"
+msgid "Suite"
 msgstr ""
 
 #: lib/output/text.c:49
-#, c-format
-msgid "Test: %s\n"
+msgid "Test"
 msgstr ""
 
 #: lib/output/text.c:50
-#, c-format
-msgid "Test-Case: %s\n"
+msgid "Test-Case"
 msgstr ""
 
-#: lib/output/text.c:60
-#, c-format
-msgid "Test-Dimensions: ("
-msgstr ""
-
-#: lib/output/text.c:64
-#, c-format
-msgid ")\n"
-msgstr ""
-
-#: lib/output/text.c:67
-#, c-format
-msgid "Test-Dimensions: ()\n"
+#: lib/output/text.c:60 lib/output/text.c:67
+msgid "Test-Dimensions"
 msgstr ""
 
 #: lib/output/text.c:75
-#, c-format
-msgid "Total-Time: %d.%09d seconds\n"
+msgid "Total-Time"
 msgstr ""
 
 #: lib/output/text.c:82
-#, c-format
-msgid "Total-Iterations: %zu\n"
+msgid "Total-Iterations"
 msgstr ""
 
 #: lib/output/text.c:88
-#, c-format
-msgid "Total-Samples: %zu\n"
-msgstr ""
-
-#: lib/output/text.c:94
-#, c-format
-msgid "Iterations: %zu\n"
-msgstr ""
-
-#: lib/output/text.c:100
-#, c-format
-msgid "Samples: %zu\n"
+msgid "Total-Samples"
 msgstr ""
 
 #: lib/output/text.c:112
-#, c-format
-msgid "Iteration-Time: %f %s\n"
+msgid "Iteration-Time"
 msgstr ""
 
 #: lib/output/text.c:115
-#, c-format
-msgid "Iteration-Time-Dev: %f %s\n"
+msgid "Iteration-Time-Dev"
 msgstr ""
 
 #: lib/output/text.c:119
-#, c-format
-msgid "Iteration-Time-Var: %f %s\n"
+msgid "Iteration-Time-Var"
 msgstr ""
 
 #: lib/output/text.c:133
-#, c-format
-msgid "Sample-Time: %f %s\n"
+msgid "Sample-Time"
 msgstr ""
 
 #: lib/output/text.c:136
-#, c-format
-msgid "Sample-Time-Dev: %f %s\n"
+msgid "Sample-Time-Dev"
 msgstr ""
 
-#: lib/output/text.c:139
-#, c-format
-msgid "Sample-Time-Var: %f %s\n"
+#: lib/output/text.c:140
+msgid "Sample-Time-Var"
 msgstr ""
 
-#: lib/output/text.c:148
-#, c-format
-msgid "Iterations-Sample: %f %s\n"
+#: lib/output/text.c:150
+msgid "Iterations-Sample"
 msgstr ""
 
-#: lib/output/text.c:152
-#, c-format
-msgid "Iterations-Sample-Def: %f %s\n"
+#: lib/output/text.c:153
+msgid "Iterations-Sample-Dev"
 msgstr ""
 
 #: lib/output/text.c:156
-#, c-format
-msgid "Iterations-Sample-Var: %f %s\n"
+msgid "Iterations-Sample-Var"
 msgstr ""
 
-#: lib/output/text.c:169
-#, c-format
-msgid "Meter[%zu]: %s\n"
+#: lib/output/text.c:169 lib/output/text.c:171
+msgid "Meter"
 msgstr ""
 
-#: lib/output/text.c:171
-#, c-format
-msgid "Meter[%zu][%s]: %s\n"
+#: lib/output/text.c:205
+msgid "Suite Name"
 msgstr ""
 
-#: lib/output/text.c:204
-#, c-format
-msgid "# Suite Name: %s\n"
-msgstr ""
-
-#: lib/output/text.c:206
-#, c-format
-msgid ""
-"# Number of tests: %zu\n"
-"\n"
+#: lib/output/text.c:207
+msgid "Number of tests"
 msgstr ""
 
 #: lib/stats/basic.c:170
@@ -637,8 +586,12 @@ msgstr ""
 msgid "Error formatting name"
 msgstr ""
 
-#: src/report/io.c:144
+#: src/report/io.c:145
 msgid "Unknown output type, using lisp format\n"
+msgstr ""
+
+#: src/report/io.c:161
+msgid "Error writing report"
 msgstr ""
 
 #: src/state.c:167

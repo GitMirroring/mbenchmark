@@ -45,9 +45,9 @@ write_execution_report (const char *suite_name, const char *test_name,
                         const micro_benchmark_output_values *values)
 {
   const char *full_name = micro_benchmark_exec_report_get_name (report);
-  fprintf (out, _("Suite: %s\n"), suite_name);
-  fprintf (out, _("Test: %s\n"), test_name);
-  fprintf (out, _("Test-Case: %s\n"), full_name);
+  fprintf (out, "%s: %s\n", _("Suite"), suite_name);
+  fprintf (out, "%s: %s\n", _("Test"), test_name);
+  fprintf (out, "%s: %s\n", _("Test-Case"), full_name);
 
   if (values->size_constraints)
     {
@@ -57,14 +57,14 @@ write_execution_report (const char *suite_name, const char *test_name,
       if (dimensions > 0)
         {
           /* TODO: I18n.  */
-          fprintf (out, _("Test-Dimensions: ("));
+          fprintf (out, "%s: (", _("Test-Dimensions"));
           fprintf (out, "%zu", sizes[0]);
           for (size_t d = 1; d < dimensions; ++d)
             fprintf (out, ", %zu", sizes[d]);
-          fprintf (out, _(")\n"));
+          fprintf (out, ")\n");
         }
       else
-        fprintf (out, _("Test-Dimensions: ()\n"));
+        fprintf (out, "%s: ()\n", _("Test-Dimensions"));
     }
 
   if (values->total_time)
@@ -72,32 +72,32 @@ write_execution_report (const char *suite_name, const char *test_name,
       micro_benchmark_clock_time elapsed =
         micro_benchmark_exec_report_total_time (report);
       /*  TODO: Extract time printing to its module  */
-      fprintf (out, _("Total-Time: %d.%09d seconds\n"),
+      fprintf (out, "%s: %d.%09d seconds\n", _("Total-Time"),
                (int) elapsed.seconds, (int) elapsed.nanoseconds);
     }
 
   if (values->total_iterations)
     {
       size_t it = micro_benchmark_exec_report_total_iterations (report);
-      fprintf (out, _("Total-Iterations: %zu\n"), it);
+      fprintf (out, "%s: %zu\n", _("Total-Iterations"), it);
     }
 
   if (values->total_samples)
     {
       size_t total = micro_benchmark_exec_report_total_samples (report);
-      fprintf (out, _("Total-Samples: %zu\n"), total);
+      fprintf (out, "%s: %zu\n", _("Total-Samples"), total);
     }
 
   if (values->iterations)
     {
       size_t it = micro_benchmark_exec_report_get_iterations (report);
-      fprintf (out, _("Iterations: %zu\n"), it);
+      fprintf (out, "%s: %zu\n", _("Iterations"), it);
     }
 
   if (values->samples)
     {
       size_t samples = micro_benchmark_exec_report_used_samples (report);
-      fprintf (out, _("Samples: %zu\n"), samples);
+      fprintf (out, "%s: %zu\n", _("Samples"), samples);
     }
 
   if (values->iteration_time)
@@ -109,14 +109,14 @@ write_execution_report (const char *suite_name, const char *test_name,
         micro_benchmark_time_units_sqrd_to_string_ (v.unit);
 
       if (MICRO_BENCHMARK_STAT_MEAN & values->iteration_time)
-        fprintf (out, _("Iteration-Time: %f %s\n"), v.mean, units);
+        fprintf (out, "%s: %f %s\n", _("Iteration-Time"), v.mean, units);
 
       if (MICRO_BENCHMARK_STAT_STD_DEVIATION & values->iteration_time)
-        fprintf (out, _("Iteration-Time-Dev: %f %s\n"), v.std_deviation,
+        fprintf (out, "%s: %f %s\n", _("Iteration-Time-Dev"), v.std_deviation,
                  units);
 
       if (MICRO_BENCHMARK_STAT_VARIANCE & values->iteration_time)
-        fprintf (out, _("Iteration-Time-Var: %f %s\n"), v.variance,
+        fprintf (out, "%s: %f %s\n", _("Iteration-Time-Var"), v.variance,
                  unitssqrd);
 
     }
@@ -130,13 +130,15 @@ write_execution_report (const char *suite_name, const char *test_name,
         micro_benchmark_time_units_sqrd_to_string_ (v.unit);
 
       if (MICRO_BENCHMARK_STAT_MEAN & values->sample_time)
-        fprintf (out, _("Sample-Time: %f %s\n"), v.mean, units);
+        fprintf (out, "%s: %f %s\n", _("Sample-Time"), v.mean, units);
 
       if (MICRO_BENCHMARK_STAT_STD_DEVIATION & values->sample_time)
-        fprintf (out, _("Sample-Time-Dev: %f %s\n"), v.std_deviation, units);
+        fprintf (out, "%s: %f %s\n", _("Sample-Time-Dev"), v.std_deviation,
+                 units);
 
       if (MICRO_BENCHMARK_STAT_VARIANCE & values->sample_time)
-        fprintf (out, _("Sample-Time-Var: %f %s\n"), v.variance, unitssqrd);
+        fprintf (out, "%s: %f %s\n", _("Sample-Time-Var"), v.variance,
+                 unitssqrd);
     }
 
   if (values->sample_iterations)
@@ -145,15 +147,13 @@ write_execution_report (const char *suite_name, const char *test_name,
         micro_benchmark_exec_report_sample_iterations (report);
 
       if (MICRO_BENCHMARK_STAT_MEAN & values->sample_iterations)
-        fprintf (out, _("Iterations-Sample: %f %s\n"), v.mean,
+        fprintf (out, "%s: %f %s\n", _("Iterations-Sample"), v.mean,
                  _("iterations"));
-
       if (MICRO_BENCHMARK_STAT_STD_DEVIATION & values->sample_iterations)
-        fprintf (out, _("Iterations-Sample-Def: %f %s\n"), v.std_deviation,
-                 _("iterations"));
-
+        fprintf (out, "%s: %f %s\n", _("Iterations-Sample-Dev"),
+                 v.std_deviation, _("iterations"));
       if (MICRO_BENCHMARK_STAT_VARIANCE & values->sample_iterations)
-        fprintf (out, _("Iterations-Sample-Var: %f %s\n"), v.variance,
+        fprintf (out, "%s: %f %s\n", _("Iterations-Sample-Var"), v.variance,
                  _("iterations"));
     }
 
@@ -166,9 +166,9 @@ write_execution_report (const char *suite_name, const char *test_name,
           micro_benchmark_report_extra_data extra =
             micro_benchmark_exec_report_get_extra_data (report, i);
           if (extra.name)
-            fprintf (out, _("Meter[%zu]: %s\n"), i, extra.name);
+            fprintf (out, "%s[%zu]: %s\n", _("Meter"), i, extra.name);
           for (size_t j = 0; j < extra.size; ++j)
-            fprintf (out, _("Meter[%zu][%s]: %s\n"), i, extra.keys[j],
+            fprintf (out, "%s[%zu][%s]: %s\n", _("Meter"), i, extra.keys[j],
                      extra.values[j]);
         }
     }
@@ -191,8 +191,7 @@ write_test_report (const char *suite_name, micro_benchmark_test_report test,
 }
 
 void
-micro_benchmark_report_write_text_ (micro_benchmark_report report,
-                                    FILE *out,
+micro_benchmark_report_write_text_ (micro_benchmark_report report, FILE *out,
                                     const micro_benchmark_output_values *v)
 {
   MB_TRACE ("Writing text report %p.\n", report);
@@ -201,9 +200,9 @@ micro_benchmark_report_write_text_ (micro_benchmark_report report,
   assert (v);
   const size_t start = v->self_test ? 0 : 1;
   const char *suite_name = micro_benchmark_report_get_name (report);
-  fprintf (out, _("# Suite Name: %s\n"), suite_name);
+  fprintf (out, "# %s: %s\n", _("Suite Name"), suite_name);
   size_t n_tests = micro_benchmark_report_get_number_of_tests (report);
-  fprintf (out, _("# Number of tests: %zu\n\n"), n_tests);
+  fprintf (out, "# %s: %zu\n\n", _("Number of tests"), n_tests);
   for (size_t i = start; i < n_tests; ++i)
     {
       micro_benchmark_test_report r =

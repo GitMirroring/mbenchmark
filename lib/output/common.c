@@ -40,7 +40,7 @@ micro_benchmark_iteration_units_to_string_ (micro_benchmark_stats_unit unit)
       MB_WARN ("Invalid iteration unit %d.\n", (int) unit);
       /*  Fallthrough  */
     case MICRO_BENCHMARK_STATS_UNIT_NONE:
-      return "";
+      return _("*");
 
     case MICRO_BENCHMARK_STATS_ITERATIONS:
       return "";
@@ -56,7 +56,7 @@ micro_benchmark_time_units_to_string_ (micro_benchmark_stats_unit unit)
       MB_WARN ("Invalid time unit %d.\n", (int) unit);
       /*  Fallthrough  */
     case MICRO_BENCHMARK_STATS_UNIT_NONE:
-      return "";
+      return _("*");
 
     case MICRO_BENCHMARK_STATS_TIME_MIN:
       return _("'");
@@ -80,7 +80,7 @@ micro_benchmark_time_units_sqrd_to_string_ (micro_benchmark_stats_unit unit)
       MB_WARN ("Invalid time unit %d.\n", (int) unit);
       /*  Fallthrough  */
     case MICRO_BENCHMARK_STATS_UNIT_NONE:
-      return "";
+      return _("*");
 
     case MICRO_BENCHMARK_STATS_TIME_MIN:
       return _("'²");
