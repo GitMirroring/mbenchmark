@@ -45,7 +45,7 @@ Please send MicroBenchmark bug reports to <bug-mbenchmark@nongnu.org>.
      - [ ] Custom Statistics
    - [X] Code Coverage Generation
 
-** TODO C++ Library [100%]
+** TODO C++ Library [85%]
    - [X] Suite
    - [X] Test Case
      - [X] Auto Test Case
@@ -56,6 +56,7 @@ Please send MicroBenchmark bug reports to <bug-mbenchmark@nongnu.org>.
      - [X] Exec Report Range
    - [X] Output Control
    - [X] Code Coverage Generation
+   - [ ] Merge register_class into register_test
 
 ** TODO Guile Library [77%]
    - [X] Suite

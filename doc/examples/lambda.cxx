@@ -33,7 +33,7 @@ namespace
 {
   using micro_benchmark::with_constraints;
   auto constraints =
-    [v1 = 10, v2 = 15, it = 10] (micro_benchmark::test_case& test)
+    [v1 = 10, v2 = 15, it = 10000] (micro_benchmark::test_case& test)
     {
       test.add_dimension ({v1, v2});
       test.limit_iterations (it, it);
@@ -50,6 +50,7 @@ namespace
     [init = 1] (size_t value)
     {
       size_t ret = init;
+      micro_benchmark::do_not_optimize (ret);
       for (size_t i = value; i > 1; --i)
         ret *= i;
       micro_benchmark::do_not_optimize (ret);
@@ -65,7 +66,7 @@ namespace
       while (s.keep_running ())
         {
           size_t ret = init;
-          micro_benchmark::compiler_barrier ();
+          micro_benchmark::do_not_optimize (ret);
           for (size_t i = value; i > 1; --i)
             ret *= i;
           micro_benchmark::do_not_optimize (ret);

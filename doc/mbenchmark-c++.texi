@@ -157,6 +157,7 @@ sequence of the binary.
 @c TODO: Define valid set up types
 @c TODO: Define valid tear down types
 @c TODO: Define valid constraint types
+@c TODO: Define free registry functions
 
 @c ----------------------------------------------------------------
 @node C++ Suite Reference
@@ -241,6 +242,10 @@ with the test.  The provided value
 @endcpplctype
 @c *********************************************************************
 
+
+@strong{Note}: The following interface is going to change, to allow
+member function pointers and current @code{register_class}
+functionality.
 
 @c *********************************************************************
 @c test_case suite::register_test<T,S,Td> (char const*, T, S, Td)
