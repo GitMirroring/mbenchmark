@@ -78,7 +78,7 @@ AC_SUBST([OBJDIR], [$objdir])
 AC_HEADER_ASSERT
 AC_HEADER_STDBOOL
 AC_CHECK_HEADERS([execinfo.h], [], [])
-AC_CHECK_FUNCS([tmpfile], [], [])
+AC_CHECK_FUNCS([tmpfile open_memstream], [], [])
 
 # Library checks
 MICRO_BENCHMARK_CHECK_COVERAGE

@@ -92,11 +92,30 @@ write_report_to_port (micro_benchmark_report report,
 {
   char *text = NULL;
   size_t size = 0;
-  FILE *out = open_memstream (&text, &size);
+  FILE *out;
+#if HAVE_OPEN_MEMSTREAM
+  out = open_memstream (&text, &size);
+#elif HAVE_TMPFILE
+  out = tmpfile ();
+#else
+#error "Implementation depends on open_memstream or tmpfile"
+#endif
   micro_benchmark_write_custom_report (report, out, type, values);
+#if !HAVE_OPEN_MEMSTREAM
+  size_t nwritten = ftell (out);
+  int fseek_ret = fseek (out, 0, SEEK_SET);
   /* TODO: Check errors.  */
-  fflush (out);
-  fclose (out);
+  assert (fseek_ret == 0);
+  size = nwritten + 1;
+  text = xmalloc (size);
+  size_t nread = fread (text, sizeof (*text), nwritten, out);
+  assert (nread == nwritten);
+  text[nread] = '\0';
+#endif
+  /* TODO: Check errors.  */
+  int fclose_ret = fclose (out);
+  assert (fclose_ret == 0);
+
   assert (size > 0);
   SCM scm_text = scm_take_locale_stringn (text, size);
   if (scm_is_false (port))

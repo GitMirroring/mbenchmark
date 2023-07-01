@@ -297,6 +297,20 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_GUILE],
   AC_MSG_CHECKING([if Guile binding is requested])
   AC_MSG_RESULT([$micro_benchmark_enable_guile])
   AS_IF([test "x$micro_benchmark_enable_guile" != xno],
+   [AC_MSG_CHECKING([if open_memstream or tmpfile are available])
+    AS_IF([test "x$ac_cv_func_open_memstream" = xyes],
+     [AC_MSG_RESULT([yes])],
+     [test "x$ac_cv_func_tmpfile" = xyes],
+     [AC_MSG_RESULT([yes])],
+     [test "x$micro_benchmark_enable_guile" != xcheck],
+     [AC_MSG_RESULT([no])
+      AC_MSG_ERROR([missing functions for guile bindings])],
+     [micro_benchmark_enable_guile=no
+      AC_MSG_RESULT([no])
+     ])
+   ])
+
+  AS_IF([test "x$micro_benchmark_enable_guile" != xno],
    [GUILE_PKG([3.0 2.2]) dnl TODO: Patch this check, don't bail out
     AS_IF([test "x$GUILE_EFFECTIVE_VERSION" = x],
      [AS_IF([test "x$micro_benchmark_enable_guile" != xcheck],
