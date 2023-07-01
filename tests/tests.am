@@ -34,6 +34,7 @@ MB_TESTS = \
 	%D%/clock-t \
 	%D%/error \
 	%D%/iterations \
+	%D%/log \
 	%D%/sizes \
 	%D%/suite \
 	%D%/time-t \
@@ -100,6 +101,10 @@ check_PROGRAMS += \
 %C%_itimer_SOURCES = %D%/itimer.c
 %C%_itimer_CFLAGS = $(AM_CFLAGS)
 %C%_itimer_LDADD = $(MB_LIB_NAME)
+
+%C%_log_SOURCES = %D%/log.c
+%C%_log_CFLAGS = $(AM_CFLAGS)
+%C%_log_LDADD = $(MB_LOG) $(MB_ERROR) $(MB_ALLOC)
 
 %C%_print_helper_SOURCES = %D%/print-helper.c
 %C%_print_helper_CFLAGS = $(AM_CFLAGS)
