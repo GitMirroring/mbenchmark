@@ -27,6 +27,7 @@
 #include "internal/output/console.h"
 #include "internal/output/lisp.h"
 #include "internal/output/text.h"
+#include "internal/utility/error.h"
 #include "internal/utility/log.h"
 #include "internal/utility/intl.h"
 
@@ -155,4 +156,7 @@ micro_benchmark_write_custom_report (micro_benchmark_report report,
       micro_benchmark_report_write_console_ (report, out, v);
       break;
     }
+
+  int ret = fflush (out);
+  MB_HANDLE_ERROR (ret != 0, "Error writing report");
 }
