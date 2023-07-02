@@ -23,13 +23,12 @@
 #endif
 
 #include "internal/stats/collector.h"
-
-#include "mbenchmark/clock/timer-provider.h"
-#include "internal/stats.h"
 #include "internal/clock/chrono-provider.h"
-#include "internal/utility/log.h"
+#include "internal/constraints.h"
+#include "internal/stats.h"
 #include "internal/utility/error.h"
 #include "internal/utility/intl.h"
+#include "internal/utility/log.h"
 #include "internal/utility/xalloc.h"
 
 #include <assert.h>
@@ -65,6 +64,7 @@ max_time (micro_benchmark_clock_time lhs, micro_benchmark_clock_time rhs)
               && lhs.nanoseconds > rhs.nanoseconds)) ? lhs : rhs;
 }
 
+/*  TODO: Move to clock library.  */
 static micro_benchmark_clock_time
 mult_time (int m, micro_benchmark_clock_time old)
 {
@@ -84,44 +84,61 @@ mult_time (int m, micro_benchmark_clock_time old)
   return old;
 }
 
+static micro_benchmark_timer
+create_timer_from_meter (micro_benchmark_clock_type type,
+                         micro_benchmark_chronometer_provider meter,
+                         micro_benchmark_meter tmpl)
+{
+  switch (meter)
+    {
+    default:
+      return micro_benchmark_timer_from_meter (type, meter);
+
+    case MICRO_BENCHMARK_CHRONO_PROVIDER_USER_PROVIDED:
+      return micro_benchmark_timer_from_provided_meter (type, tmpl);
+    }
+}
+
+
+static micro_benchmark_timer
+create_deadline_timer (const mbconstraints_ *tc)
+{
+  micro_benchmark_clock_type type = mbconstraints_get_timer_type_ (tc);
+  micro_benchmark_timer_provider provider =
+    mbconstraints_get_timer_provider_ (tc);
+
+  switch (provider)
+    {
+    default:
+      return micro_benchmark_timer_create (type, provider);
+
+    case MICRO_BENCHMARK_TIMER_PROVIDER_USER_PROVIDED:
+      {
+        micro_benchmark_timer tmpl = mbconstraints_get_timer_tmpl_ (tc);
+        return micro_benchmark_timer_from_template (type, tmpl);
+      }
+
+    case MICRO_BENCHMARK_TIMER_PROVIDER_FROM_METER:
+      {
+        micro_benchmark_chronometer_provider meter =
+          mbconstraints_get_timer_meter_ (tc);
+        micro_benchmark_meter tmpl = mbconstraints_get_timer_meter_tmpl_ (tc);
+        return create_timer_from_meter (type, meter, tmpl);
+      }
+    }
+}
+
 static void
-create_deadline_timer (const mbtest_constraints_ *tc,
-                       micro_benchmark_timer *timer,
-                       micro_benchmark_clock_time *deadline)
+extract_deadline (const mbconstraints_ *tc,
+                  micro_benchmark_timer *timer,
+                  micro_benchmark_clock_time *deadline)
 {
   assert (tc);
   assert (timer);
   assert (deadline);
 
-  const mbtest_timer_constraint_ *t = &tc->time_constraint.deadline_timer;
-  if (t->has_timer)
-    {
-      switch (t->provider)
-        {
-        case MICRO_BENCHMARK_TIMER_PROVIDER_USER_PROVIDED:
-          *timer = micro_benchmark_timer_from_template (t->type, t->tmpl);
-          break;
-        case MICRO_BENCHMARK_TIMER_PROVIDER_FROM_METER:
-          switch (t->chrono_provider)
-            {
-            case MICRO_BENCHMARK_CHRONO_PROVIDER_USER_PROVIDED:
-              *timer =
-                micro_benchmark_timer_from_provided_meter (t->type,
-                                                           t->chrono_tmpl);
-              break;
-
-            default:
-              *timer = micro_benchmark_timer_from_meter (t->type,
-                                                         t->chrono_provider);
-              break;
-
-            }
-          break;
-        default:
-          *timer = micro_benchmark_timer_create (t->type, t->provider);
-          break;
-        }
-    }
+  if (mbconstraints_has_timer_ (tc))
+    *timer = create_deadline_timer (tc);
   else
     *timer = micro_benchmark_timer_create_default ();
 
@@ -129,72 +146,67 @@ create_deadline_timer (const mbtest_constraints_ *tc,
   micro_benchmark_clock_time res =
     micro_benchmark_timer_get_resolution (*timer);
   micro_benchmark_clock_time min = mult_time (min_samples, res);
-  if (tc->time_constraint.has_deadline)
-    *deadline = max_time (tc->time_constraint.deadline, min);
+  if (mbconstraints_has_max_time_ (tc))
+    {
+      micro_benchmark_clock_time max = mbconstraints_get_max_time_ (tc);
+      *deadline = max_time (max, min);
+    }
   else
     *deadline = max_time (default_deadline, min);
 }
 
+/* TODO: Use sample timer.  */
 static void
-create_sample_timer (const mbtest_constraints_ *tc,
+extract_sample_data (const mbconstraints_ *tc,
                      micro_benchmark_timer *timer,
                      micro_benchmark_clock_time *sample)
 {
   assert (tc);
   assert (timer);
   assert (sample);
-  const mbtest_timer_constraint_ *t = &tc->time_constraint.sample_timer;
-  if (t->has_timer)
-    {
-      switch (t->provider)
-        {
-        case MICRO_BENCHMARK_TIMER_PROVIDER_USER_PROVIDED:
-          *timer = micro_benchmark_timer_from_template (t->type, t->tmpl);
-          break;
-        case MICRO_BENCHMARK_TIMER_PROVIDER_FROM_METER:
-          *timer = micro_benchmark_timer_from_provided_meter (t->type,
-                                                              t->chrono_tmpl);
-          break;
-        default:
-          *timer = micro_benchmark_timer_create (t->type, t->provider);
-          break;
-        }
-    }
+  if (mbconstraints_has_timer_ (tc))
+    *timer = create_deadline_timer (tc);
   else
     *timer = micro_benchmark_timer_create_default ();
 
   micro_benchmark_clock_time res =
     micro_benchmark_timer_get_resolution (*timer);
-  if (tc->time_constraint.has_sample_time)
-    *sample = max_time (tc->time_constraint.sample_time, res);
+  if (mbconstraints_has_sample_time_ (tc))
+    {
+      micro_benchmark_clock_time max = mbconstraints_get_sample_time_ (tc);
+      *sample = max_time (max, res);
+    }
   else
     *sample = max_time (min_sample, res);
 }
 
 static micro_benchmark_meter
-create_full_chrono (const mbtest_constraints_ *tc)
+create_full_chrono (const mbconstraints_ *tc)
 {
   assert (tc);
 
-  const mbtest_meter_constraint_ *t = &tc->meter_constraint;
-  if (t->has_chronometer)
-    {
-      switch (t->chrono_provider)
-        {
-        case MICRO_BENCHMARK_CHRONO_PROVIDER_USER_PROVIDED:
-          return micro_benchmark_chronometer_from_meter (t->chrono_type,
-                                                         t->chrono_tmpl);
+  if (!mbconstraints_has_chrono_ (tc))
+    return micro_benchmark_chronometer_create_default ();
 
-        default:
-          return micro_benchmark_chronometer_create (t->chrono_type,
-                                                     t->chrono_provider);
-        }
+  micro_benchmark_clock_type type = mbconstraints_get_chrono_type_ (tc);
+  micro_benchmark_chronometer_provider provider =
+    mbconstraints_get_chrono_provider_ (tc);
+
+  switch (provider)
+    {
+    default:
+      return micro_benchmark_chronometer_create (type, provider);
+
+    case MICRO_BENCHMARK_CHRONO_PROVIDER_USER_PROVIDED:
+      {
+        micro_benchmark_meter tmpl = mbconstraints_get_chrono_tmpl_ (tc);
+        return micro_benchmark_chronometer_from_meter (type, tmpl);
+      }
     }
-  return micro_benchmark_chronometer_create_default ();
 }
 
 static micro_benchmark_time_sample_collector_
-create_clock (const mbtest_constraints_ *tc)
+create_clock (const mbconstraints_ *tc)
 {
   static const size_t default_samples = MICRO_BENCHMARK_DEFAULT_ALLOC_SAMPLES;
   assert (tc);
@@ -209,20 +221,19 @@ create_clock (const mbtest_constraints_ *tc)
 }
 
 static void
-allocate_custom_collectors (mbstats_collector_ c,
-                            const mbtest_constraints_ *tc)
+allocate_custom_collectors (mbstats_collector_ c, const mbconstraints_ *tc)
 {
   (void) c;
   assert (c);
   assert (tc);
 
-  if (tc->meter_constraint.has_custom_meters)
+  if (mbconstraints_num_meters_ (tc) > 0)
     assert (!"Unimplemented");
 }
 
 void
 micro_benchmark_stats_collector_init_ (mbstats_collector_ c,
-                                       const mbtest_constraints_ *tc)
+                                       const mbconstraints_ *tc)
 {
   static const struct micro_benchmark_time_sample_ zero;
   MB_TRACE ("Init %p with test case %p.\n", c, tc);
@@ -236,12 +247,12 @@ micro_benchmark_stats_collector_init_ (mbstats_collector_ c,
   c->num_meters = 0;
   c->meters = NULL;
 
-  create_deadline_timer (tc, &c->deadline_timer, &c->deadline_time);
+  extract_deadline (tc, &c->deadline_timer, &c->deadline_time);
   MB_DEBUG ("Created deadline timer %p (%ds %dns).\n", c->deadline_timer,
             (int) c->deadline_time.seconds,
             (int) c->deadline_time.nanoseconds);
 
-  create_sample_timer (tc, &c->sample_timer, &c->sample_time);
+  extract_sample_data (tc, &c->sample_timer, &c->sample_time);
   c->initial_sample_time = c->sample_time;
   MB_DEBUG ("Created sample timer %p (%ds %dns).\n", c->sample_timer,
             (int) c->sample_time.seconds, (int) c->sample_time.nanoseconds);

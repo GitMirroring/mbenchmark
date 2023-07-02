@@ -26,8 +26,8 @@
 #include "mbenchmark/state.h"
 
 #include "internal/test/definition.h"
-#include "internal/utility/log.h"
 #include "internal/utility/intl.h"
+#include "internal/utility/log.h"
 #include "internal/utility/xalloc.h"
 
 #include <assert.h>

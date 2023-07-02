@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mbenchmark 0.0\n"
 "Report-Msgid-Bugs-To: bug-mbenchmark@nongnu.org\n"
-"POT-Creation-Date: 2023-07-01 15:15+0200\n"
+"POT-Creation-Date: 2023-07-02 06:35+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -64,7 +64,7 @@ msgstr ""
 msgid "Provided meter is not a chronometer"
 msgstr ""
 
-#: lib/clock/clock-gettime.c:58 lib/clock/timer-t.c:59
+#: lib/clock/clock-gettime.c:58 lib/clock/itimer.c:89 lib/clock/timer-t.c:59
 #, c-format
 msgid "Unknown clock type %d.\n"
 msgstr ""
@@ -101,6 +101,31 @@ msgstr ""
 msgid "gettimeofday only implements realtime but %d was provided\n"
 msgstr ""
 
+#: lib/clock/itimer.c:165
+msgid "Error adding signal handler"
+msgstr ""
+
+#: lib/clock/itimer.c:168 lib/clock/itimer.c:217 lib/clock/timerfd.c:162
+#: lib/clock/timerfd.c:214 lib/clock/timer-t.c:162 lib/clock/timer-t.c:208
+msgid "Error arming timer"
+msgstr ""
+
+#: lib/clock/itimer.c:173
+msgid "Multiple timers are not allowed by itimer"
+msgstr ""
+
+#: lib/clock/itimer.c:185 lib/clock/timerfd.c:183 lib/clock/timer-t.c:178
+msgid "Error disarming timer"
+msgstr ""
+
+#: lib/clock/itimer.c:222
+msgid "Multiple timers of the same clock are not allowed by itimer"
+msgstr ""
+
+#: lib/clock/itimer.c:237 lib/clock/timerfd.c:234 lib/clock/timer-t.c:222
+msgid "Error checking timer"
+msgstr ""
+
 #: lib/clock/timer.c:97
 msgid "The itimer implementation is not available, using default timer\n"
 msgstr ""
@@ -135,19 +160,6 @@ msgstr ""
 
 #: lib/clock/timerfd.c:141
 msgid "Error closing timerfd"
-msgstr ""
-
-#: lib/clock/timerfd.c:162 lib/clock/timerfd.c:214 lib/clock/timer-t.c:162
-#: lib/clock/timer-t.c:208
-msgid "Error arming timer"
-msgstr ""
-
-#: lib/clock/timerfd.c:183 lib/clock/timer-t.c:178
-msgid "Error disarming timer"
-msgstr ""
-
-#: lib/clock/timerfd.c:234 lib/clock/timer-t.c:222
-msgid "Error checking timer"
 msgstr ""
 
 #: lib/clock/timer-t.c:98
@@ -538,11 +550,11 @@ msgstr ""
 msgid "Meter"
 msgstr ""
 
-#: lib/output/text.c:205
+#: lib/output/text.c:203
 msgid "Suite Name"
 msgstr ""
 
-#: lib/output/text.c:207
+#: lib/output/text.c:205
 msgid "Number of tests"
 msgstr ""
 
@@ -555,12 +567,12 @@ msgstr ""
 msgid "Unable to calculate statistics without samples"
 msgstr ""
 
-#: lib/stats/collector.c:312
+#: lib/stats/collector.c:323
 #, c-format
 msgid "Elapsed: %d.%09ds\n"
 msgstr ""
 
-#: lib/stats/collector.c:417
+#: lib/stats/collector.c:428
 #, c-format
 msgid "Iterations skipped: %zu\n"
 msgstr ""
@@ -578,11 +590,11 @@ msgstr ""
 msgid "Unable to allocate memory"
 msgstr ""
 
-#: src/report/exec.c:50
+#: src/report/exec.c:49
 msgid "Error formating name"
 msgstr ""
 
-#: src/report/exec.c:56 src/report/exec.c:61 src/report/exec.c:63
+#: src/report/exec.c:55 src/report/exec.c:60 src/report/exec.c:62
 msgid "Error formatting name"
 msgstr ""
 
@@ -594,7 +606,7 @@ msgstr ""
 msgid "Error writing report"
 msgstr ""
 
-#: src/state.c:167
+#: src/state.c:172
 #, c-format
 msgid "Dimension %zu does not exist.\n"
 msgstr ""
@@ -604,12 +616,12 @@ msgstr ""
 msgid "micro_benchmark_suite_run was called twice on the suite %s (%p).\n"
 msgstr ""
 
-#: src/test/runner.c:210 src/test/runner.c:217
+#: src/test/runner.c:220 src/test/runner.c:227
 #, c-format
 msgid "Running test \"%s\"...\n"
 msgstr ""
 
-#: src/test/runner.c:244
+#: src/test/runner.c:254
 #, c-format
 msgid "End of test \"%s\".\n"
 msgstr ""

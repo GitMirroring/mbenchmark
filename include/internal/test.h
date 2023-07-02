@@ -22,9 +22,9 @@
 #define MICRO_BENCHMARK_INTERNAL_TEST_H
 
 #include "mbenchmark/common.h"
-#include "mbenchmark/test.h"
 #include "mbenchmark/report.h"
-#include "internal/test/constraints.h"
+#include "mbenchmark/test.h"
+#include "internal/constraints.h"
 #include "internal/test/definition.h"
 
 #include <stddef.h>
@@ -44,7 +44,7 @@ struct micro_benchmark_test_case_definition
   void *user_data;
   void (*user_data_release) (void *);
   micro_benchmark_test_definition definition;
-  mbtest_constraints_ constraints;
+  mbconstraints_ constraints;
 };
 
 void micro_benchmark_test_case_init_ (micro_benchmark_test_case tc,
@@ -53,10 +53,8 @@ void micro_benchmark_test_case_init_ (micro_benchmark_test_case tc,
 
 void micro_benchmark_test_case_release_ (micro_benchmark_test_case tc);
 
-/* *INDENT-OFF* */
-const mbtest_constraints_ *
+mbconstraintsp_
 micro_benchmark_test_case_constraints_ (micro_benchmark_test_case tc);
-/* *INDENT-ON* */
 
 void micro_benchmark_test_case_run_ (micro_benchmark_test_case tc,
                                      struct micro_benchmark_test_report_ *tr);

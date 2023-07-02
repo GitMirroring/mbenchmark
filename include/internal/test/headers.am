@@ -18,10 +18,7 @@
 # License along with MicroBenchmark.  If not, see
 # <http://www.gnu.org/licenses/>.
 #
-include $(srcdir)/%D%/constraints/headers.am
-
 dist_noinst_HEADERS += \
-	%D%/constraints.h \
 	%D%/definition.h \
 	%D%/self-test.h \
 	$(END)

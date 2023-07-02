@@ -19,6 +19,7 @@
 # <http://www.gnu.org/licenses/>.
 #
 include $(srcdir)/%D%/clock/headers.am
+include $(srcdir)/%D%/constraints/headers.am
 include $(srcdir)/%D%/guile/headers.am
 include $(srcdir)/%D%/output/headers.am
 include $(srcdir)/%D%/report/headers.am
@@ -28,6 +29,7 @@ include $(srcdir)/%D%/test/headers.am
 include $(srcdir)/%D%/utility/headers.am
 
 dist_noinst_HEADERS += \
+	%D%/constraints.h \
 	%D%/local-inline.h \
 	%D%/report.h \
 	%D%/state.h \

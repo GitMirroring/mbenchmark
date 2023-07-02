@@ -46,19 +46,23 @@ static const size_t default_min_iterations = 2;
 /** Default sample max iterations. */
 static const size_t default_max_iterations = 65536;
 
+/*  TODO: Use test_case interface.  */
+
 static void
 init_test_constraints (mbstate_constraints_ *constraints,
-                       const mbtest_constraints_ *test)
+                       const mbconstraints_ *test)
 {
   MB_TRACE ("Init constraints %p from %p.\n", constraints, test);
-  const mbtest_iteration_constraint_ *it = &test->iteration_constraint;
 
-  constraints->iterations_to_skip = it->iterations_to_skip;
+  const size_t it = mbconstraints_iterations_to_skip_ (test);
+  constraints->iterations_to_skip = it;
 
-  if (it->has_iterations)
+  if (mbconstraints_has_iterations_ (test))
     {
-      constraints->min_iterations = it->min_iterations;
-      constraints->max_iterations = it->max_iterations;
+      const size_t min_it = mbconstraints_min_iterations_ (test);
+      const size_t max_it = mbconstraints_max_iterations_ (test);
+      constraints->min_iterations = min_it;
+      constraints->max_iterations = max_it;
     }
   else
     {
@@ -69,10 +73,12 @@ init_test_constraints (mbstate_constraints_ *constraints,
   MB_DEBUG ("Set [%zu, %zu] total iterations.\n",
             constraints->min_iterations, constraints->max_iterations);
 
-  if (it->has_sample_iterations)
+  if (mbconstraints_has_sample_iterations_ (test))
     {
-      constraints->min_sample_iterations = it->min_sample_iterations;
-      constraints->max_sample_iterations = it->max_sample_iterations;
+      const size_t min_it = mbconstraints_min_sample_iterations_ (test);
+      const size_t max_it = mbconstraints_max_sample_iterations_ (test);
+      constraints->min_sample_iterations = min_it;
+      constraints->max_sample_iterations = max_it;
     }
   else
     {
@@ -107,8 +113,7 @@ micro_benchmark_state_init_ (micro_benchmark_test_state state,
   state->name_size = 0;
   state->data = micro_benchmark_test_case_get_data (test);
 
-  const mbtest_constraints_ *c =
-    micro_benchmark_test_case_constraints_ (test);
+  const mbconstraints_ *c = micro_benchmark_test_case_constraints_ (test);
   init_test_constraints (&state->constraints, c);
 
   state->test = test;
@@ -130,8 +135,8 @@ micro_benchmark_state_init_ (micro_benchmark_test_state state,
 
   micro_benchmark_stats_collector_init_ (&state->stats, c);
 
-  if (c->meter_constraint.has_custom_stats)
-    state->calculate_stats = c->meter_constraint.custom_stats;
+  if (mbconstraints_has_calculator_ (c))
+    state->calculate_stats = mbconstraints_get_calculator_ (c);
   else
     state->calculate_stats = mbstats_default_;
 
@@ -271,15 +276,15 @@ micro_benchmark_state_write_report_ (micro_benchmark_test_state state,
   micro_benchmark_exec_report_set_time_stats_ (report, stats);
   MB_DEBUG ("Written time stats.\n");
 
-  const mbtest_constraints_ *c =
+  const mbconstraints_ *c =
     micro_benchmark_test_case_constraints_ (state->test);
   const size_t num_meters =
     micro_benchmark_stats_collected_num_meters_ (&state->stats);
-  assert (num_meters == c->meter_constraint.num_custom_meters);
+  assert (num_meters == mbconstraints_num_meters_ (c));
   for (size_t i = 0; i < num_meters; ++i)
     {
-      micro_benchmark_custom_sample_collector sc =
-        c->meter_constraint.custom_meters[i].collector;
+      micro_benchmark_custom_meter cm = mbconstraints_get_meter_ (c, i);
+      micro_benchmark_custom_sample_collector sc = cm.collector;
       micro_benchmark_stats_generic_samples samples;
       size_t num_samples;
       micro_benchmark_stats_collected_samples_from_meter_ (&state->stats,

@@ -1,4 +1,4 @@
-/* iteration.h --- MicroBenchmark library. */
+/* time.h --- MicroBenchmark library. */
 /*
  * Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
  *
@@ -18,27 +18,38 @@
  * License along with MicroBenchmark.  If not, see
  * <http://www.gnu.org/licenses/>.
  */
-#ifndef MICRO_BENCHMARK_INTERNAL_TEST_CONSTRAINTS_ITERATION_H
-#define MICRO_BENCHMARK_INTERNAL_TEST_CONSTRAINTS_ITERATION_H
+#ifndef MICRO_BENCHMARK_INTERNAL_TEST_CONSTRAINTS_TIME_H
+#define MICRO_BENCHMARK_INTERNAL_TEST_CONSTRAINTS_TIME_H
 
 #include "mbenchmark/common.h"
-
-#include <stddef.h>
+#include "mbenchmark/clock/time.h"
+#include "mbenchmark/clock/timer-provider.h"
 
 /* *INDENT-OFF* */
 MICRO_BENCHMARK_BEGIN_DECLS
 /* *INDENT-ON* */
 
-typedef struct micro_benchmark_test_iteration_constraint_
+typedef struct micro_benchmark_test_timer_constraint_
 {
-  size_t iterations_to_skip;
-  bool has_iterations;
-  size_t min_iterations;
-  size_t max_iterations;
-  bool has_sample_iterations;
-  size_t min_sample_iterations;
-  size_t max_sample_iterations;
-} mbtest_iteration_constraint_;
+  bool has_timer;
+  micro_benchmark_clock_type type;
+  micro_benchmark_timer_provider provider;
+  micro_benchmark_timer_definition tmpl;
+  micro_benchmark_chronometer_provider meter;
+  micro_benchmark_meter_definition meter_tmpl;
+  void *extra;
+} mbconstraints_timer_;
+
+typedef struct micro_benchmark_test_time_constraint_
+{
+  bool has_deadline;
+  micro_benchmark_clock_time deadline;
+  mbconstraints_timer_ deadline_timer;
+
+  bool has_sample_time;
+  micro_benchmark_clock_time sample_time;
+  mbconstraints_timer_ sample_timer;
+} mbconstraints_time_;
 
 MICRO_BENCHMARK_END_DECLS
 #endif

@@ -19,10 +19,14 @@
 # <http://www.gnu.org/licenses/>.
 #
 lib_libmbenchmark_la_SOURCES += \
-	%D%/constraints.c \
+	%D%/case.c \
 	%D%/definition.c \
+	%D%/iterations.c \
+	%D%/meters.c \
 	%D%/runner.c \
 	%D%/self-test.c \
+	%D%/sizes.c \
+	%D%/time.c \
 	$(END)
 
 # Local Variables:

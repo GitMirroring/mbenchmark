@@ -1,4 +1,4 @@
-/* size.h --- MicroBenchmark library. */
+/* constraints.h --- MicroBenchmark library. */
 /*
  * Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
  *
@@ -18,29 +18,23 @@
  * License along with MicroBenchmark.  If not, see
  * <http://www.gnu.org/licenses/>.
  */
-#ifndef MICRO_BENCHMARK_INTERNAL_TEST_CONSTRAINTS_SIZE_H
-#define MICRO_BENCHMARK_INTERNAL_TEST_CONSTRAINTS_SIZE_H
+#ifndef MICRO_BENCHMARK_INTERNAL_CONSTRAINTS_H
+#define MICRO_BENCHMARK_INTERNAL_CONSTRAINTS_H
 
 #include "mbenchmark/common.h"
-
-#include <stddef.h>
+#include "internal/constraints/definition.h"
+#include "internal/constraints/iteration-fun.h"
+#include "internal/constraints/meter-fun.h"
+#include "internal/constraints/size-fun.h"
+#include "internal/constraints/time-fun.h"
 
 /* *INDENT-OFF* */
 MICRO_BENCHMARK_BEGIN_DECLS
 /* *INDENT-ON* */
 
-typedef struct micro_benchmark_test_size_dimension_
-{
-  size_t num_sizes;
-  size_t *sizes;
-} mbtest_size_dimension_;
+void mbconstraints_init_ (mbconstraints_ *);
 
-typedef struct micro_benchmark_test_size_constraint
-{
-  bool has_size;
-  size_t num_dimensions;
-  mbtest_size_dimension_ *dimensions;
-} mbtest_size_constraint_;
+void mbconstraints_cleanup_ (mbconstraints_ *);
 
 MICRO_BENCHMARK_END_DECLS
 #endif

@@ -18,11 +18,12 @@
  * License along with MicroBenchmark.  If not, see
  * <http://www.gnu.org/licenses/>.
  */
-#ifndef MICRO_BENCHMARK_INTERNAL_TEST_CONSTRAINTS_METER_H
-#define MICRO_BENCHMARK_INTERNAL_TEST_CONSTRAINTS_METER_H
+#ifndef MICRO_BENCHMARK_INTERNAL_CONSTRAINTS_METER_H
+#define MICRO_BENCHMARK_INTERNAL_CONSTRAINTS_METER_H
 
 #include "mbenchmark/common.h"
-#include "mbenchmark/clock/type.h"
+#include "mbenchmark/clock/chrono-provider.h"
+#include "mbenchmark/stats/custom.h"
 
 /* *INDENT-OFF* */
 MICRO_BENCHMARK_BEGIN_DECLS
@@ -30,14 +31,14 @@ MICRO_BENCHMARK_BEGIN_DECLS
 
 typedef struct micro_benchmark_test_meter_constraint_
 {
-  /** Enable custom iteration chronometer.  */
+  /** Whether a custom chronometer has been provided.  */
   bool has_chronometer;
-  /** Custom iteration clock type.  */
+  /** Type of the clock used for the chronometer.  */
   micro_benchmark_clock_type chrono_type;
-  /** Custom iteration chronometer provider.  */
+  /** Provider of the chronometer.  */
   micro_benchmark_chronometer_provider chrono_provider;
-  /** Custom iteration chronometer based on custom meter.  */
-  micro_benchmark_meter chrono_tmpl;
+  /** User provided chronometer.  */
+  micro_benchmark_meter_definition chrono_tmpl;
 
   /** Enable custom chronometer stats calculator.  */
   bool has_custom_stats;
@@ -50,7 +51,7 @@ typedef struct micro_benchmark_test_meter_constraint_
   size_t num_custom_meters;
   /** Array of custom sample meters provided.  */
   micro_benchmark_custom_meter *custom_meters;
-} mbtest_meter_constraint_;
+} mbconstraints_meter_;
 
 MICRO_BENCHMARK_END_DECLS
 #endif

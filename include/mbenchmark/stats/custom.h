@@ -90,6 +90,16 @@ typedef micro_benchmark_time_stats_values
   (*micro_benchmark_custom_time_calculator) (size_t size,
                                              micro_benchmark_time_samples s);
 
+typedef struct micro_benchmark_custom_meter
+{
+  /** Meter used as template.  */
+  micro_benchmark_meter meter;
+  /** Extra data provided to the meter.  */
+  const void *extra;
+  /** Data collection associated to the custom meter.  */
+  micro_benchmark_custom_sample_collector collector;
+} micro_benchmark_custom_meter;
+
 
 MICRO_BENCHMARK_END_DECLS
 #endif

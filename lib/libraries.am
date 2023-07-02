@@ -20,6 +20,7 @@
 #
 include $(top_srcdir)/%D%/alloc/libraries.am
 include $(top_srcdir)/%D%/clock/libraries.am
+include $(top_srcdir)/%D%/constraints/libraries.am
 include $(top_srcdir)/%D%/error/libraries.am
 include $(top_srcdir)/%D%/log/libraries.am
 include $(top_srcdir)/%D%/output/libraries.am

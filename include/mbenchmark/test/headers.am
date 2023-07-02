@@ -20,7 +20,12 @@
 #
 mbtestdir = $(mbdir)/test
 mbtest_HEADERS = \
+	%D%/case.h \
 	%D%/definition.h \
+	%D%/iterations.h \
+	%D%/meters.h \
+	%D%/sizes.h \
+	%D%/time.h \
 	$(END)
 
 MB_INST_HEADER_FILES += $(mbtest_HEADERS)

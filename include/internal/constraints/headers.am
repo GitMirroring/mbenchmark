@@ -20,9 +20,14 @@
 #
 
 dist_noinst_HEADERS += \
+	%D%/definition.h \
+	%D%/iteration-fun.h \
 	%D%/iteration.h \
+	%D%/meter-fun.h \
 	%D%/meter.h \
+	%D%/size-fun.h \
 	%D%/size.h \
+	%D%/time-fun.h \
 	%D%/time.h \
 	$(END)
 

@@ -551,6 +551,8 @@ The suite associated to @var{test} is still valid.
 @reqtit{Effects}:
 @enumerate
 @item
+Any previous value provided to this function stops taking effect.
+@item
 Activate the execution of @var{test} if @var{enabled} is @code{true}.
 @item
 Deactivate the execution of @var{test} otherwise.
@@ -559,12 +561,48 @@ Deactivate the execution of @var{test} otherwise.
 @reqtit{Postconditions}:
 @enumerate
 @item
-The returned value is not @code{NULL}.
+The test will run if @var{enabled} is @code{true}.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+
+@c *********************************************************************
+@clcfunction{Test Function, void,
+micro_benchmark_test_case_is_enabled,
+@argn{micro_benchmark_test_case @var{test}}}
+
+@reqtit{Preconditions}:
+@enumerate
 @item
-The @code{micro_benchmark_test_definition} pointed by the returned
-value contains the same values as the one the provided to
-@code{micro_benchmark_suite_register_test} or
-@code{MICRO_BENCHMARK_REGISTER_} macro family.
+Either:
+@itemize
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_register_test}.
+@item
+@var{test} has been obtained through
+@code{micro_benchmark_suite_get_test}.
+@item
+@var{test} has been received as a parameter on a constraint definition
+and the scope of that function call is still active.
+@end itemize
+@item
+The suite associated to @var{test} is still valid.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Check the status of the test.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+If @code{micro_benchmark_test_case_set_enabled} was called with
+@var{test} as its parameter@comma{} the returned value is the value
+provided as its parameter.
 @end enumerate
 @endclcfunction
 @c *********************************************************************

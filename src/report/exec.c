@@ -24,12 +24,11 @@
 
 #include "mbenchmark/report/exec.h"
 
-#include "internal/report/exec.h"
 #include "internal/report.h"
+#include "internal/report/exec.h"
 #include "internal/state.h"
-#include "internal/test/constraints.h"
-#include "internal/utility/intl.h"
 #include "internal/utility/error.h"
+#include "internal/utility/intl.h"
 #include "internal/utility/log.h"
 #include "internal/utility/xalloc.h"
 

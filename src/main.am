@@ -24,7 +24,6 @@ lib_libmbenchmark_la_SOURCES = \
 	%D%/state.c \
 	%D%/suite.c \
 	%D%/registry.c \
-	%D%/test.c \
 	%D%/utility.c \
 	$(END)
 
@@ -38,6 +37,7 @@ lib_libmbenchmark_la_LDFLAGS = \
 lib_libmbenchmark_la_LIBADD = \
 	$(MB_ALLOC) \
 	$(MB_CLOCK) \
+	$(MB_CONSTRAINTS) \
 	$(MB_ERROR) \
 	$(MB_LOG) \
 	$(MB_OUTPUT) \

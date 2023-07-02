@@ -28,7 +28,8 @@
 #include "mbenchmark/stats/time-sample.h"
 #include "mbenchmark/stats/values.h"
 
-#include "internal/test/constraints.h"
+#include "internal/test.h"
+#include "internal/constraints.h"
 #include "internal/state/constraints.h"
 
 #include <stddef.h>
@@ -119,9 +120,8 @@ typedef struct micro_benchmark_stats_collector_
 typedef micro_benchmark_stats_collector_ *mbstats_collector_;
 typedef micro_benchmark_stats_generic_samples mb_samples_;
 
-void
-micro_benchmark_stats_collector_init_ (mbstats_collector_ c,
-                                       const mbtest_constraints_ *tc);
+void micro_benchmark_stats_collector_init_ (mbstats_collector_,
+                                            const mbconstraints_ *);
 
 void micro_benchmark_stats_collector_release_ (mbstats_collector_);
 
@@ -135,9 +135,8 @@ void micro_benchmark_stats_collector_stop_ (mbstats_collector_);
 
 void micro_benchmark_stats_collector_restart_ (mbstats_collector_);
 
-bool
-micro_benchmark_stats_collected_enough_ (mbstats_collector_,
-                                         mbstate_constraints_ *);
+bool micro_benchmark_stats_collected_enough_ (mbstats_collector_,
+                                              mbstate_constraints_ *);
 
 void
 micro_benchmark_stats_collected_time_samples_ (mbstats_collector_,
@@ -149,10 +148,10 @@ micro_benchmark_stats_collected_full_sample_ (mbstats_collector_);
 
 size_t micro_benchmark_stats_collected_num_meters_ (mbstats_collector_);
 
-void
-micro_benchmark_stats_collected_samples_from_meter_ (mbstats_collector_,
-                                                     size_t,
-                                                     mb_samples_ *, size_t *);
+void micro_benchmark_stats_collected_samples_from_meter_ (mbstats_collector_,
+                                                          size_t,
+                                                          mb_samples_ *,
+                                                          size_t *);
 
 
 MICRO_BENCHMARK_END_DECLS
