@@ -316,7 +316,7 @@ calculate_basic (size_t num, micro_benchmark_time_samples samples)
   ret.iterations = calculate_num_iterations (num, samples);
   if (num == 0)
     {
-      MB_WARN ("Unable to calculate statistics without samples");
+      MB_WARN ("Unable to calculate statistics without samples\n");
       fill_empty_stats (&ret.iteration_time);
       fill_empty_stats (&ret.sample_time);
       fill_empty_stats (&ret.sample_iterations);
