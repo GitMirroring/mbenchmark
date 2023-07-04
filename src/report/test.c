@@ -50,14 +50,19 @@ micro_benchmark_test_report_init_ (report *r, micro_benchmark_test_case test)
 }
 
 void
-micro_benchmark_test_report_release_ (report *r)
+micro_benchmark_test_report_cleanup_ (report *r)
 {
   MB_TRACE ("Release %p.\n", r);
   assert (r);
 
-  for (size_t i = 0; i < r->num_executions; ++i)
-    micro_benchmark_exec_report_release_ (&r->executions[i]);
-  xfree_n (r->executions, sizeof (*r->executions), r->num_executions);
+  if (r->num_executions > 0)
+    {
+      for (size_t i = 0; i < r->num_executions; ++i)
+        micro_benchmark_exec_report_release_ (&r->executions[i]);
+      xfree_n (r->executions, sizeof (*r->executions), r->num_executions);
+      r->num_executions = 0;
+    }
+  r->executions = NULL;
   MB_TRACE ("Released %p.\n", r);
 }
 

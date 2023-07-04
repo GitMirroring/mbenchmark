@@ -47,11 +47,11 @@ typedef struct micro_benchmark_test_report_
 } micro_benchmark_test_report_;
 
 void
-micro_benchmark_test_report_init_ (micro_benchmark_test_report_ * report,
+micro_benchmark_test_report_init_ (micro_benchmark_test_report_ *report,
                                    micro_benchmark_test_case test);
 
 void
-micro_benchmark_test_report_release_ (micro_benchmark_test_report_ * report);
+micro_benchmark_test_report_cleanup_ (micro_benchmark_test_report_ *report);
 
 void
 micro_benchmark_test_report_allocate_executions_ (micro_benchmark_test_report_

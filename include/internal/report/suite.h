@@ -45,12 +45,12 @@ typedef struct micro_benchmark_report_
 
 } micro_benchmark_report_;
 
-void micro_benchmark_report_init_ (micro_benchmark_report_ * r,
+void micro_benchmark_report_init_ (micro_benchmark_report_ *r,
                                    const char *name);
 
-void micro_benchmark_report_release_ (micro_benchmark_report r);
+void micro_benchmark_report_cleanup_ (micro_benchmark_report r);
 
-void micro_benchmark_report_allocate_tests_ (micro_benchmark_report_ * r,
+void micro_benchmark_report_allocate_tests_ (micro_benchmark_report_ *r,
                                              micro_benchmark_test_case tests,
                                              size_t n_tests);
 

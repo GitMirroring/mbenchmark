@@ -62,10 +62,10 @@ void
 micro_benchmark_suite_release (micro_benchmark_suite suite)
 {
   assert (suite);
-  micro_benchmark_report_release_ (&suite->report);
+  micro_benchmark_report_cleanup_ (&suite->report);
   MICRO_BENCHMARK_DYN_ARRAY_RELEASE (suite->tests,
                                      micro_benchmark_test_case_definition,
-                                     micro_benchmark_test_case_release_);
+                                     micro_benchmark_test_case_cleanup_);
   MB_TRACE ("Freeing name %p\n", suite->name);
   xfree (suite->name, suite->name_size);
   MB_TRACE ("Freeing %p\n", suite);

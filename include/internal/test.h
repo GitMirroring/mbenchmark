@@ -51,7 +51,7 @@ void micro_benchmark_test_case_init_ (micro_benchmark_test_case tc,
                                       const char *name,
                                       micro_benchmark_test definition);
 
-void micro_benchmark_test_case_release_ (micro_benchmark_test_case tc);
+void micro_benchmark_test_case_cleanup_ (micro_benchmark_test_case tc);
 
 mbconstraintsp_
 micro_benchmark_test_case_constraints_ (micro_benchmark_test_case tc);

@@ -58,7 +58,7 @@ micro_benchmark_test_case_init_ (micro_benchmark_test_case test,
 }
 
 void
-micro_benchmark_test_case_release_ (micro_benchmark_test_case test)
+micro_benchmark_test_case_cleanup_ (micro_benchmark_test_case test)
 {
   MB_TRACE ("Relase %p\n", test);
   assert (test);

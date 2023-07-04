@@ -65,7 +65,7 @@ size_t micro_benchmark_report_get_number_of_tests (micro_benchmark_report r);
  *
  * \param r Report of a suite execution.
  * \param pos Position of the test.  Must be less than
- *            micro_benchmark_report_number_of_tests (r).
+ *            micro_benchmark_report_get_number_of_tests (r).
  * \return The report of the test execution.
  */
 micro_benchmark_test_report

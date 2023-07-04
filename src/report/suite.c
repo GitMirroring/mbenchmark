@@ -53,7 +53,7 @@ micro_benchmark_report_get_number_of_tests (micro_benchmark_report report)
 }
 
 micro_benchmark_test_report_ *
-micro_benchmark_report_get_test_report_ (micro_benchmark_report_ * report,
+micro_benchmark_report_get_test_report_ (micro_benchmark_report_ *report,
                                          size_t pos)
 {
   MB_TRACE ("Retrieving writable test report %zu of %p.\n", pos, report);
@@ -73,7 +73,7 @@ micro_benchmark_report_get_test_report (micro_benchmark_report report,
 }
 
 void
-micro_benchmark_report_init_ (micro_benchmark_report_ * report,
+micro_benchmark_report_init_ (micro_benchmark_report_ *report,
                               const char *name)
 {
   MB_TRACE ("Init %p.\n", report);
@@ -85,21 +85,21 @@ micro_benchmark_report_init_ (micro_benchmark_report_ * report,
 }
 
 void
-micro_benchmark_report_release_ (micro_benchmark_report report)
+micro_benchmark_report_cleanup_ (micro_benchmark_report report)
 {
   MB_TRACE ("Release %p.\n", report);
   assert (report);
   if (report->num_tests > 0)
     {
       for (size_t i = 0; i < report->num_tests; ++i)
-        micro_benchmark_test_report_release_ (&report->tests[i]);
+        micro_benchmark_test_report_cleanup_ (&report->tests[i]);
       xfree_n (report->tests, sizeof (micro_benchmark_test_report_),
                report->num_tests);
     }
 }
 
 void
-micro_benchmark_report_allocate_tests_ (micro_benchmark_report_ * report,
+micro_benchmark_report_allocate_tests_ (micro_benchmark_report_ *report,
                                         micro_benchmark_test_case tests,
                                         size_t n_tests)
 {
