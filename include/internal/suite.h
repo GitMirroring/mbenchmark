@@ -49,9 +49,9 @@ typedef struct micro_benchmark_suite_
 
 void micro_benchmark_suite_register_static_tests_ (micro_benchmark_suite);
 
-void micro_benchmark_enable_static_test_ (const char *name);
+bool micro_benchmark_enable_static_test_ (const char *name);
 
-void micro_benchmark_disable_static_test_ (const char *name);
+bool micro_benchmark_disable_static_test_ (const char *name);
 
 void micro_benchmark_cleanup_registry_ (void);
 

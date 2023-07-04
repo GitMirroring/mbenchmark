@@ -33,6 +33,7 @@
 #include "internal/utility/xalloc.h"
 
 #include <assert.h>
+#include <stdlib.h>
 #include <string.h>
 
 #define MICRO_BENCHMARK_SUBMODULE "registration"
@@ -118,8 +119,9 @@ micro_benchmark_cleanup_registry_ (void)
     MICRO_BENCHMARK_DYN_ARRAY_RELEASE (registry, struct entry, cleanup_entry);
 }
 
+
 static struct entry *
-find_or_allocate (const char *name)
+find_entry (const char *name)
 {
   for (size_t i = 0; i < MICRO_BENCHMARK_DYN_ARRAY_SIZE (registry); ++i)
     {
@@ -128,23 +130,38 @@ find_or_allocate (const char *name)
         return e;
     }
 
-  MICRO_BENCHMARK_DYN_ARRAY_PUSH (registry, struct entry, init_entry, name);
-  struct entry *val = &MICRO_BENCHMARK_DYN_ARRAY_LAST (registry);
+  return NULL;
+}
+
+static struct entry *
+find_or_allocate (const char *name)
+{
+  struct entry *val = find_entry (name);
+  if (!val)
+    {
+      MICRO_BENCHMARK_DYN_ARRAY_PUSH (registry, struct entry, init_entry,
+                                      name);
+      val = &MICRO_BENCHMARK_DYN_ARRAY_LAST (registry);
+    }
   return val;
 }
 
-void
+bool
 micro_benchmark_enable_static_test_ (const char *name)
 {
-  struct entry *e = find_or_allocate (name);
-  e->enabled = true;
+  struct entry *e = find_entry (name);
+  if (e)
+    e->enabled = true;
+  return e;
 }
 
-void
+bool
 micro_benchmark_disable_static_test_ (const char *name)
 {
-  struct entry *e = find_or_allocate (name);
-  e->enabled = false;
+  struct entry *e = find_entry (name);
+  if (e)
+    e->enabled = false;
+  return e;
 }
 
 void
@@ -177,21 +194,16 @@ micro_benchmark_suite_register_static_tests_ (micro_benchmark_suite suite)
       struct entry *e = &MICRO_BENCHMARK_DYN_ARRAY_VALUE (registry, i);
       assert (e->name);
       assert (e->test);
-      micro_benchmark_test_definition def = *e->test;
-      if (e->enabled)
-        {
-          micro_benchmark_test_case test =
-            micro_benchmark_suite_register_test (suite, e->name, &def);
+      micro_benchmark_test_case test =
+        micro_benchmark_suite_register_test (suite, e->name, e->test);
+      micro_benchmark_test_case_set_enabled (test, e->enabled);
 
-          const size_t size = MICRO_BENCHMARK_DYN_ARRAY_SIZE (e->constraints);
-          for (size_t j = 0; j < size; ++j)
-            {
-              micro_benchmark_static_constraint constraint =
-                MICRO_BENCHMARK_DYN_ARRAY_VALUE (e->constraints, j);
-              constraint (test);
-            }
+      const size_t size = MICRO_BENCHMARK_DYN_ARRAY_SIZE (e->constraints);
+      for (size_t j = 0; j < size; ++j)
+        {
+          micro_benchmark_static_constraint constraint =
+            MICRO_BENCHMARK_DYN_ARRAY_VALUE (e->constraints, j);
+          constraint (test);
         }
-      else
-        MB_DEBUG ("Skipping test %s.\n", e->name);
     }
 }

@@ -49,6 +49,7 @@ micro_benchmark_test_case_init_ (micro_benchmark_test_case test,
   assert (definition);
   test->name_size = strlen (name) + 1;
   test->name = strdup (name);
+  test->enabled = true;
   micro_benchmark_test_copy_ (&test->definition, definition);
   mbconstraints_init_ (&test->constraints);
   test->user_data = NULL;

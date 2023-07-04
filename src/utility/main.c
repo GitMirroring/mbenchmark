@@ -376,10 +376,20 @@ parse_args (int argc, char **argv)
           break;
 
         case enable_test_id:
-          micro_benchmark_enable_static_test_ (optarg);
+          MB_INFO ("Enabling test %s\n", optarg);
+          if (!micro_benchmark_enable_static_test_ (optarg))
+            {
+              MB_ERROR ("Test %s not found.\n", optarg);
+              exit (EXIT_FAILURE);
+            }
           break;
         case disable_test_id:
-          micro_benchmark_disable_static_test_ (optarg);
+          MB_INFO ("Disabling test %s\n", optarg);
+          if (!micro_benchmark_disable_static_test_ (optarg))
+            {
+              MB_ERROR ("Test %s not found.\n", optarg);
+              exit (EXIT_FAILURE);
+            }
           break;
 
         case self_test_id:

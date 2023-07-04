@@ -153,7 +153,7 @@ typedef micro_benchmark_test_state_ mbstate_;
 
 static void
 create_states (micro_benchmark_test_case test,
-               micro_benchmark_test_report_ * report,
+               micro_benchmark_test_report_ *report,
                mbstate_ **states, size_t *num_states)
 {
   MB_TRACE ("Creating states for test %p.\n", test);
@@ -200,6 +200,13 @@ micro_benchmark_test_case_run_ (micro_benchmark_test_case test,
   MB_TRACE ("Running test case %p onto report %p.\n", test, report);
   assert (test);
   assert (report);
+
+  if (!micro_benchmark_test_case_is_enabled (test))
+    {
+      const char *name = micro_benchmark_test_case_get_name (test);
+      MB_INFO ("Skipping test case \"%s\"...\n", name);
+      return;
+    }
 
   micro_benchmark_set_up_fun setup = test->definition.set_up;
   micro_benchmark_tear_down_fun teardown = test->definition.tear_down;
