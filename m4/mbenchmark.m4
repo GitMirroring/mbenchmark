@@ -19,6 +19,27 @@
 # <http://www.gnu.org/licenses/>.
 
 # serial 1
+AC_DEFUN([MICRO_BENCHMARK_CHECK_COMMON_UTILITIES],
+ [AC_PROG_AWK
+  AC_PROG_MKDIR_P
+  AC_PROG_FGREP
+  AC_PROG_GREP
+  AC_PROG_SED
+  AC_PATH_PROGS([BASH], [bash], [$SHELL])
+ ])
+
+AC_DEFUN([MICRO_BENCHMARK_CHECK_COMMON_FUNCTIONS],
+ [AC_CHECK_FUNCS([open_memstream tmpfile], [], [])
+  AC_CHECK_FUNCS([getopt_long], [], [AC_MSG_ERROR([getopt_long needed])])
+ ])
+
+AC_DEFUN([MICRO_BENCHMARK_CHECK_COMMON_HEADERS],
+ [AC_HEADER_ASSERT
+  AC_HEADER_STDBOOL
+  AC_CHECK_HEADERS([execinfo.h], [], [])
+  AC_CHECK_HEADERS([getopt.h], [], [AC_MSG_ERROR([getopt.h not found])])
+ ])
+
 AC_DEFUN([MICRO_BENCHMARK_CHECK_TRACES],
  [AC_ARG_ENABLE([traces],
    [AS_HELP_STRING([--enable-traces],
@@ -387,11 +408,6 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_LIBM],
   LIBS=$oldLIBS
  ])
 
-AC_DEFUN([MICRO_BENCHMARK_CHECK_GETOPT],
- [AC_CHECK_FUNCS([getopt_long], [], [AC_MSG_ERROR([getopt_long needed])])
-  AC_CHECK_HEADERS([getopt.h], [], [AC_MSG_ERROR([getopt.h not found])])
- ])
-
 AC_DEFUN([MICRO_BENCHMARK_CHECK_TIME_TYPES],
  [AC_CHECK_HEADERS([time.h],
    [AC_CHECK_TYPE([struct timespec],
@@ -427,36 +443,42 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_TIME_TYPES],
 
 AC_DEFUN([MICRO_BENCHMARK_CHECK_CLOCK_TYPES],
  [AC_MSG_CHECKING([for CLOCK_TAI])
+  micro_benchmark_have_clock_tai=
   AC_COMPILE_IFELSE(
    [AC_LANG_PROGRAM(
      [[#include <time.h>
      ]],
      [[clockid_t c = CLOCK_TAI]])],
-   [AC_DEFINE([HAVE_CLOCK_TAI], [1], [The system has CLOCK_TAI])
-    AC_MSG_RESULT([yes])],
-   [AC_MSG_RESULT([no])])
+   [micro_benchmark_have_clock_tai=yes
+    AC_DEFINE([HAVE_CLOCK_TAI], [1], [The system has CLOCK_TAI])],
+   [micro_benchmark_have_clock_tai=no])
+  AC_MSG_RESULT([$micro_benchmark_have_clock_tai])
 
+  micro_benchmark_have_clock_process=
   AC_MSG_CHECKING([for CLOCK_PROCESS_CPUTIME_ID])
   AC_COMPILE_IFELSE(
    [AC_LANG_PROGRAM(
      [[#include <time.h>
      ]],
      [[clockid_t c = CLOCK_PROCESS_CPUTIME_ID]])],
-   [AC_DEFINE([HAVE_CLOCK_PROCESS_CPUTIME_ID], [1],
-     [The system has CLOCK_PROCESS_CPUTIME_ID])
-    AC_MSG_RESULT([yes])],
-   [AC_MSG_RESULT([no])])
+   [micro_benchmark_have_clock_process=yes
+    AC_DEFINE([HAVE_CLOCK_PROCESS_CPUTIME_ID], [1],
+     [The system has CLOCK_PROCESS_CPUTIME_ID])],
+   [micro_benchmark_have_clock_process=no])
+  AC_MSG_RESULT([$micro_benchmark_have_clock_process])
 
+  micro_benchmark_have_clock_thread=
   AC_MSG_CHECKING([for CLOCK_THREAD_CPUTIME_ID])
   AC_COMPILE_IFELSE(
    [AC_LANG_PROGRAM(
      [[#include <time.h>
      ]],
      [[clockid_t c = CLOCK_THREAD_CPUTIME_ID]])],
-   [AC_DEFINE([HAVE_CLOCK_THREAD_CPUTIME_ID], [1],
-     [The system has CLOCK_THREAD_CPUTIME_ID])
-    AC_MSG_RESULT([yes])],
-   [AC_MSG_RESULT([no])])
+   [micro_benchmark_have_clock_thread=yes
+    AC_DEFINE([HAVE_CLOCK_THREAD_CPUTIME_ID], [1],
+     [The system has CLOCK_THREAD_CPUTIME_ID])],
+   [micro_benchmark_have_clock_thread=no])
+  AC_MSG_RESULT([$micro_benchmark_have_clock_thread])
  ])
 
 AC_DEFUN([MICRO_BENCHMARK_CHECK_CLOCK_GETTIME],
@@ -710,4 +732,72 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_CLOCKS],
   MICRO_BENCHMARK_CHECK_ITIMER
   MICRO_BENCHMARK_CHECK_TIMER_T
   MICRO_BENCHMARK_CHECK_TIMERFD
+ ])
+
+AC_DEFUN([MICRO_BENCHMARK_CHECK_TEST_LOCALE],
+ [AC_MSG_CHECKING([for a suitable locale for tests])
+  mb_test_locale=C
+  AS_IF([locale -a | $FGREP -q en_US.UTF-8],
+   [mb_test_locale=en_US.UTF-8],
+   [locale -a | $FGREP -q C.UTF-8],
+   [mb_test_locale=C.UTF-8])
+  AC_MSG_RESULT([$mb_test_locale])
+  AC_SUBST([TEST_ENV_LOCALE], [$mb_test_locale])
+ ])
+
+AC_DEFUN([MICRO_BENCHMARK_PRINT_RESULT],
+ [AS_BOX([      MicroBenchmark $PACKAGE_VERSION: Build Options       ])
+  AS_ECHO([])
+
+  AS_ECHO(["Generic Options:"])
+  AS_ECHO_N(["  - Generate coverage report: ............... "])
+  AS_ECHO(["$micro_benchmark_enable_coverage"])
+  AS_ECHO_N(["  - Emit trace messages: .................... "])
+  AS_ECHO(["$micro_benchmark_have_traces"])
+  AS_ECHO([])
+
+  AS_ECHO(["Clock Features:"])
+  AS_ECHO_N(["  - Have CLOCK_TAI: ......................... "])
+  AS_ECHO(["$micro_benchmark_have_clock_tai"])
+  AS_ECHO_N(["  - Have CLOCK_PROCESS_CPUTIME_ID: .......... "])
+  AS_ECHO(["$micro_benchmark_have_clock_process"])
+  AS_ECHO_N(["  - Have CLOCK_THREAD_CPUTIME_ID: ........... "])
+  AS_ECHO(["$micro_benchmark_have_clock_thread"])
+  AS_ECHO_N(["  - Build timespec helpers: ................. "])
+  AS_ECHO(["$micro_benchmark_have_timespec"])
+  AS_ECHO_N(["  - Build timeval helpers: .................. "])
+  AS_ECHO(["$micro_benchmark_have_timeval"])
+  AS_ECHO([])
+
+  AS_ECHO(["Chronometers:"])
+  AS_ECHO_N(["  - clock-t: ................................ "])
+  AS_ECHO([yes])
+  AS_ECHO_N(["  - time-t: ................................. "])
+  AS_ECHO([yes])
+  AS_ECHO_N(["  - clock_gettime: .......................... "])
+  AS_ECHO(["$micro_benchmark_have_clock_gettime"])
+  AS_ECHO_N(["  - gettimeofday: ........................... "])
+  AS_ECHO(["$micro_benchmark_have_gettimeofday"])
+  AS_ECHO([])
+
+  AS_ECHO(["Timers:"])
+  AS_ECHO_N(["  - chrono-adapter: ......................... "])
+  AS_ECHO([yes])
+  AS_ECHO_N(["  - itimer: ................................. "])
+  AS_ECHO(["$micro_benchmark_have_itimer"])
+  AS_ECHO_N(["  - timer-t: ................................ "])
+  AS_ECHO(["$micro_benchmark_have_timer_t"])
+  AS_ECHO_N(["  - timerfd: ................................ "])
+  AS_ECHO(["$micro_benchmark_have_timerfd"])
+  AS_ECHO([])
+
+  AS_ECHO(["Bindings:"])
+  AS_ECHO_N(["  - C++: .................................... "])
+  AS_ECHO(["$micro_benchmark_enable_cxx"])
+  AS_ECHO_N(["  - Guile: .................................. "])
+  AS_ECHO(["$micro_benchmark_enable_guile"])
+  AS_ECHO([])
+
+  AS_BOX([           Now, you can run make -j           ])
+  AS_ECHO([])
  ])

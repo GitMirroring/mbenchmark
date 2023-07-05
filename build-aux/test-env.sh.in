@@ -21,8 +21,9 @@
 abs_top_srcdir='@abs_top_srcdir@'
 export abs_top_srcdir
 
-# Avoid localization differences on the test suite.
-LC_ALL=C
+# Ensure uniform localization environment
+unset LANGUAGE
+LC_ALL='@TEST_ENV_LOCALE@'
 export LC_ALL
 
 # Test tools
