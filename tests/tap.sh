@@ -50,8 +50,8 @@ print_version ()
 {
     echo "TAP version 13"
     if [ "x${BASH}" = "x" ]; then
-        echo '1..0 # Bash needed for this test, skipping...'
-        exit 77
+        echo '1..0 # SKIP bash needed for this test'
+        exit 0
     fi
 }
 

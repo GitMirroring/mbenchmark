@@ -25,6 +25,13 @@ set -e
 
 print_version
 
+if split --version && diff --version && mktemp --version; then
+    :
+else
+    echo "1..0 # SKIP needed for this test not found"
+    exit 0
+fi
+
 : ${SUITE_NAME:="print-test"}
 : ${TEST_NAME:="test-name"}
 : ${SKIP_ITERATIONS:=5}
