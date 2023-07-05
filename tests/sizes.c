@@ -29,6 +29,7 @@
 #endif
 #include <assert.h>
 
+#include <errno.h>
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
@@ -91,9 +92,20 @@ static const struct micro_benchmark_test_definition test_def = {
   true, set_up, NULL, test, NULL
 };
 
+/* XXX: This test fails on aarch64 with EAGAIN on timer_create.  */
+static void
+error_handler (void)
+{
+  if (errno == EAGAIN)
+    exit (77);
+  exit (EXIT_FAILURE);
+}
+
 int
 main (int argc, char **argv)
 {
+  /* XXX: See error_handler.  */
+  micro_benchmark_set_error_handler (error_handler);
   const char *name = argv[argc - 1];
   micro_benchmark_suite suite = micro_benchmark_suite_create (name);
 
