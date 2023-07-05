@@ -51,9 +51,13 @@
              (base32
               "0000000000000000000000000000000000000000000000000000"))))
   (arguments
-   (list #:configure-flags #~(list "--enable-coverage=auto")
-         #:make-flags #~(list (string-append "MB_MAINTAINER_ID="
-                                             #$(getenv "MB_MAINTAINER_ID")))
+   (list #:configure-flags #~(if #$(getenv "DISABLE_COVERAGE")
+                                 '()
+                                 (list "--enable-coverage=auto"))
+         #:make-flags #~ (let ((id #$(getenv "MB_MAINTAINER_ID")))
+                           (if id
+                               (list (string-append "MB_MAINTAINER_ID=" id))
+                               '()))
          #:phases #~(modify-phases %standard-phases
                       (add-after 'unpack 'add-external-sources
                         (lambda* (#:key inputs #:allow-other-keys)
@@ -99,7 +103,7 @@
                             (when (file-exists?
                                    "build-aux/mbenchmark-gcov.tar.gz")
                               (install-file "build-aux/mbenchmark-gcov.tar.gz"
-                               dist))))))))
+                                            dist))))))))
   (build-system gnu-build-system)
   (outputs '("out" "dist"))
   (inputs `(("gettext" ,gettext-minimal)

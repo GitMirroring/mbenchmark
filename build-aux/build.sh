@@ -22,9 +22,6 @@ set -x
 : ${MAKEOPTIONS:='-j'}
 : ${SRCDIR:=$(pwd)}
 : ${BUILDDIR:="${SRCDIR}/build"}
-: ${INSTDIR:="${BUILDDIR}/inst"}
-: ${RUN_EXAMPLES:=no}
-: ${REGEN_DOC_EXAMPLES:=no}
 
 cd ${SRCDIR}
 
@@ -49,7 +46,7 @@ fi
 
 cd ${BUILDDIR}
 if [ ! -e Makefile ]; then
-    "${SRCDIR}/configure" --prefix="${INSTDIR}" "$@"
+    "${SRCDIR}/configure" "$@"
 fi
 
 if [ "x${CLEAN-no}" != xno ]; then
@@ -57,12 +54,19 @@ if [ "x${CLEAN-no}" != xno ]; then
 fi
 
 make ${MAKEOPTIONS}
-make ${MAKEOPTIONS} check RUN_EXAMPLES="${RUN_EXAMPLES}"
-if [ "x${REGEN_DOC_EXAMPLES}" != xno ]; then
-   make regen-doc-examples
-fi
-make ${MAKEOPTIONS} info dvi pdf html
-make ${MAKEOPTIONS} distcheck
+make ${MAKEOPTIONS} check
 
-echo "MicroBenchmark is ready for distribution"
+echo '+==========================================================+'
+echo '|        MicroBenchmark has been built and tested          |'
+echo '+==========================================================+'
+echo '|                                                          |'
+echo '|             You can run the examples with:               |'
+echo '+----------------------------------------------------------+'
+echo '|                   make run-examples                      |'
+echo '+----------------------------------------------------------+'
+echo '|                                                          |'
+echo '| To install MicroBenchmark execute the following command: |'
+echo '+----------------------------------------------------------+'
+echo '|       [sudo] make install && make installcheck           |'
+echo '+==========================================================+'
 exit 0
