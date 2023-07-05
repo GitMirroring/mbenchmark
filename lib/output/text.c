@@ -72,8 +72,9 @@ write_execution_report (const char *suite_name, const char *test_name,
       micro_benchmark_clock_time elapsed =
         micro_benchmark_exec_report_total_time (report);
       /*  TODO: Extract time printing to its module  */
-      fprintf (out, "%s: %d.%09d seconds\n", _("Total-Time"),
-               (int) elapsed.seconds, (int) elapsed.nanoseconds);
+      double s = elapsed.seconds;
+      s += elapsed.nanoseconds / 1000000000.0;
+      fprintf (out, "%s: %f seconds\n", _("Total-Time"), s);
     }
 
   if (values->total_iterations)
