@@ -33,14 +33,20 @@
 #include <sys/time.h>
 #include <signal.h>
 
+#if HAVE_UU_ITIMER_WHICH_T
+typedef __itimer_which_t which_type;
+#else
+typedef int which_type;
+#endif
+
 static bool setitimer_called = false;
-static int setitimer_expected;
+static which_type setitimer_expected;
 static struct itimerval setitimer_value;
 static struct itimerval setitimer_old_value;
 static int setitimer_return = 0;
 
 int
-setitimer (int which, const struct itimerval *restrict n,
+setitimer (which_type which, const struct itimerval *restrict n,
            struct itimerval *restrict o)
 {
   assert (which == setitimer_expected);
@@ -54,12 +60,12 @@ setitimer (int which, const struct itimerval *restrict n,
 }
 
 static bool getitimer_called = false;
-static int getitimer_expected;
+static which_type getitimer_expected;
 static struct itimerval getitimer_value;
 static int getitimer_return = 0;
 
 int
-getitimer (int which, struct itimerval *restrict c)
+getitimer (which_type which, struct itimerval *restrict c)
 {
   assert (which == getitimer_expected);
   assert (!getitimer_called);

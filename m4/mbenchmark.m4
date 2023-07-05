@@ -427,8 +427,12 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_TIME_TYPES],
       AC_DEFINE([HAVE_STRUCT_TIMEVAL], [1],
        [struct timeval is available on this system])],
      [micro_benchmark_have_timeval=no],
-     [[#include <sys/time.h>
-     ]])
+     [[#include <sys/time.h>]])
+
+    AC_CHECK_TYPE([__itimer_which_t],
+     [AC_DEFINE([HAVE_UU_ITIMER_WHICH_T], [1],
+       [Determine if __itimer_which_t is used to mock get/setitimer])],
+     [], [[#include <sys/time.h>]])
    ],
    [micro_benchmark_have_sys_time=no
     micro_benchmark_have_timeval=no])
