@@ -43,6 +43,10 @@ void
 micro_benchmark_handle_error_ (const char *msgid)
 {
   assert (msgid);
-  perror (_(msgid));
+  int old_errno = errno;
+  const char *msgstr = _(msgid);
+  errno = old_errno;
+  perror (msgstr);
+  errno = old_errno;
   error_handler ();
 }
