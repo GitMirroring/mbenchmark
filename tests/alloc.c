@@ -41,7 +41,7 @@
 
 #ifndef __SANITIZE_ADDRESS__
 /* TODO: Adjust memory values  */
-#define MAX_MEMORY 1024 * 1024 * 5
+#define MAX_MEMORY 1024 * 1024 * 10
 #define MAX_POINTERS 1024 * 20
 #define ALIGN_VALUE sizeof (void *)
 
@@ -68,20 +68,26 @@ static int in_backtrace = 0;
 static size_t first_alloc = 0;
 static size_t last_alloc = 0;
 
+static void
+check_available_mem (void)
+{
+  if (heap_mem.last >= MAX_MEMORY)
+    {
+      fprintf (stderr, "Exhausted memory: %zu (%zu).\n", heap_mem.last,
+               (size_t) MAX_MEMORY);
+      abort ();
+    }
+}
+
 static void *
 get_ptr (size_t size)
 {
   if (size == 0)
     return NULL;
   while (((heap_mem.last + (size_t) heap_mem.buffer) % ALIGN_VALUE) != 0)
-    {
-      if (heap_mem.last >= MAX_MEMORY)
-        abort ();
-      heap_mem.last++;
-    }
+    heap_mem.last++;
 
-  if (heap_mem.last >= MAX_MEMORY)
-    abort ();
+  check_available_mem ();
 
 #ifdef HAVE_EXECINFO_H
   if (!in_backtrace)
@@ -102,14 +108,8 @@ get_ptr (size_t size)
 
   heap_mem.given[heap_mem.last_given++] = ret;
   while (((heap_mem.last + (size_t) heap_mem.buffer) % ALIGN_VALUE) != 0)
-    {
-      if (heap_mem.last >= MAX_MEMORY)
-        abort ();
-
-      heap_mem.last++;
-    }
-  if (heap_mem.last >= MAX_MEMORY)
-    abort ();
+    heap_mem.last++;
+  check_available_mem ();
   return ret;
 }
 

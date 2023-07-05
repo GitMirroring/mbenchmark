@@ -26,6 +26,8 @@ noinst_LTLIBRARIES += $(MB_OUTPUT)
 	%D%/lisp.c \
 	%D%/text.c \
 	$(END)
+%C%_liboutput_la_CPPFLAGS = $(AM_CPPFLAGS) $(LIBUNISTRING_CPPFLAGS)
+%C%_liboutput_la_LIBADD = $(LIBUNISTRING_LIBS)
 
 # Local Variables:
 # mode: makefile-automake

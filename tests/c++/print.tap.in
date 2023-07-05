@@ -89,8 +89,8 @@ test_equality ()
 
 test_console ()
 {
-    test_equality "Console, default values" 1 13
-    test_equality "Console, all values" 4 15
+    test_equality "Console, default values" 1 14
+    test_equality "Console, all values" 4 16
 }
 add_test test_console 2
 

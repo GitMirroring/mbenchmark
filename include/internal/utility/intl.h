@@ -25,10 +25,12 @@
 #ifdef ENABLE_NLS
 #include <libintl.h>
 #define N_(x) x
+#define P_(s, pl, n) dngettext(PACKAGE, s, pl, n)
 #define _(x) dgettext(PACKAGE, x)
 #else
 #define N_(x) x
 #define _(x) x
+#define P_(s, pl, n) (n == 1 ? s : pl)
 #endif
 
 #endif

@@ -21,6 +21,7 @@ top_builddir = ..
 XGETTEXT_OPTIONS = \
 	--keyword=_ \
 	--keyword=N_ \
+	--keyword=P_:1,2 \
 	--keyword=MB_HANDLE_ERROR:2 \
 	--keyword=MB_ERROR \
 	--keyword=MB_WARN \

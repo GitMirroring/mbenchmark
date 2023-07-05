@@ -25,6 +25,7 @@
              (guix packages)
              (gnu packages gettext)
              (gnu packages guile)
+             (gnu packages libunistring)
              (gnu packages pkg-config))
 
 (let ((base-url "https://download.savannah.nongnu.org/releases/mbenchmark"))
@@ -39,7 +40,8 @@
                 "0000000000000000000000000000000000000000000000000000"))))
     (build-system gnu-build-system)
     (inputs `(("gettext" ,gettext-minimal)
-              ("guile" ,guile-3.0-latest)))
+              ("guile" ,guile-3.0-latest)
+              ("libunistring" ,libunistring)))
     (native-inputs `(("pkg-config" ,pkg-config)))
     (home-page "https://www.nongnu.org/mbenchmark/")
     (synopsis "Library to measure the performance of code fragments")

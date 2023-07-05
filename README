@@ -38,15 +38,16 @@ COPYING by reference, contain the complete license text.
 
 * How to build a MicroBenchmark source tarball?
 
-To build MicroBenchmark from a source tarball, you need ythe following
+To build MicroBenchmark from a source tarball, you need the following
 software:
 
   - A Bourne Shell: e.g. GNU Bash.
   - A C99 compiler toolchain.
   - A make implementation: e.g. GNU Make.
   - sed, awk and grep for the build process and documentation tests.
-  - GNU Gettext: For native language support, it can be disabled with
-    the configure flag --disable-nls.
+  - GNU Gettext (Optional): For native language support, it can be
+    disabled with the configure flag --disable-nls.
+  - libunistring for Unicode handling.
   - A C++14 compiler (Optional): for C++ bindings.
   - GNU Guile 2.2+ (Optional): For Guile language bindings.
   - GNU Texinfo (Optional): For html documentation.

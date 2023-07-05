@@ -29,7 +29,7 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_COMMON_UTILITIES],
  ])
 
 AC_DEFUN([MICRO_BENCHMARK_CHECK_COMMON_FUNCTIONS],
- [AC_CHECK_FUNCS([open_memstream tmpfile], [], [])
+ [AC_CHECK_FUNCS([open_memstream tmpfile vasprintf], [], [])
   AC_CHECK_FUNCS([getopt_long], [], [AC_MSG_ERROR([getopt_long needed])])
  ])
 
@@ -406,6 +406,81 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_LIBM],
   AC_SEARCH_LIBS([pow], [m], [LIBM_LIBS=$LIBS], [AC_MSG_ERROR([pow not found])])
   AC_SUBST([LIBM_LIBS], [$LIBM_LIBS])
   LIBS=$oldLIBS
+ ])
+
+AC_DEFUN([MICRO_BENCHMARK_CHECK_LIBUNISTRING],
+ [LIBUNISTRING_CPPFLAGS=
+  AC_ARG_WITH([libunistring],
+   [AS_HELP_STRING([--with-libunistring=DIR],
+     [Provide libunistring installation prefix DIR])],
+   [micro_benchmark_with_unistring=$withval],
+   [micro_benchmark_with_unistring=])
+
+  AC_ARG_WITH([libunistring-include],
+   [AS_HELP_STRING([--with-libunistring-include=DIR],
+     [Provide libunistring installation include DIR])],
+   [micro_benchmark_with_unistring_include=$withval],
+   [AS_IF([test "x$micro_benchmark_with_unistring" != x],
+     [micro_benchmark_with_unistring_include="$micro_benchmark_with_unistring"/include],
+     [micro_benchmark_with_unistring_include=])
+   ])
+
+  AC_ARG_WITH([libunistring-libs],
+   [AS_HELP_STRING([--with-libunistring-libs=DIR],
+     [Provide libunistring installation lib DIR])],
+   [micro_benchmark_with_unistring_libs=$withval],
+   [AS_IF([test "x$micro_benchmark_with_unistring" != x],
+     [micro_benchmark_with_unistring_libs="$micro_benchmark_with_unistring"/lib],
+     [micro_benchmark_with_unistring_libs=])
+   ])
+
+  oldCPPFLAGS=$CPPFLAGS
+  CPPFLAGS=
+  AS_IF([test "x$micro_benchmark_with_unistring_include" != x],
+   [CPPFLAGS="-I$micro_benchmark_with_unistring_include"])
+
+  AC_CHECK_HEADERS([unitypes.h unistr.h uniconv.h], [],
+   [AC_MSG_ERROR([libunistring headers not found])])
+  AC_CHECK_HEADERS([uniwidth.h uninorm.h unistdio.h], [],
+   [AC_MSG_ERROR([libunistring headers not found])])
+
+  oldLIBS=$LIBS
+  LIBS=
+  AS_IF([test "x$micro_benchmark_with_unistring_libs" != x],
+   [LIBS="-L $micro_benchmark_with_unistring_libs"])
+  LIBS="$LIBS -lunistring"
+  AC_LANG_PUSH([C])
+  AC_MSG_CHECKING([libunistring provides needed functions])
+  AC_LINK_IFELSE(
+   [AC_LANG_PROGRAM(
+     [[#include <stdio.h>
+       #include <stdlib.h>
+
+       #include <unitypes.h>
+       #include <unistr.h>
+       #include <uniconv.h>
+       #include <uniwidth.h>
+       #include <uninorm.h>
+       #include <unistdio.h>
+     ]],
+     [[uint8_t *str = u8_strconv_from_locale ("test");
+       size_t s = u8_strlen (str);
+       size_t w = u8_strwidth (str, locale_charset ());
+       uint8_t *n = u8_normalize (UNINORM_NFC, str, s, NULL, NULL);
+       int ret = ulc_fprintf (stdout, "%U", n);
+       free (n);
+       free (str);
+     ]])],
+    [LIBUNISTRING_LIBS=$LIBS
+     LIBUNISTRING_CPPFLAGS=$CPPFLAGS
+     AC_MSG_RESULT([yes])],
+    [AC_MSG_FAILURE([some functions are not available])])
+  AC_LANG_POP([C])
+
+  AC_SUBST([LIBUNISTRING_LIBS], [$LIBUNISTRING_LIBS])
+  AC_SUBST([LIBUNISTRING_CPPFLAGS], [$LIBUNISTRING_CPPFLAGS])
+  LIBS=$oldLIBS
+  CPPFLAGS=$oldCPPFLAGS
  ])
 
 AC_DEFUN([MICRO_BENCHMARK_CHECK_TIME_TYPES],

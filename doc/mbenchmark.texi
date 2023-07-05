@@ -90,6 +90,9 @@ Lesser General Public License, Version 3 or any later version.
 
 - Installation
 * Requirements::                 Software needed.
+* Runtime Requirements::         MicroBenchmark Dependencies.
+* Build Requirements::           Build Time Dependencies.
+* Build From VCS Requirements::  Extra Dependencies.
 * Configuration::                Available options at build time.
 
 - Advanced Usage
@@ -821,6 +824,8 @@ process and the specific available configuration options.
 @node Requirements
 @section Requirements
 
+@node Runtime Requirements
+@subsection Runtime Requirements
 MicroBenchmark depends on the following software to run:
 
 @itemize
@@ -830,6 +835,12 @@ C library
 Several functions from the library are used at runtime.  These include
 mathematical functions for the statistical calculations.  Some
 configurations may use realtime facilities from the system.
+
+@item
+GNU@tie{}libunistring
+
+Output facilities use GNU@tie{}libunistring for character
+manipulation.
 
 @item
 C++ Standard Library (Optional)
@@ -844,6 +855,9 @@ GNU Guile (Optional)
 Guile binding uses the modern foreign function interface, which was
 introduced with Guile 2.2.
 @end itemize
+
+@node Build Requirements
+@subsection Build Requirements
 
 The generic build process from MicroBenchmark from a released source
 tarball have a reduced set of dependencies.  These are the packages
@@ -933,6 +947,9 @@ from 13.0.1 and 14.0.6 work removing one @code{--source-prefix}
 option.}.
 @end itemize
 
+@node Build From VCS Requirements
+@subsection Build From VCS Requirements
+
 There are some additional dependencies to build the MicroBenchmark
 from the @url{https://git-scm.com,git} repository, in addition to git
 itself.  You might also need some of the following software to compile
@@ -998,31 +1015,6 @@ as @code{--prefix}, @code{--libdir} and so on, the generated
 @code{--disable-assert}
 
 Disable assertions on the code.
-
-@item
-@code{--disable-traces}
-
-Do not emit trace level log calls on the code.
-
-@item
-@code{--with-log-level=LEVEL}
-
-Select the default log level for the library.  The following levels
-are available.  Each level includes the previous ones.
-@itemize
-@item
-@code{error}: Only error messages are shown.
-@item
-@code{warn}: Warning messages are emitted to the log output.
-@item
-@code{info}: Messages about the current execution status are emitted
-to the log output.
-@item
-@code{debug}: Debugging information is emitted to the log output.
-@item
-@code{trace}: Detailed information at each step of the suite execution
-is emitted to the log output.
-@end itemize
 
 @item
 @code{--enable-clock-gettime}
@@ -1091,6 +1083,40 @@ or checking the tools needed for the coverage report generation will
 disable the generation of the report.
 
 The coverage report is disabled by default.
+
+@item
+@code{--disable-traces}
+
+Do not emit trace level log calls on the code.
+
+@item
+@code{--with-log-level=LEVEL}
+
+Select the default log level for the library.  The following levels
+are available.  Each level includes the previous ones.
+@itemize
+@item
+@code{error}: Only error messages are shown.
+@item
+@code{warn}: Warning messages are emitted to the log output.
+@item
+@code{info}: Messages about the current execution status are emitted
+to the log output.
+@item
+@code{debug}: Debugging information is emitted to the log output.
+@item
+@code{trace}: Detailed information at each step of the suite execution
+is emitted to the log output.
+@end itemize
+
+@item
+@code{--with-libunistring=}@var{DIR}
+@item
+@code{--with-libunistring-include=}@var{INCLUDEDIR}
+@item
+@code{--with-libunistring-libs=}@var{LIBDIR}
+
+Select the libunistring installation used.
 @end itemize
 
 @c ================================================================

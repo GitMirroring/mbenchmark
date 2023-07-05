@@ -40,11 +40,17 @@ mbstate_
 mbstate_constraints_
 mbstats_collector_
 micro_benchmark_exec_report_
+micro_benchmark_report_
+micro_benchmark_test_report_
+output_field
+output_row
+output_table
 report
 size_t
 time_t
 timer_data
 timer_t
+uint8_t
 EOF
 )"
 
