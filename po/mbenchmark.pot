@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mbenchmark 0.0\n"
 "Report-Msgid-Bugs-To: bug-mbenchmark@nongnu.org\n"
-"POT-Creation-Date: 2023-07-02 06:35+0200\n"
+"POT-Creation-Date: 2023-07-06 00:07+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 #: include/internal/utility/dynamic-array.h:64
 msgid "Size overflow"
@@ -105,8 +106,8 @@ msgstr ""
 msgid "Error adding signal handler"
 msgstr ""
 
-#: lib/clock/itimer.c:168 lib/clock/itimer.c:217 lib/clock/timerfd.c:162
-#: lib/clock/timerfd.c:214 lib/clock/timer-t.c:162 lib/clock/timer-t.c:208
+#: lib/clock/itimer.c:168 lib/clock/itimer.c:217 lib/clock/timer-t.c:162
+#: lib/clock/timer-t.c:208 lib/clock/timerfd.c:162 lib/clock/timerfd.c:214
 msgid "Error arming timer"
 msgstr ""
 
@@ -114,7 +115,7 @@ msgstr ""
 msgid "Multiple timers are not allowed by itimer"
 msgstr ""
 
-#: lib/clock/itimer.c:185 lib/clock/timerfd.c:183 lib/clock/timer-t.c:178
+#: lib/clock/itimer.c:185 lib/clock/timer-t.c:178 lib/clock/timerfd.c:183
 msgid "Error disarming timer"
 msgstr ""
 
@@ -122,8 +123,29 @@ msgstr ""
 msgid "Multiple timers of the same clock are not allowed by itimer"
 msgstr ""
 
-#: lib/clock/itimer.c:237 lib/clock/timerfd.c:234 lib/clock/timer-t.c:222
+#: lib/clock/itimer.c:237 lib/clock/timer-t.c:222 lib/clock/timerfd.c:234
 msgid "Error checking timer"
+msgstr ""
+
+#: lib/clock/time-t.c:91 lib/clock/time-t.c:102 lib/clock/time-t.c:116
+msgid "Unable to get time_t value"
+msgstr ""
+
+#: lib/clock/time-t.c:149
+#, c-format
+msgid "time_t only implements realtime but %d was provided\n"
+msgstr ""
+
+#: lib/clock/timer-t.c:98
+msgid "Unable to get clock resolution.\n"
+msgstr ""
+
+#: lib/clock/timer-t.c:125
+msgid "Error creating timer"
+msgstr ""
+
+#: lib/clock/timer-t.c:141
+msgid "Error releasing timer"
 msgstr ""
 
 #: lib/clock/timer.c:97
@@ -160,27 +182,6 @@ msgstr ""
 
 #: lib/clock/timerfd.c:141
 msgid "Error closing timerfd"
-msgstr ""
-
-#: lib/clock/timer-t.c:98
-msgid "Unable to get clock resolution.\n"
-msgstr ""
-
-#: lib/clock/timer-t.c:125
-msgid "Error creating timer"
-msgstr ""
-
-#: lib/clock/timer-t.c:141
-msgid "Error releasing timer"
-msgstr ""
-
-#: lib/clock/time-t.c:91 lib/clock/time-t.c:102 lib/clock/time-t.c:116
-msgid "Unable to get time_t value"
-msgstr ""
-
-#: lib/clock/time-t.c:149
-#, c-format
-msgid "time_t only implements realtime but %d was provided\n"
 msgstr ""
 
 #: lib/log/log.c:120
@@ -227,6 +228,7 @@ msgid "Invalid iteration unit %d.\n"
 msgstr ""
 
 #: lib/output/common.c:43 lib/output/common.c:59 lib/output/common.c:83
+#: lib/output/console.c:108
 msgid "*"
 msgstr ""
 
@@ -239,7 +241,7 @@ msgstr ""
 msgid "'"
 msgstr ""
 
-#: lib/output/common.c:64 lib/output/console.c:298 lib/output/lisp.c:107
+#: lib/output/common.c:64 lib/output/console.c:536 lib/output/lisp.c:140
 msgid "s"
 msgstr ""
 
@@ -275,215 +277,330 @@ msgstr ""
 msgid "ns²"
 msgstr ""
 
-#: lib/output/console.c:55
-msgid "μ/σ²/σ"
-msgstr ""
-
-#: lib/output/console.c:58
-msgid "μ/σ"
-msgstr ""
-
-#: lib/output/console.c:61
-msgid "μ/σ²"
-msgstr ""
-
-#: lib/output/console.c:64
-msgid "σ²/σ"
-msgstr ""
-
-#: lib/output/console.c:67
-msgid "μ"
-msgstr ""
-
-#: lib/output/console.c:70
-msgid "σ²"
-msgstr ""
-
-#: lib/output/console.c:73
-msgid "σ"
-msgstr ""
-
-#: lib/output/console.c:76
+#: lib/output/console.c:107
 msgid "Cannot convert stat value to string"
 msgstr ""
 
-#: lib/output/console.c:89
-#, c-format
-msgid "Suite: %s (%zu tests)\n"
+#: lib/output/console.c:111
+msgid "μ/σ²/σ"
 msgstr ""
 
-#: lib/output/console.c:91
-msgid "Test Name"
-msgstr ""
-
-#: lib/output/console.c:93
-msgid "Total It."
-msgstr ""
-
-#: lib/output/console.c:96 lib/output/text.c:94
-msgid "Iterations"
-msgstr ""
-
-#: lib/output/console.c:99
-msgid "It.Time"
-msgstr ""
-
-#: lib/output/console.c:103
-msgid "Samp.Total"
-msgstr ""
-
-#: lib/output/console.c:106 lib/output/text.c:100
-msgid "Samples"
-msgstr ""
-
-#: lib/output/console.c:109
-msgid "Samp. Time"
-msgstr ""
-
-#: lib/output/console.c:113
-msgid "Samp.Iter."
+#: lib/output/console.c:114
+msgid "μ/σ"
 msgstr ""
 
 #: lib/output/console.c:117
-msgid "Total Time"
+msgid "μ/σ²"
 msgstr ""
 
 #: lib/output/console.c:120
-msgid "Sizes"
+msgid "σ²/σ"
 msgstr ""
 
-#: lib/output/console.c:152 lib/output/console.c:202
+#: lib/output/console.c:123
+msgid "μ"
+msgstr ""
+
+#: lib/output/console.c:126
+msgid "σ²"
+msgstr ""
+
+#: lib/output/console.c:129
+msgid "σ"
+msgstr ""
+
+#: lib/output/console.c:174
+msgid "Error formatting string"
+msgstr ""
+
+#: lib/output/console.c:183
+msgid "Error formatting data"
+msgstr ""
+
+#: lib/output/console.c:186 lib/output/console.c:379
+msgid "Error placing end sentinel"
+msgstr ""
+
+#: lib/output/console.c:189
+msgid "Error flushing stream"
+msgstr ""
+
+#: lib/output/console.c:196 lib/output/console.c:391 lib/output/console.c:412
+msgid "Error closing stream"
+msgstr ""
+
+#: lib/output/console.c:204 lib/output/console.c:388
+msgid "Error opening memstream"
+msgstr ""
+
+#: lib/output/console.c:214 lib/output/console.c:400
+msgid "Error opening temporary file"
+msgstr ""
+
+#: lib/output/console.c:222 lib/output/console.c:408
+msgid "Error reading data"
+msgstr ""
+
+#: lib/output/console.c:271 lib/output/console.c:322
 #, c-format
 msgid "%.*f%s/%.*f%s/%.*f%s"
 msgstr ""
 
-#: lib/output/console.c:158 lib/output/console.c:163 lib/output/console.c:168
-#: lib/output/console.c:208 lib/output/console.c:213 lib/output/console.c:218
+#: lib/output/console.c:278 lib/output/console.c:284 lib/output/console.c:289
+#: lib/output/console.c:329 lib/output/console.c:335 lib/output/console.c:340
 #, c-format
 msgid "%.*f%s/%.*f%s"
 msgstr ""
 
-#: lib/output/console.c:174 lib/output/console.c:179 lib/output/console.c:184
-#: lib/output/console.c:224 lib/output/console.c:229 lib/output/console.c:234
+#: lib/output/console.c:295 lib/output/console.c:300 lib/output/console.c:305
+#: lib/output/console.c:346 lib/output/console.c:351 lib/output/console.c:356
 #, c-format
 msgid "%.*f%s"
 msgstr ""
 
-#: lib/output/console.c:314
+#. TRANSLATORS: This msgid is used together with...[1]
+#: lib/output/console.c:366
+#, c-format
+msgid "{%zu"
+msgstr ""
+
+#: lib/output/console.c:367 lib/output/console.c:373 lib/output/console.c:377
+msgid "Error formatting size array"
+msgstr ""
+
+#. TRANSLATORS: [1]... this other msgid, to concatenate the
+#. dimensional vector.  The sequence ends with...[2]
+#: lib/output/console.c:372
+#, c-format
+msgid ",%zu"
+msgstr ""
+
+#. TRANSLATORS: [2]... this other msgid.
+#: lib/output/console.c:376
+#, c-format
+msgid "}"
+msgstr ""
+
+#: lib/output/console.c:436
+msgid "Test Name"
+msgstr ""
+
+#: lib/output/console.c:439
+msgid "Total It."
+msgstr ""
+
+#: lib/output/console.c:442 lib/output/text.c:95
+msgid "Iterations"
+msgstr ""
+
+#: lib/output/console.c:445
+#, c-format
+msgid "It.Time (%s)"
+msgstr ""
+
+#: lib/output/console.c:449
+msgid "Total S."
+msgstr ""
+
+#: lib/output/console.c:452 lib/output/text.c:101
+msgid "Samples"
+msgstr ""
+
+#: lib/output/console.c:455
+#, c-format
+msgid "S.Time (%s)"
+msgstr ""
+
+#: lib/output/console.c:459
+#, c-format
+msgid "S.Iter. (%s)"
+msgstr ""
+
+#: lib/output/console.c:463
+msgid "Total Time"
+msgstr ""
+
+#: lib/output/console.c:466
+msgid "Sizes"
+msgstr ""
+
+#: lib/output/console.c:547
 msgid "∅"
 msgstr ""
 
-#: lib/output/console.c:330
-#, c-format
-msgid "%s: Extra data"
+#: lib/output/console.c:564
+msgid "--"
 msgstr ""
 
-#: lib/output/console.c:337
-#, c-format
-msgid "Start of %s\n"
+#: lib/output/console.c:619 lib/output/console.c:633 lib/output/lisp.c:89
+msgid "Out of memory"
 msgstr ""
 
-#: lib/output/console.c:339
+#: lib/output/console.c:671
+msgid "Column too big"
+msgstr ""
+
+#: lib/output/console.c:687 lib/output/console.c:691 lib/output/console.c:734
+msgid "Error writing separator"
+msgstr ""
+
+#: lib/output/console.c:708
+msgid "Error filling blanks"
+msgstr ""
+
+#: lib/output/console.c:729 lib/output/console.c:739 lib/output/console.c:745
+msgid "Error writing report data"
+msgstr ""
+
+#: lib/output/console.c:757
+msgid " | "
+msgstr ""
+
+#: lib/output/console.c:760 lib/output/console.c:762 lib/output/console.c:772
+msgid "="
+msgstr ""
+
+#: lib/output/console.c:767 lib/output/console.c:808 lib/output/console.c:818
+msgid "-"
+msgstr ""
+
+#: lib/output/console.c:785
+#, c-format
+msgid "%s: Extra data\n"
+msgstr ""
+
+#: lib/output/console.c:786
+msgid "Error writing extra data"
+msgstr ""
+
+#: lib/output/console.c:794
+#, c-format
+msgid "%s\n"
+msgstr ""
+
+#: lib/output/console.c:796
 #, c-format
 msgid "%s=\"%s\"\n"
 msgstr ""
 
-#: lib/output/console.c:341
+#: lib/output/console.c:798
+msgid "_"
+msgstr ""
+
+#: lib/output/console.c:846
 #, c-format
-msgid "End of %s\n"
+msgid "%s: %s (%zu %s)\n"
 msgstr ""
 
-#: lib/output/lisp.c:79
-msgid "execution"
+#: lib/output/console.c:846 lib/output/text.c:48
+msgid "Suite"
 msgstr ""
 
-#: lib/output/lisp.c:79
-msgid "number"
+#: lib/output/console.c:848
+msgid "test execution"
+msgid_plural "test executions"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/output/console.c:849
+msgid "Error writing console report"
 msgstr ""
 
-#: lib/output/lisp.c:84 lib/output/lisp.c:259 lib/output/lisp.c:288
-msgid "name"
+#: lib/output/lisp.c:84
+msgid "Error writing numeric data\n"
 msgstr ""
 
 #: lib/output/lisp.c:94
+msgid "Error writing non-localized numeric data\n"
+msgstr ""
+
+#: lib/output/lisp.c:108
+msgid "execution"
+msgstr ""
+
+#: lib/output/lisp.c:109
+msgid "number"
+msgstr ""
+
+#: lib/output/lisp.c:114 lib/output/lisp.c:298 lib/output/lisp.c:327
+msgid "name"
+msgstr ""
+
+#: lib/output/lisp.c:124
 msgid "dimensions"
 msgstr ""
 
-#: lib/output/lisp.c:106
+#: lib/output/lisp.c:139
 msgid "total-time"
 msgstr ""
 
-#: lib/output/lisp.c:113
+#: lib/output/lisp.c:146
 msgid "total-iterations"
 msgstr ""
 
-#: lib/output/lisp.c:119 lib/output/text.c:151 lib/output/text.c:154
-#: lib/output/text.c:157
+#: lib/output/lisp.c:153 lib/output/text.c:152 lib/output/text.c:155
+#: lib/output/text.c:158
 msgid "iterations"
 msgstr ""
 
-#: lib/output/lisp.c:125
+#: lib/output/lisp.c:159
 msgid "total-samples"
 msgstr ""
 
-#: lib/output/lisp.c:131
+#: lib/output/lisp.c:166
 msgid "used-samples"
 msgstr ""
 
-#: lib/output/lisp.c:142
+#: lib/output/lisp.c:178
 msgid "iteration-time"
 msgstr ""
 
-#: lib/output/lisp.c:144 lib/output/lisp.c:168 lib/output/lisp.c:189
+#: lib/output/lisp.c:180 lib/output/lisp.c:205 lib/output/lisp.c:227
 msgid "mean"
 msgstr ""
 
-#: lib/output/lisp.c:147 lib/output/lisp.c:171 lib/output/lisp.c:192
+#: lib/output/lisp.c:185 lib/output/lisp.c:210 lib/output/lisp.c:230
 msgid "std-deviation"
 msgstr ""
 
-#: lib/output/lisp.c:151 lib/output/lisp.c:175 lib/output/lisp.c:196
+#: lib/output/lisp.c:188 lib/output/lisp.c:213 lib/output/lisp.c:234
 msgid "variance"
 msgstr ""
 
-#: lib/output/lisp.c:165
+#: lib/output/lisp.c:202
 msgid "sample-time"
 msgstr ""
 
-#: lib/output/lisp.c:186
+#: lib/output/lisp.c:224
 msgid "sample-iterations"
 msgstr ""
 
-#: lib/output/lisp.c:205
+#: lib/output/lisp.c:244
 msgid "custom-meters"
 msgstr ""
 
-#: lib/output/lisp.c:205
+#: lib/output/lisp.c:244
 msgid "total"
 msgstr ""
 
-#: lib/output/lisp.c:214
+#: lib/output/lisp.c:253
 msgid "meter"
 msgstr ""
 
-#: lib/output/lisp.c:259
+#: lib/output/lisp.c:298
 msgid "test"
 msgstr ""
 
-#: lib/output/lisp.c:271
+#: lib/output/lisp.c:310
 msgid "number-of-runs"
 msgstr ""
 
-#: lib/output/lisp.c:288
+#: lib/output/lisp.c:327
 msgid "suite"
 msgstr ""
 
-#: lib/output/lisp.c:299
+#: lib/output/lisp.c:338
 msgid "number-of-tests"
-msgstr ""
-
-#: lib/output/text.c:48
-msgid "Suite"
 msgstr ""
 
 #: lib/output/text.c:49
@@ -498,63 +615,63 @@ msgstr ""
 msgid "Test-Dimensions"
 msgstr ""
 
-#: lib/output/text.c:75
+#: lib/output/text.c:77
 msgid "Total-Time"
 msgstr ""
 
-#: lib/output/text.c:82
+#: lib/output/text.c:83
 msgid "Total-Iterations"
 msgstr ""
 
-#: lib/output/text.c:88
+#: lib/output/text.c:89
 msgid "Total-Samples"
 msgstr ""
 
-#: lib/output/text.c:112
+#: lib/output/text.c:113
 msgid "Iteration-Time"
 msgstr ""
 
-#: lib/output/text.c:115
+#: lib/output/text.c:116
 msgid "Iteration-Time-Dev"
 msgstr ""
 
-#: lib/output/text.c:119
+#: lib/output/text.c:120
 msgid "Iteration-Time-Var"
 msgstr ""
 
-#: lib/output/text.c:133
+#: lib/output/text.c:134
 msgid "Sample-Time"
 msgstr ""
 
-#: lib/output/text.c:136
+#: lib/output/text.c:137
 msgid "Sample-Time-Dev"
 msgstr ""
 
-#: lib/output/text.c:140
+#: lib/output/text.c:141
 msgid "Sample-Time-Var"
 msgstr ""
 
-#: lib/output/text.c:150
+#: lib/output/text.c:151
 msgid "Iterations-Sample"
 msgstr ""
 
-#: lib/output/text.c:153
+#: lib/output/text.c:154
 msgid "Iterations-Sample-Dev"
 msgstr ""
 
-#: lib/output/text.c:156
+#: lib/output/text.c:157
 msgid "Iterations-Sample-Var"
 msgstr ""
 
-#: lib/output/text.c:169 lib/output/text.c:171
+#: lib/output/text.c:170 lib/output/text.c:172
 msgid "Meter"
 msgstr ""
 
-#: lib/output/text.c:203
+#: lib/output/text.c:204
 msgid "Suite Name"
 msgstr ""
 
-#: lib/output/text.c:205
+#: lib/output/text.c:206
 msgid "Number of tests"
 msgstr ""
 
@@ -564,7 +681,7 @@ msgid "Sample %zu has zero time.\n"
 msgstr ""
 
 #: lib/stats/basic.c:319
-msgid "Unable to calculate statistics without samples"
+msgid "Unable to calculate statistics without samples\n"
 msgstr ""
 
 #: lib/stats/collector.c:323
@@ -577,16 +694,16 @@ msgstr ""
 msgid "Iterations skipped: %zu\n"
 msgstr ""
 
-#: src/registry.c:45
+#: src/registry.c:46
 #, c-format
 msgid "Registering test %s onto suite %s\n"
 msgstr ""
 
-#: src/registry.c:58
+#: src/registry.c:59
 msgid "Self-Test"
 msgstr ""
 
-#: src/registry.c:97
+#: src/registry.c:98
 msgid "Unable to allocate memory"
 msgstr ""
 
@@ -616,12 +733,17 @@ msgstr ""
 msgid "micro_benchmark_suite_run was called twice on the suite %s (%p).\n"
 msgstr ""
 
-#: src/test/runner.c:220 src/test/runner.c:227
+#: src/test/runner.c:207
+#, c-format
+msgid "Skipping test case \"%s\"...\n"
+msgstr ""
+
+#: src/test/runner.c:227 src/test/runner.c:234
 #, c-format
 msgid "Running test \"%s\"...\n"
 msgstr ""
 
-#: src/test/runner.c:254
+#: src/test/runner.c:261
 #, c-format
 msgid "End of test \"%s\".\n"
 msgstr ""
@@ -930,17 +1052,32 @@ msgstr ""
 msgid "Error: stat parameter %s is not valid\n"
 msgstr ""
 
-#: src/utility/main.c:454
+#: src/utility/main.c:379
 #, c-format
-msgid "%s %s\n"
+msgid "Enabling test %s\n"
+msgstr ""
+
+#: src/utility/main.c:382 src/utility/main.c:390
+#, c-format
+msgid "Test %s not found.\n"
+msgstr ""
+
+#: src/utility/main.c:387
+#, c-format
+msgid "Disabling test %s\n"
 msgstr ""
 
 #: src/utility/main.c:464
 #, c-format
+msgid "%s %s\n"
+msgstr ""
+
+#: src/utility/main.c:474
+#, c-format
 msgid "Running suite %s...\n"
 msgstr ""
 
-#: src/utility/main.c:467
+#: src/utility/main.c:477
 #, c-format
 msgid "Writing suite %s report...\n"
 msgstr ""

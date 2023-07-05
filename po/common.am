@@ -53,6 +53,8 @@ update-POTFILES.in:
 	$(AM_V_at)echo "Updating POTFILES.in..."; \
 	  cat '$(srcdir)/po/POTFILES.header' > '$(srcdir)/po/POTFILES.in.t'; \
 	  ( cd '$(srcdir)' ; \
+	    LC_ALL=C; \
+	    export LC_ALL; \
 	    find src lib include/internal -type f \
 	       '(' -name '*.c' -o -name '*.h' ')' -print \
 	    | sort >> po/POTFILES.in.t ) \
