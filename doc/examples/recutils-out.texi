@@ -25,64 +25,64 @@ The usual output looks like this:
 Suite: recutils
 Test: Self-Test
 Test-Case: empty
-Total-Time: 0.303397846 seconds
+Total-Time: 0.330962 seconds
 Iterations: 65536
-Iteration-Time: 19.425912 ns
-Iteration-Time-Dev: 2.687738 ns
+Iteration-Time: 21.889642 ns
+Iteration-Time-Dev: 3.465406 ns
 
 
 Suite: recutils
 Test: Self-Test
 Test-Case: barrier
-Total-Time: 0.314192789 seconds
+Total-Time: 0.336391 seconds
 Iterations: 65536
-Iteration-Time: 20.200190 ns
-Iteration-Time-Dev: 0.941692 ns
+Iteration-Time: 22.075144 ns
+Iteration-Time-Dev: 1.480519 ns
 
 
 Suite: recutils
 Test: Self-Test
 Test-Case: read+write
-Total-Time: 0.315518860 seconds
+Total-Time: 0.338262 seconds
 Iterations: 65536
-Iteration-Time: 27.361834 ns
-Iteration-Time-Dev: 0.953107 ns
+Iteration-Time: 28.806907 ns
+Iteration-Time-Dev: 1.788922 ns
 
 
 Suite: recutils
 Test: Self-Test
 Test-Case: addition
-Total-Time: 0.316111003 seconds
+Total-Time: 0.335605 seconds
 Iterations: 65536
-Iteration-Time: 33.077778 ns
-Iteration-Time-Dev: 22.562249 ns
+Iteration-Time: 31.240347 ns
+Iteration-Time-Dev: 1.614777 ns
 
 
 Suite: recutils
 Test: Self-Test
 Test-Case: multiplication
-Total-Time: 0.316447391 seconds
+Total-Time: 0.336565 seconds
 Iterations: 65536
-Iteration-Time: 31.680725 ns
-Iteration-Time-Dev: 0.870404 ns
+Iteration-Time: 33.552166 ns
+Iteration-Time-Dev: 0.872344 ns
 
 
 Suite: recutils
 Test: Self-Test
 Test-Case: empty
-Total-Time: 0.315756593 seconds
+Total-Time: 0.336429 seconds
 Iterations: 65536
-Iteration-Time: 20.315918 ns
-Iteration-Time-Dev: 0.419352 ns
+Iteration-Time: 22.165482 ns
+Iteration-Time-Dev: 1.831835 ns
 
 
 Suite: recutils
 Test: test
 Test-Case: test
-Total-Time: 5.083660834 seconds
-Iterations: 3846
-Iteration-Time: 1.294198 ms
-Iteration-Time-Dev: 0.035566 ms
+Total-Time: 5.087685 seconds
+Iterations: 4019
+Iteration-Time: 1.244888 ms
+Iteration-Time-Dev: 0.070221 ms
 
 
 @end verbatim
@@ -99,140 +99,140 @@ Suite: recutils
 Test: Self-Test
 Test-Case: empty
 Test-Dimensions: (0)
-Total-Time: 0.316083677 seconds
+Total-Time: 0.313433 seconds
 Total-Iterations: 65536
 Total-Samples: 57
 Iterations: 65536
 Samples: 57
-Iteration-Time: 20.619379 ns
-Iteration-Time-Dev: 4.345189 ns
-Iteration-Time-Var: 18.880667 ns²
-Sample-Time: 23.251895 μs
-Sample-Time-Dev: 13.501455 μs
-Sample-Time-Var: 182.289296 μs²
+Iteration-Time: 21.266609 ns
+Iteration-Time-Dev: 3.854903 ns
+Iteration-Time-Var: 14.860275 ns²
+Sample-Time: 24.024211 μs
+Sample-Time-Dev: 14.308473 μs
+Sample-Time-Var: 204.732392 μs²
 Iterations-Sample: 1149.754386 iterations
-Iterations-Sample-Def: 638.509768 iterations
-Iterations-Sample-Var: 407694.724311 iterations
+Iterations-Sample-Dev: 658.869331 iterations
+Iterations-Sample-Var: 434108.795739 iterations
 
 
 Suite: recutils
 Test: Self-Test
 Test-Case: barrier
 Test-Dimensions: (1)
-Total-Time: 0.329088505 seconds
+Total-Time: 0.324264 seconds
 Total-Iterations: 65536
-Total-Samples: 58
+Total-Samples: 57
 Iterations: 65536
-Samples: 58
-Iteration-Time: 21.206095 ns
-Iteration-Time-Dev: 0.859214 ns
-Iteration-Time-Var: 0.738249 ns²
-Sample-Time: 23.939172 μs
-Sample-Time-Dev: 13.519003 μs
-Sample-Time-Var: 182.763454 μs²
-Iterations-Sample: 1129.931034 iterations
-Iterations-Sample-Def: 632.425569 iterations
-Iterations-Sample-Var: 399962.100423 iterations
+Samples: 57
+Iteration-Time: 22.271273 ns
+Iteration-Time-Dev: 1.055291 ns
+Iteration-Time-Var: 1.113640 ns²
+Sample-Time: 25.427140 μs
+Sample-Time-Dev: 14.430901 μs
+Sample-Time-Var: 208.250895 μs²
+Iterations-Sample: 1149.754386 iterations
+Iterations-Sample-Dev: 653.540940 iterations
+Iterations-Sample-Var: 427115.760025 iterations
 
 
 Suite: recutils
 Test: Self-Test
 Test-Case: read+write
 Test-Dimensions: (2)
-Total-Time: 0.335037777 seconds
+Total-Time: 0.324357 seconds
 Total-Iterations: 65536
-Total-Samples: 59
+Total-Samples: 57
 Iterations: 65536
-Samples: 59
-Iteration-Time: 28.738561 ns
-Iteration-Time-Dev: 0.696341 ns
-Iteration-Time-Var: 0.484891 ns²
-Sample-Time: 31.861203 μs
-Sample-Time-Dev: 18.413530 μs
-Sample-Time-Var: 339.058091 μs²
-Iterations-Sample: 1110.779661 iterations
-Iterations-Sample-Def: 641.517868 iterations
-Iterations-Sample-Var: 411545.174752 iterations
+Samples: 57
+Iteration-Time: 29.853592 ns
+Iteration-Time-Dev: 0.998944 ns
+Iteration-Time-Var: 0.997890 ns²
+Sample-Time: 34.188228 μs
+Sample-Time-Dev: 19.447461 μs
+Sample-Time-Var: 378.203752 μs²
+Iterations-Sample: 1149.754386 iterations
+Iterations-Sample-Dev: 655.631110 iterations
+Iterations-Sample-Var: 429852.152882 iterations
 
 
 Suite: recutils
 Test: Self-Test
 Test-Case: addition
 Test-Dimensions: (3)
-Total-Time: 0.336870650 seconds
+Total-Time: 0.327395 seconds
 Total-Iterations: 65536
-Total-Samples: 59
+Total-Samples: 58
 Iterations: 65536
-Samples: 59
-Iteration-Time: 31.666198 ns
-Iteration-Time-Dev: 1.055169 ns
-Iteration-Time-Var: 1.113381 ns²
-Sample-Time: 35.145712 μs
-Sample-Time-Dev: 20.274183 μs
-Sample-Time-Var: 411.042490 μs²
-Iterations-Sample: 1110.779661 iterations
-Iterations-Sample-Def: 634.928996 iterations
-Iterations-Sample-Var: 403134.829924 iterations
+Samples: 58
+Iteration-Time: 32.130466 ns
+Iteration-Time-Dev: 1.723760 ns
+Iteration-Time-Var: 2.971349 ns²
+Sample-Time: 36.404397 μs
+Sample-Time-Dev: 21.188594 μs
+Sample-Time-Var: 448.956513 μs²
+Iterations-Sample: 1129.931034 iterations
+Iterations-Sample-Dev: 638.763055 iterations
+Iterations-Sample-Var: 408018.240774 iterations
 
 
 Suite: recutils
 Test: Self-Test
 Test-Case: multiplication
 Test-Dimensions: (4)
-Total-Time: 0.337331749 seconds
+Total-Time: 0.326852 seconds
 Total-Iterations: 65536
-Total-Samples: 59
+Total-Samples: 58
 Iterations: 65536
-Samples: 59
-Iteration-Time: 33.829332 ns
-Iteration-Time-Dev: 1.611950 ns
-Iteration-Time-Var: 2.598383 ns²
-Sample-Time: 37.320085 μs
-Sample-Time-Dev: 21.187021 μs
-Sample-Time-Var: 448.889843 μs²
-Iterations-Sample: 1110.779661 iterations
-Iterations-Sample-Def: 633.593530 iterations
-Iterations-Sample-Var: 401440.760959 iterations
+Samples: 58
+Iteration-Time: 35.174917 ns
+Iteration-Time-Dev: 1.703684 ns
+Iteration-Time-Var: 2.902540 ns²
+Sample-Time: 39.356707 μs
+Sample-Time-Dev: 22.986242 μs
+Sample-Time-Var: 528.367301 μs²
+Iterations-Sample: 1129.931034 iterations
+Iterations-Sample-Dev: 664.098383 iterations
+Iterations-Sample-Var: 441026.661827 iterations
 
 
 Suite: recutils
 Test: Self-Test
 Test-Case: empty
 Test-Dimensions: (5)
-Total-Time: 0.335699658 seconds
+Total-Time: 0.328522 seconds
 Total-Iterations: 65536
-Total-Samples: 59
+Total-Samples: 58
 Iterations: 65536
-Samples: 59
-Iteration-Time: 21.905281 ns
-Iteration-Time-Dev: 2.407542 ns
-Iteration-Time-Var: 5.796259 ns²
-Sample-Time: 23.928593 μs
-Sample-Time-Dev: 13.689592 μs
-Sample-Time-Var: 187.404926 μs²
-Iterations-Sample: 1110.779661 iterations
-Iterations-Sample-Def: 640.018536 iterations
-Iterations-Sample-Var: 409623.726476 iterations
+Samples: 58
+Iteration-Time: 22.131524 ns
+Iteration-Time-Dev: 0.876206 ns
+Iteration-Time-Var: 0.767737 ns²
+Sample-Time: 24.892259 μs
+Sample-Time-Dev: 14.260445 μs
+Sample-Time-Var: 203.360286 μs²
+Iterations-Sample: 1129.931034 iterations
+Iterations-Sample-Dev: 649.394100 iterations
+Iterations-Sample-Var: 421712.696915 iterations
 
 
 Suite: recutils
 Test: test
 Test-Case: test
 Test-Dimensions: ()
-Total-Time: 5.083216461 seconds
-Total-Iterations: 3845
+Total-Time: 5.089305 seconds
+Total-Iterations: 3935
 Total-Samples: 311
-Iterations: 3845
+Iterations: 3935
 Samples: 311
-Iteration-Time: 1.292356 ms
-Iteration-Time-Dev: 0.037983 ms
-Iteration-Time-Var: 0.001443 ms²
-Sample-Time: 15.973850 ms
-Sample-Time-Dev: 8.842109 ms
-Sample-Time-Var: 78.182885 ms²
-Iterations-Sample: 12.363344 iterations
-Iterations-Sample-Def: 6.850463 iterations
-Iterations-Sample-Var: 46.928846 iterations
+Iteration-Time: 1.269683 ms
+Iteration-Time-Dev: 0.063774 ms
+Iteration-Time-Var: 0.004067 ms²
+Sample-Time: 15.970704 ms
+Sample-Time-Dev: 8.820956 ms
+Sample-Time-Var: 77.809264 ms²
+Iterations-Sample: 12.652733 iterations
+Iterations-Sample-Dev: 7.028627 iterations
+Iterations-Sample-Var: 49.401597 iterations
 
 
 @end verbatim

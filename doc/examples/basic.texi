@@ -20,10 +20,11 @@
 @command{basic --brief --log-level=warn}
 @result{}
 @verbatim
-Suite: basic (2 tests)
-========================================================================
-           Test Name	Iterations	It.Time(μ)
-========================================================================
-                test	3965      	1.2453ms
+Suite: basic (1 test execution)
+====================================
+Test Name | Iterations | It.Time (μ)
+====================================
+     test |       4026 |      1.22ms
+====================================
 @end verbatim
 @end example

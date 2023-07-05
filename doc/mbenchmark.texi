@@ -811,8 +811,8 @@ steps explained on @file{INSTALL}:
 
 @example
 $ ./configure --prefix=<prefix>
-$ make
-$ make check
+$ make -j
+$ make check -j
 $ make install
 @end example
 
@@ -824,9 +824,13 @@ process and the specific available configuration options.
 @node Requirements
 @section Requirements
 
+The following sections detail the software needed to build and run
+MicroBenchmark.
+
+@c ................................................................
 @node Runtime Requirements
 @subsection Runtime Requirements
-MicroBenchmark depends on the following software to run:
+MicroBenchmark uses the following components at runtime:
 
 @itemize
 @item
@@ -839,8 +843,7 @@ configurations may use realtime facilities from the system.
 @item
 GNU@tie{}libunistring
 
-Output facilities use GNU@tie{}libunistring for character
-manipulation.
+Output facilities use GNU@tie{}libunistring for strings manipulation.
 
 @item
 C++ Standard Library (Optional)
@@ -856,6 +859,8 @@ Guile binding uses the modern foreign function interface, which was
 introduced with Guile 2.2.
 @end itemize
 
+
+@c ................................................................
 @node Build Requirements
 @subsection Build Requirements
 
@@ -931,13 +936,13 @@ Tests run on GNU Guix: GNU Binutils 2.38 and GNU libc 2.35.
 @end itemize
 
 @item
-GNU gettext (Optional)
+GNU@tie{}gettext (Optional)
 
 MicroBenchmark uses GNU gettext (@pxref{Top,,,gettext,GNU gettext})
 for its localization (@pxref{Configuration}.)
 
 @item
-GNU Gcov (Optional)
+GNU@tie{}Gcov (Optional)
 
 The coverage report generation (@pxref{Configuration}) uses gcov
 (@pxref{gcov,,,gcc,GNU Gcov}) or a compatible
@@ -945,16 +950,65 @@ interface@footnote{Currenty only @command{llvm-cov} from version
 15.0.7 works with the options provided by the build script.  Versions
 from 13.0.1 and 14.0.6 work removing one @code{--source-prefix}
 option.}.
+
+@item
+GNU@tie{}Texinfo (Optional)
+
+Info files can be found on the distributed tarballs, but the
+generation of the manual pages on html format requires a functional
+GNU@tie{}Texinfo installation (@pxref{Top,,,texinfo,GNU Texinfo
+manual}).
+
+@item
+@TeX{} Distribution (Optional)
+
+The manual pages can be generated on dvi and pdf formats, which need a
+functional @TeX{} distribution.
+
 @end itemize
 
+
+These are common package names for these dependencies:
+@itemize
+@item
+@code{gcc}
+@item
+@code{libunistring-dev}@comma{} @code{libunistring-devel}
+@item
+@code{make}
+@item
+@code{gettext} (Optional)
+@item
+@code{g++} or @code{gcc-c++} (Optional)
+@item
+@code{texinfo} (Optional)
+@item
+@code{texlive} (Optional)
+@item
+@code{guile-3.0-dev}@comma{} @code{guile30-devel}
+@item
+@code{guile-2.2-dev}@comma{} @code{guile22-devel}
+@end itemize
+
+@c ................................................................
 @node Build From VCS Requirements
 @subsection Build From VCS Requirements
 
+Some of the optional dependencies might be mandatory to build the
+software from VCS:
+@itemize
+@item
+GNU@tie{}texinfo is not an optional requirement, as info files are
+generated from the sources.
+@item
+A @TeX{} distribution is required for the @command{make} target
+@code{distcheck}.
+@end itemize
+
 There are some additional dependencies to build the MicroBenchmark
 from the @url{https://git-scm.com,git} repository, in addition to git
-itself.  You might also need some of the following software to compile
-MicroBenchmark after modifying its sources or for unusual
-@command{make} targets:
+itself.  The following software to compile MicroBenchmark after
+modifying its sources:
 
 @itemize
 @item
@@ -972,7 +1026,9 @@ MicroBenchmark uses GNU Autoconf (@pxref{Top,,,autoconf,GNU Autoconf})
 for the generation of @file{configure}.  GNU Automake
 (@pxref{Top,,,automake,GNU Automake}) is used for the generation of
 @file{Makefile.in}.  GNU libtool (@pxref{Top,,,libtool,GNU libtool})
-is needed for the library generation scripts.
+is needed for the library generation scripts. GNU autopoint
+(@pxref{autopoint,,,gettext,GNU autopoint}) is needed for the
+internationalization support.
 
 @item
 GNU Autoconf Archive
@@ -982,19 +1038,6 @@ GNU Autoconf Archive
 Archive}.)
 
 @item
-GNU Texinfo
-
-The manual is written using it (@pxref{Top,,,texinfo,GNU Texinfo
-manual}) and @command{makeinfo} transforms it into the info and html
-formats.
-
-@item
-@TeX{} Distribution
-
-The generation of the manual on dvi (required by @command{make
-distcheck}) and pdf formats need a functional @TeX{} distribution.
-
-@item
 GNU indent (Optional)
 
 The target @command{make indent-code} and the script
@@ -1002,6 +1045,28 @@ The target @command{make indent-code} and the script
 indent}) to format C source code.
 @end itemize
 
+
+These are common names for the packages providing these dependencies:
+@itemize
+@item
+@code{git}
+@item
+@code{wget}
+@item
+@code{autoconf}
+@item
+@code{autoconf-archive}
+@item
+@code{automake}
+@item
+@code{autopoint}
+@item
+@code{libtool}
+@item
+@code{indent}
+@end itemize
+
+@c ----------------------------------------------------------------
 @node Configuration
 @section Configuration
 

@@ -20,11 +20,12 @@
 @command{constraints --brief --log-level=warn}
 @result{}
 @verbatim
-Suite: constraints (3 tests)
-========================================================================
-           Test Name	Iterations	It.Time(μ)
-========================================================================
-              test_1	400       	10.3142ms
-              test_2	97        	10.3266ms
+Suite: constraints (2 test executions)
+====================================
+Test Name | Iterations | It.Time (μ)
+====================================
+   test_1 |        400 |      10.3ms
+   test_2 |         97 |      10.3ms
+====================================
 @end verbatim
 @end example

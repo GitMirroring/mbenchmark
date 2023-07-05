@@ -44,7 +44,7 @@ software:
   - A Bourne Shell: e.g. GNU Bash.
   - A C99 compiler toolchain.
   - A make implementation: e.g. GNU Make.
-  - sed, awk and grep for the build process and documentation tests.
+  - sed, awk, grep and GNU coreutils for the build process.
   - GNU Gettext (Optional): For native language support, it can be
     disabled with the configure flag --disable-nls.
   - libunistring for Unicode handling.
@@ -54,6 +54,15 @@ software:
   - TeX Distribution (Optional): For dvi and pdf documentation.
 
 See INSTALL for generic information about the build process.
+
+The provided script `build-aux/build.sh' performs the needed build
+steps.  Its parameters are provided to configure if its call is needed
+(i.e. Makefile doesn't exist).  GNU Guix users might find useful the
+provided script `build-aux/build-with-guix.sh' and the package
+definition `build-aux/guix.scm'.  For example, the following command
+line builds the tarball mbenchmark.tar.gz:
+
+mbenchmark-0.0$ BUILD_TARBALL=yes build-aux/build-with-guix.sh
 
 * How to build MicroBenchmark from the git repository?
 
@@ -70,12 +79,15 @@ tarball:
 
 With them installed, execute `autoreconf -fvi' on the source directory
 before performing the common steps explained on `INSTALL'.
-Alternatively, you can use the provided script `build-aux/build.sh' to
-generate a distributable tarball.
+Alternatively, you can use 'build-aux/build.sh' too, or
+`build-aux/create-release.sh' to generate a distributable tarball.
 
-GNU Guix users may also be interested on the provided script
-`build-aux/build-with-guix.sh' and the provided package definitions
-`build-aux/guix.scm' and `build-aux/guix-maintainer.scm'.
+GNU Guix users might find useful the provided package definition
+ `build-aux/guix-maintainer.scm'.  This definition is used by
+ `build-aux/build-with-guix.sh' to build a git checkout. For example,
+ the following command line builds the git last master commit:
+
+mbenchmark-git$ build-aux/build-with-guix.sh
 
 ;; Local Variables:
 ;; mode: org
