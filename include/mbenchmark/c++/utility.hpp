@@ -54,7 +54,7 @@ namespace micro_benchmark
   do_not_optimize (T& lvalue)
   {
 #ifdef __GNUC__
-    asm volatile ("" : "+x" (lvalue) :: "memory");
+    asm volatile ("" : "+X" (lvalue) :: "memory");
 #else
     detail::do_not_optimize (&lvalue);
 #endif

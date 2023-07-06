@@ -28,6 +28,6 @@
 #define MICRO_BENCHMARK_COMPILER_BARRIER() \
   __asm__ volatile ("" ::: "memory")
 #define MICRO_BENCHMARK_DO_NOT_OPTIMIZE(x) \
-  __asm__ volatile ("" : "+x" (x) :: "memory")
+  __asm__ volatile ("" : "+X" (x) :: "memory")
 
 #endif

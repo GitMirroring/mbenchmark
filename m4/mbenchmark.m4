@@ -295,7 +295,7 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_CXX],
      [AC_MSG_CHECKING([C++ asm extended syntax usability])
        AC_LINK_IFELSE([AC_LANG_PROGRAM([[static int global;]],
           [[int& r = global;
-            asm volatile ("" : "+x" (r) :: "memory");]])],
+            asm volatile ("" : "+X" (r) :: "memory");]])],
         [AC_MSG_RESULT([yes])
          micro_benchmark_enable_cxx=yes],
         [AS_IF([test "x$micro_benchmark_enable_cxx" != xcheck],
