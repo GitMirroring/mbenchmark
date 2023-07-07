@@ -103,6 +103,67 @@ tear_down (micro_benchmark_test_state state, void *ptr)
   test_stage = 3;
 }
 
+static int rogue_stage = 0;
+static const char *rogue_name = "rogue";
+
+static void
+rogue_test (micro_benchmark_test_state state)
+{
+  /* This test should not crash, but no data is collected. */
+  (void) state;
+  rogue_stage++;
+}
+
+static void
+test_rogue_report (micro_benchmark_report report)
+{
+  micro_benchmark_test_report test_rep =
+    micro_benchmark_report_get_test_report (report, 3);
+  assert (test_rep);
+
+  const char *test_rep_name = micro_benchmark_test_report_get_name (test_rep);
+  assert (strcmp (test_rep_name, rogue_name) == 0);
+
+  size_t n_exec = micro_benchmark_test_report_get_num_executions (test_rep);
+  assert (n_exec == 1);
+
+  micro_benchmark_exec_report exec_rep =
+    micro_benchmark_test_report_get_exec_report (test_rep, 0);
+  assert (test_rep);
+
+  const char *exec_rep_name = micro_benchmark_exec_report_get_name (exec_rep);
+  assert (strcmp (exec_rep_name, rogue_name) == 0);
+
+  size_t time_samples =
+    micro_benchmark_exec_report_num_time_samples (exec_rep);
+  assert (time_samples == 0);
+
+  size_t iterations = micro_benchmark_exec_report_get_iterations (exec_rep);
+  assert (iterations == 0);
+
+  size_t total_iterations =
+    micro_benchmark_exec_report_total_iterations (exec_rep);
+  assert (total_iterations == 0);
+
+  size_t n_samples = micro_benchmark_exec_report_total_samples (exec_rep);
+  assert (n_samples == 0);
+
+  size_t used_samples = micro_benchmark_exec_report_used_samples (exec_rep);
+  assert (used_samples == 0);
+
+  micro_benchmark_stats_value it =
+    micro_benchmark_exec_report_iteration_time (exec_rep);
+  assert (it.unit == MICRO_BENCHMARK_STATS_UNIT_NONE);
+
+  micro_benchmark_stats_value st =
+    micro_benchmark_exec_report_sample_time (exec_rep);
+  assert (st.unit == MICRO_BENCHMARK_STATS_UNIT_NONE);
+
+  micro_benchmark_stats_value si =
+    micro_benchmark_exec_report_sample_iterations (exec_rep);
+  assert (si.unit == MICRO_BENCHMARK_STATS_UNIT_NONE);
+}
+
 int
 main (int argc, char **argv)
 {
@@ -132,6 +193,7 @@ main (int argc, char **argv)
   assert (micro_benchmark_suite_get_number_of_tests (suite) == 2);
   assert (!auto_stage);
   assert (!test_stage);
+  assert (!rogue_stage);
 
   struct micro_benchmark_test_definition test_def = {
     false, set_up, tear_down, NULL, test
@@ -146,12 +208,30 @@ main (int argc, char **argv)
   assert (micro_benchmark_suite_get_number_of_tests (suite) == 3);
   assert (!auto_stage);
   assert (!test_stage);
+  assert (!rogue_stage);
+
+  struct micro_benchmark_test_definition rogue_def = {
+    false, NULL, NULL, NULL, rogue_test
+  };
+  micro_benchmark_test_case rogue_case =
+    micro_benchmark_suite_register_test (suite, rogue_name, &rogue_def);
+
+  assert (rogue_case);
+  micro_benchmark_test_case_skip_iterations (rogue_case, 100);
+  micro_benchmark_test_case_limit_iterations (rogue_case, 200, 300);
+
+  assert (micro_benchmark_suite_get_number_of_tests (suite) == 4);
+  assert (!auto_stage);
+  assert (!test_stage);
+  assert (!rogue_stage);
 
   micro_benchmark_suite_run (suite);
   assert (auto_stage == 3);
   assert (test_stage == 3);
+  assert (rogue_stage == 1);
   auto_stage = 0;
   test_stage = 0;
+  rogue_stage = 0;
 
   micro_benchmark_report report = micro_benchmark_suite_get_report (suite);
   assert (report);
@@ -159,7 +239,7 @@ main (int argc, char **argv)
   assert (strcmp (rname, suite_name) == 0);
 
   size_t n_tests = micro_benchmark_report_get_number_of_tests (report);
-  assert (n_tests == 3);
+  assert (n_tests == 4);
 
   micro_benchmark_test_report auto_test_rep =
     micro_benchmark_report_get_test_report (report, 1);
@@ -199,11 +279,15 @@ main (int argc, char **argv)
   const char *exec_rep_name = micro_benchmark_exec_report_get_name (exec_rep);
   assert (strcmp (exec_rep_name, exec_name) == 0);
 
+  test_rogue_report (report);
+
   assert (!auto_stage);
   assert (!test_stage);
+  assert (!rogue_stage);
   micro_benchmark_suite_release (suite);
   assert (!auto_stage);
   assert (!test_stage);
+  assert (!rogue_stage);
 
   return EXIT_SUCCESS;
 }
