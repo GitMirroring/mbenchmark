@@ -42,11 +42,19 @@ DISTCLEANFILES += %D%/.project-headers
 
 PHONY += update-po
 update-po:
-	$(AM_V_at)cd po && $(MAKE) update-po
+	$(AM_V_at)cd '%D%' && $(MAKE) update-po
 
 PHONY += update-pot
-update-pot:
-	$(AM_V_at)cd po && $(MAKE) $(PACKAGE).pot-update
+MB_KEEP_SOURCE_LINES = no
+update-pot: update-POTFILES.in
+	$(AM_V_at)( cd '%D%' && $(MAKE) $(PACKAGE).pot-update ); \
+	  if test 'x$(MB_KEEP_SOURCE_LINES)' = xno; then \
+	    set -e; \
+	    $(MB_MSGATTRIB) --no-location \
+	      --output-file='%D%/$(PACKAGE).pot-t' \
+	      '$(srcdir)/%D%/$(PACKAGE).pot'; \
+	    mv '%D%/$(PACKAGE).pot-t' '$(srcdir)/%D%/$(PACKAGE).pot'; \
+	  fi
 
 PHONY += update-POTFILES.in
 update-POTFILES.in:

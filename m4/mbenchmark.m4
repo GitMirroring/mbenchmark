@@ -27,6 +27,8 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_COMMON_UTILITIES],
   AC_PROG_SED
   AC_PATH_PROGS([BASH], [bash], [$SHELL])
   AC_PATH_PROGS([MB_PKG_CONFIG], [pkg-config], [])
+  AC_PATH_PROGS([MB_MSGATTRIB], [msgattrib],
+    [\$(SHELL) \$(top_srcdir)/build-aux/missing msgattrib])
  ])
 
 AC_DEFUN([MICRO_BENCHMARK_CHECK_COMMON_FUNCTIONS],
