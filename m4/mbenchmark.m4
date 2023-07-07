@@ -833,6 +833,10 @@ AC_DEFUN([MICRO_BENCHMARK_PRINT_RESULT],
   AS_ECHO(["$micro_benchmark_enable_coverage"])
   AS_ECHO_N(["  - Emit trace messages: .................... "])
   AS_ECHO(["$micro_benchmark_have_traces"])
+  AS_ECHO_N(["  - Emit assert calls: ...................... "])
+  AS_IF([test "x$enable_assert" = x],
+    [AS_ECHO([yes])],
+    [AS_ECHO(["$enable_assert"])])
   AS_ECHO([])
 
   AS_ECHO(["Clock Features:"])
