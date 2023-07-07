@@ -151,6 +151,7 @@ mb_timer_cleanup (const timer_data *d)
     {
       void (*curr) (int) = signal (internal->signum, internal->old_sig);
       assert (curr == internal->handler);
+      (void) curr;
     }
   MB_TRACE ("Releasing internal data %p.\n", d->ptr);
   xfree (d->ptr, sizeof (data));

@@ -106,6 +106,7 @@ write_report_to_port (micro_benchmark_report report,
   int fseek_ret = fseek (out, 0, SEEK_SET);
   /* TODO: Check errors.  */
   assert (fseek_ret == 0);
+  (void) fseek_ret;
   size = nwritten + 1;
   text = xmalloc (size);
   size_t nread = fread (text, sizeof (*text), nwritten, out);
@@ -114,7 +115,9 @@ write_report_to_port (micro_benchmark_report report,
 #endif
   /* TODO: Check errors.  */
   int fclose_ret = fclose (out);
+  /* TODO: Check errors.  */
   assert (fclose_ret == 0);
+  (void) fclose_ret;
 
   assert (size > 0);
   SCM scm_text = scm_take_locale_stringn (text, size);

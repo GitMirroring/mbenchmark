@@ -109,6 +109,7 @@ mbconstraints_get_timer_tmpl_ (const mbconstraints_ *tc)
   const micro_benchmark_timer_provider up =
     MICRO_BENCHMARK_TIMER_PROVIDER_USER_PROVIDED;
   assert (mbconstraints_get_timer_provider_ (tc) == up);
+  (void) up;
   return &tc->time.deadline_timer.tmpl;
 }
 
@@ -119,6 +120,7 @@ mbconstraints_get_timer_meter_ (const mbconstraints_ *tc)
   const micro_benchmark_timer_provider fm =
     MICRO_BENCHMARK_TIMER_PROVIDER_FROM_METER;
   assert (mbconstraints_get_timer_provider_ (tc) == fm);
+  (void) fm;
   return tc->time.deadline_timer.meter;
 }
 
@@ -129,6 +131,7 @@ mbconstraints_get_timer_meter_tmpl_ (const mbconstraints_ *tc)
   const micro_benchmark_chronometer_provider up =
     MICRO_BENCHMARK_CHRONO_PROVIDER_USER_PROVIDED;
   assert (mbconstraints_get_timer_meter_ (tc) == up);
+  (void) up;
   return &tc->time.deadline_timer.meter_tmpl;
 }
 

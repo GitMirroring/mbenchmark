@@ -114,6 +114,7 @@ mbconstraints_get_chrono_tmpl_ (const mbconstraints_ *tc)
   static const micro_benchmark_chronometer_provider up =
     MICRO_BENCHMARK_CHRONO_PROVIDER_USER_PROVIDED;
   assert (mbconstraints_get_chrono_provider_ (tc) == up);
+  (void) up;
   return &tc->meter.chrono_tmpl;
 }
 
