@@ -73,30 +73,25 @@ get_min_resolution (void)
 static micro_benchmark_clock_time
 get_max_resolution (void)
 {
-  static const micro_benchmark_clock_time max_clock_64 = {
-    UINT64_MAX / CLOCKS_PER_SEC > INT32_MAX ?
-      INT32_MAX : (int32_t) UINT64_MAX / CLOCKS_PER_SEC,
-    0
-  };
-  static const micro_benchmark_clock_time max_clock_32 = {
-    (int32_t) UINT32_MAX / CLOCKS_PER_SEC,
-    0
-  };
-  static const micro_benchmark_clock_time max_clock_16 = {
-    (int32_t) UINT16_MAX / CLOCKS_PER_SEC,
-    0
-  };
-  static const micro_benchmark_clock_time max_clock_8 = {
-    (int32_t) UINT8_MAX / CLOCKS_PER_SEC,
-    0
-  };
-  if (sizeof (clock_t) == sizeof (int64_t))
-    return max_clock_64;
-  if (sizeof (clock_t) == sizeof (int32_t))
-    return max_clock_32;
-  if (sizeof (clock_t) == sizeof (int16_t))
-    return max_clock_16;
-  return max_clock_8;
+#if SIZEOF_CLOCK_T * CHAR_BIT == 64
+#define MB_CLOCK_MAX UINT64_MAX
+#elif SIZEOF_CLOCK_T * CHAR_BIT == 32
+#define MB_CLOCK_MAX UINT32_MAX
+#elif SIZEOF_CLOCK_T * CHAR_BIT == 16
+#define MB_CLOCK_MAX UINT16_MAX
+#elif SIZEOF_CLOCK_T * CHAR_BIT == 8
+#define MB_CLOCK_MAX UINT8_MAX
+#else
+#error "Unknown implemented architecture"
+#endif
+  static const double seconds = ((double) MB_CLOCK_MAX) / CLOCKS_PER_SEC;
+  micro_benchmark_clock_time ret = { (int32_t) seconds, 0 };
+  if (seconds == 0)
+    {
+      const int32_t ns = (seconds - ret.seconds) * 1000000000.0;
+      ret.nanoseconds = ns;
+    }
+  return ret;
 }
 
 static void

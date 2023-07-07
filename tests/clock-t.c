@@ -62,11 +62,10 @@ main (int argc, char **argv)
   micro_benchmark_clock_time res =
     micro_benchmark_stats_meter_get_min_resolution (t).time;
   assert (res.seconds == 0);
-  assert (res.nanoseconds >= 0);
+  assert (res.nanoseconds > 0);
 
   res = micro_benchmark_stats_meter_get_max_resolution (t).time;
-  assert (res.seconds > 0);
-  assert (res.nanoseconds == 0);
+  assert (res.seconds > 0 || res.nanoseconds > 0);
 
   assert (!clock_called);
   clock_t cps = CLOCKS_PER_SEC;

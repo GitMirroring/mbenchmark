@@ -787,6 +787,7 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_CLOCK_T],
  [AC_CHECK_TYPE([clock_t], [],
    [AC_MSG_ERROR([clock_t type not found])],
    [[#include <time.h>]])
+  AC_CHECK_SIZEOF([clock_t])
 
   AC_CHECK_FUNC([clock], [],
    [AC_MSG_ERROR([clock function not found])])
