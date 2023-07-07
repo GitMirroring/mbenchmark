@@ -77,8 +77,9 @@ getitimer (which_type which, struct itimerval *restrict c)
 
 static bool signal_called = false;
 typedef void (*sighnd_type) (int);
+static bool check_signal_sig = false;
 static int signal_sig;
-static sighnd_type signal_hnd;
+static sighnd_type signal_hnd = NULL;
 static sighnd_type signal_return = SIG_DFL;
 
 sighnd_type
@@ -86,7 +87,9 @@ signal (int sig, sighnd_type hnd)
 {
   assert (!signal_called);
   signal_called = true;
-  signal_sig = sig;
+  if (!check_signal_sig)
+    signal_sig = sig;
+  assert (signal_sig == sig);
   signal_hnd = hnd;
   return signal_return;
 }
@@ -139,6 +142,8 @@ test_signal (micro_benchmark_clock_type type)
 
   setitimer_old_value = zero;
   micro_benchmark_clock_time deadline = { 5, 1 };
+  signal_hnd = NULL;
+  signal_return = SIG_DFL;
   micro_benchmark_timer_start (timer, deadline);
   assert (!getitimer_called);
   assert (setitimer_called);
@@ -150,6 +155,8 @@ test_signal (micro_benchmark_clock_type type)
 
   assert (signal_called);
   signal_called = false;
+  check_signal_sig = true;
+  assert (signal_hnd);
   signal_hnd (signal_sig);
 
   assert (!micro_benchmark_timer_is_running (timer));
@@ -164,10 +171,15 @@ test_signal (micro_benchmark_clock_type type)
   assert (!getitimer_called);
   assert (!signal_called);
 
+  signal_return = signal_hnd;
+  signal_hnd = NULL;
   micro_benchmark_timer_release (timer);
   assert (!getitimer_called);
   assert (!setitimer_called);
-  assert (!signal_called);
+  assert (signal_called);
+  signal_called = false;
+  check_signal_sig = false;
+  assert (signal_hnd == SIG_DFL);
 }
 
 void
@@ -199,10 +211,14 @@ test_clock (micro_benchmark_clock_type type)
 
   setitimer_old_value = zero;
   micro_benchmark_clock_time deadline = { 5, 1000 };
+  signal_hnd = NULL;
+  signal_return = SIG_DFL;
   micro_benchmark_timer_start (timer, deadline);
   assert (!getitimer_called);
   assert (signal_called);
   signal_called = false;
+  check_signal_sig = true;
+  assert (signal_hnd);
   assert (setitimer_called);
   setitimer_called = false;
   assert (setitimer_value.it_value.tv_sec == 5);
@@ -283,10 +299,15 @@ test_clock (micro_benchmark_clock_type type)
   assert (elapsed.nanoseconds == 1000);
   assert (!signal_called);
 
+  signal_return = signal_hnd;
+  signal_hnd = NULL;
   micro_benchmark_timer_release (timer);
   assert (!getitimer_called);
   assert (!setitimer_called);
-  assert (!signal_called);
+  assert (signal_called);
+  signal_called = false;
+  check_signal_sig = false;
+  assert (signal_hnd == SIG_DFL);
 }
 
 int

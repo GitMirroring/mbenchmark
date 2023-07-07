@@ -46,6 +46,7 @@ static volatile sig_atomic_t real_expired;
 static void
 handle_sigalarm (int sig)
 {
+  (void) sig;
   assert (sig == SIGALRM);
   real_expired = true;
 }
@@ -54,6 +55,7 @@ static volatile sig_atomic_t virtual_expired;
 static void
 handle_sigvtalarm (int sig)
 {
+  (void) sig;
   assert (sig == SIGVTALRM);
   virtual_expired = true;
 }
@@ -62,6 +64,7 @@ static volatile sig_atomic_t prof_expired;
 static void
 handle_sigprof (int sig)
 {
+  (void) sig;
   assert (sig == SIGPROF);
   prof_expired = true;
 }
@@ -78,6 +81,8 @@ typedef struct data
   bool running;
   struct itimerval left;
   struct timeval elapsed;
+  bool signal_called;
+  void (*old_sig) (int);
 } data;
 
 static micro_benchmark_clock_type
@@ -142,6 +147,11 @@ mb_timer_cleanup (const timer_data *d)
   MB_TRACE ("Deleting timer.\n");
   data *internal = d->ptr;
   assert (!internal->running);
+  if (internal->signal_called)
+    {
+      void (*curr) (int) = signal (internal->signum, internal->old_sig);
+      assert (curr == internal->handler);
+    }
   MB_TRACE ("Releasing internal data %p.\n", d->ptr);
   xfree (d->ptr, sizeof (data));
   MB_TRACE ("Released %p.\n", d);
@@ -163,7 +173,11 @@ mb_timer_start (data *d, micro_benchmark_clock_time time)
   struct itimerval old;
   void (*old_sig) (int) = signal (d->signum, d->handler);
   MB_HANDLE_ERROR (old_sig == SIG_ERR, "Error adding signal handler");
-  assert (old_sig == SIG_DFL || old_sig == SIG_IGN || old_sig == d->handler);
+  if (!d->signal_called)
+    {
+      d->signal_called = true;
+      d->old_sig = old_sig;
+    }
   int res = setitimer (d->timer, &d->left, &old);
   MB_HANDLE_ERROR (res == -1, "Error arming timer");
   MB_HANDLE_ERROR (old.it_value.tv_sec != 0
