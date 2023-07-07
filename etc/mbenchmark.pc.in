@@ -14,5 +14,6 @@ includedir=@includedir@
 Name: @PACKAGE@
 Description: @PACKAGE_NAME@ C library.
 Version: @PACKAGE_VERSION@
-Libs: -L${libdir} -lmbenchmark
 Cflags: -I${includedir}
+Libs: -L${libdir} -lmbenchmark
+Libs.private: @MB_LIBS@

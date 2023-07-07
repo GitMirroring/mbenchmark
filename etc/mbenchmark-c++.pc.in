@@ -14,5 +14,6 @@ includedir=@includedir@
 Name: @PACKAGE@-c++
 Description: @PACKAGE_NAME@ C++ library.
 Version: @PACKAGE_VERSION@
-Libs: -L${libdir} -lmbenchmark-c++
+Requires.private: @PACKAGE@
 Cflags: -I${includedir}
+Libs: -L${libdir} -lmbenchmark-c++

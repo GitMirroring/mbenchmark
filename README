@@ -48,8 +48,10 @@ software:
   - GNU Gettext (Optional): For native language support, it can be
     disabled with the configure flag --disable-nls.
   - libunistring for Unicode handling.
-  - A C++14 compiler (Optional): for C++ bindings.
-  - GNU Guile 2.2+ (Optional): For Guile language bindings.
+  - A C++14 compiler (Optional): for C++ library.
+  - GNU Guile 2.2+ (Optional): For Guile library.
+  - pkg-config (Optional): For installed pc files tests; required to
+    build Guile library.
   - GNU Texinfo (Optional): For html documentation.
   - TeX Distribution (Optional): For dvi and pdf documentation.
 
@@ -71,7 +73,8 @@ are some additional dependencies to the ones needed to build a source
 tarball:
 
   - git: the Version Control System used for the project.
-  - GNU Autotools: GNU Autoconf, GNU Automake, GNU librool.
+  - GNU Autotools: GNU Autoconf, GNU Automake, GNU librool, autopoint
+    from GNU gettext.
   - Autoconf Archive.
   - GNU wget: To download automatically `gitlog-to-changelog' from GNU
     portability library (gnulib) and `test-diver.scm' from GNU guix.

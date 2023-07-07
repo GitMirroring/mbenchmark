@@ -35,18 +35,63 @@ CLEANFILES += $(pkgconf_DATA)
 
 SUFFIXES += .pc.in .pc
 
+MB_LIBS_VALUE = \
+	$(LIBM_LIBS) \
+	$(CLOCK_GETTIME_LIBS) \
+	$(TIMER_T_LIBS) \
+	$(LIBUNISTRING_LIBS) \
+	$(END)
+
 $(pkgconf_DATA): Makefile
 .pc.in.pc:
 	$(AM_V_GEN)set -e; $(MKDIR_P) '%D%'; rm -f '$@-t'; \
 	  $(SED) -e 's,[@]includedir@,$(includedir),g' \
 	         -e 's,[@]libdir@,$(libdir),g' \
 	         -e 's,[@]cxxlibdir@,$(cxxlibdir),g' \
-	         -e 's,[@]guilelibdir@,$(guilelibdir),g' \
 	         -e 's,[@]PACKAGE@,$(PACKAGE),g' \
 	         -e 's,[@]PACKAGE_NAME@,$(PACKAGE_NAME),g' \
 	         -e 's,[@]PACKAGE_VERSION@,$(PACKAGE_VERSION),g' \
+	         -e 's,[@]MB_LIBS@,$(MB_LIBS_VALUE),g' \
 	         '$<' > '$@-t'; \
 	  mv '$@-t' '$@'
+
+PHONY += installcheck-pkg-config-smoke-test-c
+MB_INSTALLCHECK_TARGETS += installcheck-pkg-config-smoke-test-c
+MB_OLD_LP = $${LD_LIBRARY_PATH+:}$${LD_LIBRARY_PATH}
+installcheck-pkg-config-smoke-test-c:
+	$(AM_V_at)pc='$(MB_PKG_CONFIG)'; \
+	  if test "x$$pc" != x; then \
+	    set -e; \
+	    PKG_CONFIG_PATH='$(DESTDIR)/$(pkgconfdir)'; \
+	    export PKG_CONFIG_PATH; \
+	    flags=`$$pc mbenchmark --cflags --libs`; \
+	    $(CC) $(CFLAGS) $${flags} -o smoke-test-c \
+	      $(srcdir)/doc/examples/basic.c; \
+	    LD_LIBRARY_PATH="$(DESTDIR)/$(libdir)$(MB_OLD_LP)" \
+	    LC_ALL='$(TEST_ENV_LOCALE)' \
+	    ./smoke-test-c --brief; \
+	    rm -f smoke-test-c; \
+	  fi
+
+if ENABLE_CXX
+PHONY += installcheck-pkg-config-smoke-test-c++
+MB_INSTALLCHECK_TARGETS += installcheck-pkg-config-smoke-test-c++
+MB_CXX_LP = $(DESTDIR)/$(libdir):$(DESTDIR)/$(cxxlibdir)$(MB_OLD_LP)
+installcheck-pkg-config-smoke-test-c++:
+	$(AM_V_at)pc='$(MB_PKG_CONFIG)'; \
+	  if test "x$$pc" != x; then \
+	    set -e; \
+	    PKG_CONFIG_PATH='$(DESTDIR)/$(pkgconfdir)'; \
+	    export PKG_CONFIG_PATH; \
+	    flags=`$$pc mbenchmark-c++ --cflags --libs`; \
+	    $(CXX) $(CXXFLAGS) $${flags} -o smoke-test-c++ \
+	      $(srcdir)/doc/examples/basic.cxx; \
+	    LD_LIBRARY_PATH="$(MB_CXX_LP)" \
+	    LC_ALL='$(TEST_ENV_LOCALE)' \
+	    ./smoke-test-c++ --brief; \
+	    rm -f smoke-test-c++; \
+	  fi
+endif
 
 # Local Variables:
 # mode: makefile-automake

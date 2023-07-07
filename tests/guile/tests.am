@@ -31,6 +31,7 @@ TESTS += $(MB_GUILE_TESTS) $(MB_TAP_GUILE_TESTS)
 EXTRA_DIST += $(MB_GUILE_TESTS)
 $(MB_GUILE_TESTS): $(GO_FILES) $(MB_LIB_GUILE_NAME)
 
+PHONY += installcheck-guile-smoke-test
 MB_INSTALLCHECK_TARGETS += installcheck-guile-smoke-test
 MB_GUILE_SMOKE_TEST = \
 	(use-modules (mbenchmark)) \
@@ -39,10 +40,11 @@ MB_GUILE_SMOKE_TEST = \
 GLPV = $(guilesrcdir)$${GUILE_LOAD_PATH+:}$${GUILE_LOAD_PATH}
 GLCPV = $(guilegodir)$${GUILE_LOAD_COMPILED_PATH+:}$${GUILE_LOAD_COMPILED_PATH}
 installcheck-guile-smoke-test:
-	$(AM_V_at)GUILE_LOAD_PATH="$(GLPV)" \
+	$(AM_V_at)LC_ALL='$(TEST_ENV_LOCALE)' \
+	  GUILE_LOAD_PATH="$(GLPV)" \
 	  GUILE_LOAD_COMPILED_PATH="$(GLCPV)" \
 	  $(GUILE) -c '$(MB_GUILE_SMOKE_TEST)' \
-	    --print-self-test=no --suite-name="smoke test"
+	    --print-self-test=no --suite-name="smoke test-guile"
 
 # Local Variables:
 # mode: makefile-automake
