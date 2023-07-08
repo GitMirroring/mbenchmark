@@ -49,4 +49,6 @@ micro_benchmark_handle_error_ (const char *msgid)
   perror (msgstr);
   errno = old_errno;
   error_handler ();
+  /* Ensure the process do not return.  */
+  exit (EXIT_FAILURE);
 }

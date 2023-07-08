@@ -27,11 +27,17 @@
 #define MB_HANDLE_ERROR(b, m) if (b) micro_benchmark_handle_error_ (m)
 #endif
 
+#ifdef __GNUC__
+#define MB_ATTR_NO_RETURN __attribute__ ((noreturn))
+#else
+#define MB_ATTR_NO_RETURN
+#endif
+
 /* *INDENT-OFF* */
 MICRO_BENCHMARK_BEGIN_DECLS
 /* *INDENT-ON* */
 
-void micro_benchmark_handle_error_ (const char *msgid);
+void micro_benchmark_handle_error_ (const char *msgid) MB_ATTR_NO_RETURN;
 
 MICRO_BENCHMARK_END_DECLS
 #endif
