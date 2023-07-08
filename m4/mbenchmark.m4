@@ -31,6 +31,97 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_COMMON_UTILITIES],
     [\$(SHELL) \$(top_srcdir)/build-aux/missing msgattrib])
  ])
 
+AC_DEFUN([MICRO_BENCHMARK_CHECK_COMPILER_FLAGS],
+ [MB_WARNING_FLAGS="-Wall -Wextra"
+  AC_ARG_ENABLE([error-from-warnings],
+   [AS_HELP_STRING([--enable-error-from-warnings],
+     [Use -Werror for the compilation])],
+   [micro_benchmark_enable_werror=$enableval],
+   [micro_benchmark_enable_werror=no])
+
+  AC_MSG_CHECKING([if -Werror will be used to compile the code])
+  AS_IF([test "x$micro_benchmark_enable_werror" != xyes],
+   [AC_MSG_RESULT([no])],
+   [AC_MSG_RESULT([yes])
+    MB_WARNING_FLAGS="$MB_WARNING_FLAGS -Werror"])
+  AC_SUBST([MB_WARNING_FLAGS], [$MB_WARNING_FLAGS])
+
+  AC_ARG_ENABLE([sanitizer],
+   [AS_HELP_STRING([--enable-sanitizer[=TYPE]],
+     [Enable sanitizer TYPE (address by default) support])],
+   [micro_benchmark_enable_sanitizer=$enableval],
+   [micro_benchmark_enable_sanitizer=no])
+
+  AC_MSG_CHECKING([if -fsanitizer will be used to compile the code])
+  AS_IF([test "x$micro_benchmark_enable_sanitizer" = xno],
+   [AC_MSG_RESULT([no])],
+   [test "x$micro_benchmark_enable_sanitizer" = xyes],
+   [AC_MSG_RESULT([address])
+    MB_SANITIZER_CFLAGS="-fsanitize=address"
+    AC_SUBST([MB_SANITIZER_CFLAGS], [$MB_SANITIZER_CFLAGS])
+    AC_SUBST([MB_SANITIZER_CXXFLAGS], [$MB_SANITIZER_CFLAGS])],
+   [AC_MSG_RESULT([$micro_benchmark_enable_sanitizer])
+    MB_SANITIZER_CFLAGS="-fsanitize=$micro_benchmark_enable_sanitizer"
+    AC_SUBST([MB_SANITIZER_CFLAGS], [$MB_SANITIZER_CFLAGS])
+    AC_SUBST([MB_SANITIZER_CXXFLAGS], [$MB_SANITIZER_CFLAGS])
+   ])
+
+  AC_ARG_ENABLE([c-static-analysis],
+   [AS_HELP_STRING([--disable-c-static-analysis],
+     [Disable C static analysis support])],
+   [micro_benchmark_enable_analyzer=$enableval],
+   [micro_benchmark_enable_analyzer=check])
+
+  MB_ANALYZER_FLAGS="-fanalyzer"
+  AC_MSG_CHECKING([if $MB_ANALYZER_FLAGS will be used to compile C code])
+  AS_IF([test "x$micro_benchmark_enable_analyzer" = xno],
+   [AC_MSG_RESULT([no])],
+   [AC_MSG_RESULT([$micro_benchmark_enable_analyzer])
+    oldCFLAGS=$CFLAGS
+    CFLAGS="$CFLAGS $MB_WARNING_FLAGS $MB_ANALYZER_FLAGS"
+    AC_LANG_PUSH([C])
+    AC_MSG_CHECKING([if $MB_ANALYZER_FLAGS works for C programs])
+    AC_LINK_IFELSE([AC_LANG_PROGRAM([[volatile int i;]], [[++i;]])],
+     [micro_benchmark_enable_analyzer=yes
+      AC_MSG_RESULT([yes])
+      AC_SUBST([MB_ANALYZER_CFLAGS], [$MB_ANALYZER_FLAGS])],
+     [AS_IF([test "x$micro_benchmark_enable_analyzer" = xcheck],
+       [micro_benchmark_enable_analyzer=no
+        AC_MSG_RESULT([no])],
+       [AC_MSG_FAILURE([Error compiling with $MB_ANALYZER_FLAGS])])
+     ])
+    AC_LANG_POP([C])
+    CFLAGS=$oldCFLAGS
+   ])
+
+  AC_ARG_ENABLE([c++-static-analysis],
+   [AS_HELP_STRING([--enable-c++-static-analysis],
+     [Enable C++ static analysis support])],
+   [micro_benchmark_enable_cxx_analyzer=$enableval],
+   [micro_benchmark_enable_cxx_analyzer=no])
+
+  AC_MSG_CHECKING([if $MB_ANALYZER_FLAGS will be used to compile C++ code])
+  AS_IF([test "x$micro_benchmark_enable_cxx_analyzer" = xno],
+   [AC_MSG_RESULT([no])],
+   [AC_MSG_RESULT([$micro_benchmark_enable_cxx_analyzer])
+    oldCXXFLAGS=$CXXFLAGS
+    CXXFLAGS="$CXXFLAGS $MB_WARNING_FLAGS $MB_ANALYZER_FLAGS"
+    AC_LANG_PUSH([C++])
+    AC_MSG_CHECKING([if $MB_ANALYZER_FLAGS works for C++ programs])
+    AC_LINK_IFELSE([AC_LANG_PROGRAM([[volatile int i;]], [[++i;]])],
+     [micro_benchmark_enable_cxx_analyzer=yes
+      AC_MSG_RESULT([yes])
+      AC_SUBST([MB_ANALYZER_CXXFLAGS], [$MB_ANALYZER_FLAGS])],
+     [AS_IF([test "x$micro_benchmark_enable_cxx_analyzer" = xcheck],
+       [micro_benchmark_enable_cxx_analyzer=no
+        AC_MSG_RESULT([no])],
+       [AC_MSG_FAILURE([Error compiling with $MB_ANALYZER_FLAGS])])
+     ])
+    AC_LANG_POP([C++])
+    CXXFLAGS=$oldCXXFLAGS
+   ])
+
+ ])
 AC_DEFUN([MICRO_BENCHMARK_CHECK_COMMON_FUNCTIONS],
  [AC_CHECK_FUNCS([open_memstream tmpfile vasprintf], [], [])
   AC_CHECK_FUNCS([getopt_long], [], [AC_MSG_ERROR([getopt_long needed])])
@@ -922,15 +1013,33 @@ AC_DEFUN([MICRO_BENCHMARK_PRINT_RESULT],
   AS_ECHO([])
 
   AS_ECHO(["Generic Options:"])
-  AS_ECHO_N(["  - Generate coverage report: ............... "])
-  AS_ECHO(["$micro_benchmark_enable_coverage"])
-  AS_ECHO_N(["  - Emit trace messages: .................... "])
-  AS_ECHO(["$micro_benchmark_have_traces"])
+  AS_ECHO_N(["  - Compiler warning are errors: ............ "])
+  AS_ECHO(["$micro_benchmark_enable_werror"])
+  AS_ECHO_N(["  - Compile with -fsanitize: ................ "])
+  AS_ECHO(["$micro_benchmark_enable_sanitizer"])
+  AS_ECHO_N(["  - Compile C with -fanalyzer: .............. "])
+  AS_ECHO(["$micro_benchmark_enable_analyzer"])
+  AS_ECHO_N(["  - Compile C++ with -fanalyzer: ............ "])
+  AS_ECHO(["$micro_benchmark_enable_cxx_analyzer"])
   AS_ECHO_N(["  - Emit assert calls: ...................... "])
   AS_IF([test "x$enable_assert" = x],
     [AS_ECHO([yes])],
     [AS_ECHO(["$enable_assert"])])
-  AS_ECHO_N(["  - Multi-precision statistics: ............. "])
+  AS_ECHO_N(["  - Generate coverage report: ............... "])
+  AS_ECHO(["$micro_benchmark_enable_coverage"])
+  AS_ECHO([])
+
+  AS_ECHO(["Logging Features:"])
+  AS_ECHO_N(["  - Default log level: ...................... "])
+  AS_ECHO(["$micro_benchmark_default_log_level"])
+  AS_ECHO_N(["  - Emit trace messages: .................... "])
+  AS_ECHO(["$micro_benchmark_have_traces"])
+  AS_ECHO([])
+
+  AS_ECHO(["Statistics Features:"])
+  AS_ECHO_N(["  - Basic: .................................. "])
+  AS_ECHO([yes])
+  AS_ECHO_N(["  - Multi-precision: ........................ "])
   AS_ECHO(["$micro_benchmark_enable_mp"])
   AS_ECHO([])
 
@@ -969,7 +1078,9 @@ AC_DEFUN([MICRO_BENCHMARK_PRINT_RESULT],
   AS_ECHO(["$micro_benchmark_have_timerfd"])
   AS_ECHO([])
 
-  AS_ECHO(["Bindings:"])
+  AS_ECHO(["Languages:"])
+  AS_ECHO_N(["  - C: ...................................... "])
+  AS_ECHO([yes])
   AS_ECHO_N(["  - C++: .................................... "])
   AS_ECHO(["$micro_benchmark_enable_cxx"])
   AS_ECHO_N(["  - Guile: .................................. "])

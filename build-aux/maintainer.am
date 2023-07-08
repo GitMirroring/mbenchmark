@@ -18,12 +18,22 @@
 # License along with MicroBenchmark.  If not, see
 # <http://www.gnu.org/licenses/>.
 #
-AM_CFLAGS = -Wall -Wextra
-AM_CXXFLAGS = -Wall -Wextra
 AM_CPPFLAGS = \
 	-I$(builddir)/include \
 	-I$(srcdir)/include \
 	-DLOCALEDIR="\"$(localedir)\"" \
+	$(END)
+
+AM_CFLAGS = \
+	$(MB_WARNING_FLAGS) \
+	$(MB_SANITIZER_CFLAGS) \
+	$(MB_ANALYZER_CFLAGS) \
+	$(END)
+
+AM_CXXFLAGS = \
+	$(MB_WARNING_FLAGS) \
+	$(MB_SANITIZER_CXXFLAGS) \
+	$(MB_ANALYZER_CXXFLAGS) \
 	$(END)
 
 AM_LDFLAGS =
