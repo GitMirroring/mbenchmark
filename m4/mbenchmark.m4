@@ -335,8 +335,15 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_GUILE],
    ])
 
   AS_IF([test "x$micro_benchmark_enable_guile" != xno],
-   [GUILE_PKG([3.0 2.2]) dnl TODO: Patch this check, don't bail out
-    AS_IF([test "x$GUILE_EFFECTIVE_VERSION" = x],
+   [GUILE_PKG([3.0 2.2], [],
+     [AS_IF([test "x$micro_benchmark_enable_guile" != xcheck],
+       [AC_MSG_ERROR([Guile not found.])],
+       [micro_benchmark_enable_guile=no])
+     ])
+   ])
+
+  AS_IF([test "x$micro_benchmark_enable_guile" != xno],
+   [AS_IF([test "x$GUILE_EFFECTIVE_VERSION" = x],
      [AS_IF([test "x$micro_benchmark_enable_guile" != xcheck],
       [AC_MSG_ERROR([Guile not found])],
       [micro_benchmark_enable_guile=no])],
@@ -389,8 +396,6 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_GUILE],
       micro_benchmark_exceptions_version=new
       AS_IF([test "x$micro_benchmark_guile_has_exceptions" = xno],
        [micro_benchmark_exceptions_version=old])
-      AM_CONDITIONAL([HAS_ICE9_EXCEPTIONS],
-       [test "x$micro_benchmark_guile_has_exceptions" = xyes])
       AC_SUBST([EXCEPTIONS_VERSION], [$micro_benchmark_exceptions_version])
 
       micro_benchmark_enable_guile=yes
@@ -399,6 +404,8 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_GUILE],
       AC_ARG_VAR([GUILDFLAGS], [Flags used for Guile compilation])
      ])
    ])
+  AM_CONDITIONAL([HAS_ICE9_EXCEPTIONS],
+   [test "x$micro_benchmark_guile_has_exceptions" = xyes])
   AM_CONDITIONAL([ENABLE_GUILE], [test "x$micro_benchmark_enable_guile" = xyes])
  ])
 
