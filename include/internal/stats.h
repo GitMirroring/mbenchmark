@@ -21,16 +21,9 @@
 #ifndef MICRO_BENCHMARK_INTERNAL_STATS_H
 #define MICRO_BENCHMARK_INTERNAL_STATS_H
 
-#include "mbenchmark/common.h"
-#include "mbenchmark/stats.h"
+#include "internal/stats/basic.h"
+#ifdef HAVE_GMP
+#include "internal/stats/multi-precision.h"
+#endif
 
-/* *INDENT-OFF* */
-MICRO_BENCHMARK_BEGIN_DECLS
-/* *INDENT-ON* */
-
-void micro_benchmark_basic_stats_use_variance_estimator_ (bool);
-
-extern const micro_benchmark_custom_time_calculator mbstats_default_;
-
-MICRO_BENCHMARK_END_DECLS
 #endif

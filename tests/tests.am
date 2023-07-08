@@ -36,6 +36,7 @@ MB_TESTS = \
 	%D%/iterations \
 	%D%/log \
 	%D%/sizes \
+	%D%/stats-basic \
 	%D%/suite \
 	%D%/time-t \
 	$(END)
@@ -62,6 +63,10 @@ endif
 
 if HAVE_GETTIMEOFDAY
 MB_TESTS += %D%/gettimeofday
+endif
+
+if ENABLE_MP
+MB_TESTS += %D%/stats-mp
 endif
 
 TESTS += $(MB_TESTS) $(MB_TESTS_TAP)
@@ -113,6 +118,12 @@ check_PROGRAMS += \
 %C%_sizes_SOURCES = %D%/sizes.c
 %C%_sizes_CFLAGS = $(AM_CFLAGS)
 %C%_sizes_LDADD = $(MB_LIB_NAME)
+
+%C%_stats_basic_SOURCES = %D%/stats-basic.c
+%C%_stats_basic_LDADD = $(MB_STATS) $(MB_LOG) $(MB_ERROR) $(MB_ALLOC)
+
+%C%_stats_mp_SOURCES = %D%/stats-mp.c
+%C%_stats_mp_LDADD = $(MB_STATS) $(MB_LOG) $(MB_ERROR) $(MB_ALLOC)
 
 %C%_suite_SOURCES = %D%/suite.c
 %C%_suite_CFLAGS = $(AM_CFLAGS)

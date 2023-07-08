@@ -846,6 +846,12 @@ GNU@tie{}libunistring
 Output facilities use GNU@tie{}libunistring for strings manipulation.
 
 @item
+GNU@tie{}GMP (Optional)
+
+Multi-precision statistical calculations use GNU@tie{}GMP for
+arbitrary precision calculations.
+
+@item
 C++ Standard Library (Optional)
 
 The C++ binding may use templates such as @code{std::basic_string} and
@@ -974,6 +980,8 @@ These are common package names for these dependencies:
 @code{gcc}
 @item
 @code{libunistring-dev}@comma{} @code{libunistring-devel}
+@item
+@code{libgmp-dev}@comma{} @code{libgmp-devel}@comma{} @code{gmp-devel}
 @item
 @code{make}
 @item

@@ -2758,6 +2758,66 @@ micro_benchmark_time_samples)}
 @endclcfunp
 @c *********************************************************************
 
+@c *********************************************************************
+@clcfunction{Custom Data Collection Function,
+micro_benchmark_custom_time_calculator,@
+micro_benchmark_get_default_time_calculator, @argzero{}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+None.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Retrieve the default time sample processor.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+If @code{micro_benchmark_set_default_time_calculator} was
+called@comma{} the returned value is the last value provided as
+@var{calculator} function.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
+@c *********************************************************************
+@clcfunction{Custom Data Collection Function, void,
+micro_benchmark_set_default_time_calculator,@
+@argn{micro_benchmark_custom_time_calculator @var{calculator}}}
+
+@reqtit{Preconditions}:
+@enumerate
+@item
+@var{calculator} points to a valid function or it is @code{NULL}.
+@end enumerate
+
+@reqtit{Effects}:
+@enumerate
+@item
+Any previous value provided to this function stops taking effect.
+@item
+@item
+If @var{calculator} is @code{NULL}@comma{} restore the default value
+provided by the library.
+@item
+Otherwise store @var{calculator} as the default value.
+@end enumerate
+
+@reqtit{Postconditions}:
+@enumerate
+@item
+If @var{calculator} is not @code{NULL}@comma{} it will be used to
+calculate the statistical values unless specified otherwise by the
+test.
+@end enumerate
+@endclcfunction
+@c *********************************************************************
+
 @c ................................................................
 @node Meter Reference
 @subsection Meter Reference

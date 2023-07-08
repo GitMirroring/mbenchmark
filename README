@@ -47,7 +47,8 @@ software:
   - sed, awk, grep and GNU coreutils for the build process.
   - GNU Gettext (Optional): For native language support, it can be
     disabled with the configure flag --disable-nls.
-  - libunistring for Unicode handling.
+  - GNU libunistring for Unicode handling.
+  - GNU GMP (Optional): For arbitrary precision calculations.
   - A C++14 compiler (Optional): for C++ library.
   - GNU Guile 2.2+ (Optional): For Guile library.
   - pkg-config (Optional): For installed pc files tests; required to

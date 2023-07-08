@@ -22,7 +22,8 @@
 #include "config.h"
 #endif
 
-#include "internal/stats.h"
+#include "internal/stats/basic.h"
+#include "internal/stats/common.h"
 #include "internal/utility/log.h"
 #include "internal/utility/error.h"
 #include "internal/utility/intl.h"
@@ -32,7 +33,7 @@
 #include <math.h>
 #include <string.h>
 
-#define MICRO_BENCHMARK_SUBMODULE "collector"
+#define MICRO_BENCHMARK_SUBMODULE "basic"
 #define MICRO_BENCHMARK_MODULE "stats:" MICRO_BENCHMARK_SUBMODULE
 
 static double
@@ -89,26 +90,27 @@ static to_unit
 select_conversor (micro_benchmark_clock_time elapsed, size_t mult,
                   micro_benchmark_stats_unit *units)
 {
-  if (elapsed.seconds / mult >= 60)
+  const double total = (elapsed.seconds * 1000000000.0) + elapsed.nanoseconds;
+  if (elapsed.seconds / mult >= 60.0)
     {
       MB_DEBUG ("Using minutes.\n");
       *units = MICRO_BENCHMARK_STATS_TIME_MIN;
       return to_minutes;
     }
-  if (elapsed.seconds / mult > 0 || elapsed.nanoseconds / mult > 800000000)
+  if (total / mult > 999999999)
     {
       MB_DEBUG ("Using seconds.\n");
       *units = MICRO_BENCHMARK_STATS_TIME_S;
       return to_seconds;
     }
-  if (elapsed.nanoseconds / mult > 800000)
+  if (total / mult > 999999)
     {
       MB_DEBUG ("Using milliseconds.\n");
       *units = MICRO_BENCHMARK_STATS_TIME_MS;
       return to_milliseconds;
     }
 
-  if (elapsed.nanoseconds / mult > 800)
+  if (total / mult > 999)
     {
       MB_DEBUG ("Using microseconds.\n");
       *units = MICRO_BENCHMARK_STATS_TIME_US;
@@ -147,64 +149,6 @@ select_conversor_from_samples (size_t num,
   return conversor;
 }
 
-static size_t
-calculate_num_samples (size_t num, micro_benchmark_time_samples samples)
-{
-  size_t n_samples = 0;
-  for (size_t i = 0; i < num; ++i)
-    {
-      if (samples[i].discarded)
-        {
-          MB_DEBUG ("Sample %zu was discarded.\n", i);
-          continue;
-        }
-
-      if (samples[i].iterations == 0)
-        {
-          MB_DEBUG ("Sample %zu does not have iterations.\n", i);
-          continue;
-        }
-
-      if (samples[i].elapsed.seconds == 0
-          && samples[i].elapsed.nanoseconds == 0)
-        MB_WARN ("Sample %zu has zero time.\n", i);
-
-      n_samples++;
-    }
-  return n_samples;
-}
-
-static size_t
-calculate_num_iterations (size_t num, micro_benchmark_time_samples samples)
-{
-  size_t iterations = 0;
-  for (size_t i = 0; i < num; ++i)
-    {
-      if (samples[i].discarded)
-        continue;
-
-      iterations += samples[i].iterations;
-    }
-  return iterations;
-}
-
-static bool variance_estimator = true;
-
-void
-micro_benchmark_basic_stats_use_variance_estimator_ (bool b)
-{
-  variance_estimator = b;
-}
-
-static void
-fill_empty_stats (micro_benchmark_stats_value *ret)
-{
-  assert (ret);
-  ret->unit = MICRO_BENCHMARK_STATS_UNIT_NONE;
-  ret->mean = INFINITY;
-  ret->variance = INFINITY;
-  ret->std_deviation = INFINITY;
-}
 
 static void
 fill_stats_values (micro_benchmark_stats_value *ret, size_t num_values,
@@ -214,13 +158,13 @@ fill_stats_values (micro_benchmark_stats_value *ret, size_t num_values,
   assert (values);
   if (num_values == 0)
     {
-      fill_empty_stats (ret);
+      mbstats_fill_empty_ (ret);
       return;
     }
 
   double sum = mergesum (num_values, values);
   ret->mean = sum / num_values;
-  if (!variance_estimator)
+  if (!mbstats_use_variance_estimator_ ())
     {
       for (size_t i = 0; i < num_values; ++i)
         values[i] = pow (values[i] - ret->mean, 2);
@@ -307,19 +251,19 @@ calculate_sample_iterations (size_t num, micro_benchmark_time_samples samples)
   return ret;
 }
 
-static micro_benchmark_time_stats_values
-calculate_basic (size_t num, micro_benchmark_time_samples samples)
+micro_benchmark_time_stats_values
+mbstats_basic_ (size_t num, micro_benchmark_time_samples samples)
 {
   micro_benchmark_time_stats_values ret = { };
   ret.total_samples = num;
-  ret.samples = calculate_num_samples (num, samples);
-  ret.iterations = calculate_num_iterations (num, samples);
+  ret.samples = mbstats_get_num_samples_ (num, samples);
+  ret.iterations = mbstats_get_num_iterations_ (num, samples);
   if (num == 0)
     {
       MB_WARN ("Unable to calculate statistics without samples\n");
-      fill_empty_stats (&ret.iteration_time);
-      fill_empty_stats (&ret.sample_time);
-      fill_empty_stats (&ret.sample_iterations);
+      mbstats_fill_empty_ (&ret.iteration_time);
+      mbstats_fill_empty_ (&ret.sample_time);
+      mbstats_fill_empty_ (&ret.sample_iterations);
     }
   else
     {
@@ -329,6 +273,3 @@ calculate_basic (size_t num, micro_benchmark_time_samples samples)
     }
   return ret;
 }
-
-const micro_benchmark_custom_time_calculator mbstats_default_ =
-  &calculate_basic;

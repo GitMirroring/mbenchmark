@@ -23,8 +23,16 @@ noinst_LTLIBRARIES += $(MB_STATS)
 %C%_libstats_la_SOURCES = \
 	%D%/basic.c \
 	%D%/collector.c \
+	%D%/common.c \
 	$(END)
+%C%_libstats_la_CPPFLAGS = $(AM_CPPFLAGS)
 %C%_libstats_la_LIBADD = $(LIBM_LIBS)
+
+if ENABLE_MP
+%C%_libstats_la_SOURCES += %D%/multi-precision.c
+%C%_libstats_la_CPPFLAGS += $(LIBGMP_CPPFLAGS)
+%C%_libstats_la_LIBADD += $(LIBGMP_LIBS)
+endif
 
 # Local Variables:
 # mode: makefile-automake

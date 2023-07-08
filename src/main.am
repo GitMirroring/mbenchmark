@@ -42,7 +42,6 @@ lib_libmbenchmark_la_LIBADD = \
 	$(MB_LOG) \
 	$(MB_OUTPUT) \
 	$(MB_STATS) \
-	$(LIBM_LIBS) \
 	$(END)
 
 include $(top_srcdir)/%D%/report/main.am

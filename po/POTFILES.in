@@ -54,7 +54,10 @@ include/internal/report/test.h
 include/internal/state.h
 include/internal/state/constraints.h
 include/internal/stats.h
+include/internal/stats/basic.h
 include/internal/stats/collector.h
+include/internal/stats/common.h
+include/internal/stats/multi-precision.h
 include/internal/suite.h
 include/internal/test.h
 include/internal/test/definition.h
@@ -98,6 +101,8 @@ lib/output/lisp.c
 lib/output/text.c
 lib/stats/basic.c
 lib/stats/collector.c
+lib/stats/common.c
+lib/stats/multi-precision.c
 src/registry.c
 src/report/exec.c
 src/report/io.c

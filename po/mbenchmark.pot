@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mbenchmark 0.0\n"
 "Report-Msgid-Bugs-To: bug-mbenchmark@nongnu.org\n"
-"POT-Creation-Date: 2023-07-07 20:59+0200\n"
+"POT-Creation-Date: 2023-07-08 11:11+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -515,10 +515,6 @@ msgstr ""
 msgid "Number of tests"
 msgstr ""
 
-#, c-format
-msgid "Sample %zu has zero time.\n"
-msgstr ""
-
 msgid "Unable to calculate statistics without samples\n"
 msgstr ""
 
@@ -528,6 +524,10 @@ msgstr ""
 
 #, c-format
 msgid "Iterations skipped: %zu\n"
+msgstr ""
+
+#, c-format
+msgid "Sample %zu has zero time.\n"
 msgstr ""
 
 #, c-format

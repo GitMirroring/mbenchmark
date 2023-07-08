@@ -486,6 +486,88 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_LIBUNISTRING],
   CPPFLAGS=$oldCPPFLAGS
  ])
 
+AC_DEFUN([MICRO_BENCHMARK_CHECK_LIBGMP],
+ [AC_ARG_ENABLE([multi-precision],
+   [AS_HELP_STRING([--enable-multi-precision],
+     [Enable multi-precision statistics (requires GMP)])],
+   [micro_benchmark_enable_mp=$withval],
+   [micro_benchmark_enable_mp=check])
+
+  AC_ARG_WITH([libgmp],
+   [AS_HELP_STRING([--with-libgmp=DIR],
+     [Provide libgmp installation prefix DIR])],
+   [micro_benchmark_with_libgmp=$withval],
+   [micro_benchmark_with_libgmp=])
+
+  AC_ARG_WITH([libgmp-include],
+   [AS_HELP_STRING([--with-libgmp-include=DIR],
+     [Provide libgmp installation include DIR])],
+   [micro_benchmark_with_libgmp_include=$withval],
+   [AS_IF([test "x$micro_benchmark_with_libgmp" != x],
+     [micro_benchmark_with_libgmp_include="$micro_benchmark_with_libgmp"/include],
+     [micro_benchmark_with_libgmp_include=])
+   ])
+
+  AC_ARG_WITH([libgmp-libs],
+   [AS_HELP_STRING([--with-libgmp-libs=DIR],
+     [Provide libgmp installation lib DIR])],
+   [micro_benchmark_with_libgmp_libs=$withval],
+   [AS_IF([test "x$micro_benchmark_with_libgmp" != x],
+     [micro_benchmark_with_libgmp_libs="$micro_benchmark_with_libgmp"/lib],
+     [micro_benchmark_with_libgmp_libs=])
+   ])
+
+  LIBGMP_CPPFLAGS=
+  LIBGMP_LIBS=
+  oldCPPFLAGS=$CPPFLAGS
+  CPPFLAGS=
+  oldLIBS=$LIBS
+  LIBS=
+
+  AS_IF([test "x$micro_benchmark_enable_mp" != xno],
+   [AS_IF([test "x$micro_benchmark_with_libgmp_include" != x],
+     [CPPFLAGS="-I$micro_benchmark_with_libgmp_include"])
+
+    AC_CHECK_HEADERS([gmp.h], [],
+     [AS_IF([test "x$micro_benchmark_enable_mp" = xcheck],
+       [micro_benchmark_enable_mp=no],
+       [AC_MSG_ERROR([gmp.h not found])])])
+   ])
+
+  AS_IF([test "x$micro_benchmark_enable_mp" != xno],
+   [AS_IF([test "x$micro_benchmark_with_libgmp_libs" != x],
+     [LIBS="-L $micro_benchmark_with_libgmp_libs"])
+    LIBS="$LIBS -lgmp"
+    AC_LANG_PUSH([C])
+    AC_MSG_CHECKING([libgmp provides needed functions])
+    AC_LINK_IFELSE(
+     [AC_LANG_PROGRAM(
+       [[#include <gmp.h>
+       ]],
+     [[mpz_t val;
+       mpz_inits (val, NULL);
+       mpz_set_ui (val, 1000000000);
+       mpz_clears (val, NULL);
+     ]])],
+    [micro_benchmark_enable_mp=yes
+     LIBGMP_LIBS=$LIBS
+     LIBGMP_CPPFLAGS=$CPPFLAGS
+     AC_MSG_RESULT([yes])
+     AC_SUBST([LIBGMP_LIBS], [$LIBGMP_LIBS])
+     AC_SUBST([LIBGMP_CPPFLAGS], [$LIBGMP_CPPFLAGS])
+     AC_DEFINE([HAVE_GMP], [1], [Defined if gmp is available])],
+    [AS_IF([test "x$micro_benchmark_enable_mp" = xcheck],
+       [micro_benchmark_enable_mp=no],
+       [AC_MSG_ERROR([some libgmp functions are not available])])])
+    AC_LANG_POP([C])
+   ])
+
+  LIBS=$oldLIBS
+  CPPFLAGS=$oldCPPFLAGS
+
+  AM_CONDITIONAL([ENABLE_MP], [test "x$micro_benchmark_enable_mp" != xno])
+ ])
+
 AC_DEFUN([MICRO_BENCHMARK_CHECK_TIME_TYPES],
  [AC_CHECK_HEADERS([time.h],
    [AC_CHECK_TYPE([struct timespec],
@@ -841,6 +923,8 @@ AC_DEFUN([MICRO_BENCHMARK_PRINT_RESULT],
   AS_IF([test "x$enable_assert" = x],
     [AS_ECHO([yes])],
     [AS_ECHO(["$enable_assert"])])
+  AS_ECHO_N(["  - Multi-precision statistics: ............. "])
+  AS_ECHO(["$micro_benchmark_enable_mp"])
   AS_ECHO([])
 
   AS_ECHO(["Clock Features:"])

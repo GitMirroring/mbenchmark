@@ -138,7 +138,7 @@ micro_benchmark_state_init_ (micro_benchmark_test_state state,
   if (mbconstraints_has_calculator_ (c))
     state->calculate_stats = mbconstraints_get_calculator_ (c);
   else
-    state->calculate_stats = mbstats_default_;
+    state->calculate_stats = micro_benchmark_get_default_time_calculator ();
 
   MB_DEBUG ("Using statistical calculator %p.\n", state->calculate_stats);
 }

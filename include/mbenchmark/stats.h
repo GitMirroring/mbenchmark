@@ -28,4 +28,27 @@
 #include "mbenchmark/stats/custom.h"
 #include "mbenchmark/stats/time-sample.h"
 
+/* *INDENT-OFF* */
+MICRO_BENCHMARK_BEGIN_DECLS
+/* *INDENT-ON* */
+
+/**
+ * Get default statistical calculator.
+ *
+ * \return Function called to process the time samples by default.
+ */
+micro_benchmark_custom_time_calculator
+micro_benchmark_get_default_time_calculator (void);
+
+/**
+ * Set default statistical calculator.
+ *
+ * \param calc Function called to process the time samples by default
+ *             or \code{NULL} to restore the default provided by the
+ *             library.
+ */
+void
+micro_benchmark_set_default_time_calculator (micro_benchmark_custom_time_calculator);
+
+MICRO_BENCHMARK_END_DECLS
 #endif

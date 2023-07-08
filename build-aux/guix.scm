@@ -23,9 +23,9 @@
               #:prefix license:)
              (guix download)
              (guix packages)
-             (gnu packages gettext)
              (gnu packages guile)
              (gnu packages libunistring)
+             (gnu packages multiprecision)
              (gnu packages pkg-config))
 
 (let ((base-url "https://download.savannah.nongnu.org/releases/mbenchmark"))
@@ -39,8 +39,8 @@
                (base32
                 "0000000000000000000000000000000000000000000000000000"))))
     (build-system gnu-build-system)
-    (inputs `(("gettext" ,gettext-minimal)
-              ("guile" ,guile-3.0-latest)
+    (inputs `(("guile" ,guile-3.0-latest)
+              ("libgmp" ,gmp)
               ("libunistring" ,libunistring)))
     (native-inputs `(("pkg-config" ,pkg-config)))
     (home-page "https://www.nongnu.org/mbenchmark/")
