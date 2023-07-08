@@ -62,8 +62,8 @@ calculate_mean (mpz_t mean, size_t num, micro_benchmark_time_samples samples,
 }
 
 static void
-calculate_variance (mpz_t variance, const mpz_t mean, size_t num, micro_benchmark_time_samples samples,
-                    extractor ex)
+calculate_variance (mpz_t variance, const mpz_t mean, size_t num,
+                    micro_benchmark_time_samples samples, extractor ex)
 {
   size_t n_val = 0;
   mpz_t sum, tmp;
@@ -287,7 +287,8 @@ calculate_sample_iterations (size_t num, micro_benchmark_time_samples samples)
   mpz_t mean, variance;
   mpz_inits (mean, variance, NULL);
   calculate_mean (mean, num, samples, &extract_sample_iterations);
-  calculate_variance (variance, mean, num, samples, &extract_sample_iterations);
+  calculate_variance (variance, mean, num, samples,
+                      &extract_sample_iterations);
   micro_benchmark_stats_value ret = to_iteration_values (mean, variance);
   mpz_clears (mean, variance, NULL);
   return ret;

@@ -41,7 +41,8 @@ static void
 check_double (double found, double expected)
 {
   static const double epsilon = 0.001;
-  fprintf (stderr, "Expected %f, found %f (ep %f)\n", expected, found, epsilon);
+  fprintf (stderr, "Expected %f, found %f (ep %f)\n", expected, found,
+           epsilon);
   assert (expected == found || fabs (expected - found) < epsilon);
 }
 
@@ -84,9 +85,9 @@ test_empty ()
 
   static const micro_benchmark_time_stats_values expected = {
     0, 0, 0,
-    { MICRO_BENCHMARK_STATS_UNIT_NONE, INFINITY, INFINITY, INFINITY },
-    { MICRO_BENCHMARK_STATS_UNIT_NONE, INFINITY, INFINITY, INFINITY },
-    { MICRO_BENCHMARK_STATS_UNIT_NONE, INFINITY, INFINITY, INFINITY }
+    {MICRO_BENCHMARK_STATS_UNIT_NONE, INFINITY, INFINITY, INFINITY},
+    {MICRO_BENCHMARK_STATS_UNIT_NONE, INFINITY, INFINITY, INFINITY},
+    {MICRO_BENCHMARK_STATS_UNIT_NONE, INFINITY, INFINITY, INFINITY}
   };
   check_values (expected, sizeof (samples) / sizeof (*samples), samples);
 }
@@ -95,62 +96,62 @@ static void
 test_one ()
 {
   static const struct micro_benchmark_time_sample_ s1min[] = {
-    { false, 2, { 120, 0 } },
+    {false, 2, {120, 0}},
   };
 
   static const micro_benchmark_time_stats_values e1min = {
     sizeof (s1min) / sizeof (*s1min), 1, 2,
-    { MICRO_BENCHMARK_STATS_TIME_MIN, 1.0, INFINITY, INFINITY },
-    { MICRO_BENCHMARK_STATS_TIME_MIN, 2.0, INFINITY, INFINITY },
-    { MICRO_BENCHMARK_STATS_ITERATIONS, 2.0, INFINITY, INFINITY }
+    {MICRO_BENCHMARK_STATS_TIME_MIN, 1.0, INFINITY, INFINITY},
+    {MICRO_BENCHMARK_STATS_TIME_MIN, 2.0, INFINITY, INFINITY},
+    {MICRO_BENCHMARK_STATS_ITERATIONS, 2.0, INFINITY, INFINITY}
   };
   check_values (e1min, sizeof (s1min) / sizeof (*s1min), s1min);
 
   static const struct micro_benchmark_time_sample_ s1s[] = {
-    { false, 10, { 10, 0 } },
+    {false, 10, {10, 0}},
   };
 
   static const micro_benchmark_time_stats_values e1s = {
     sizeof (s1s) / sizeof (*s1s), 1, 10,
-    { MICRO_BENCHMARK_STATS_TIME_S, 1.0, INFINITY, INFINITY },
-    { MICRO_BENCHMARK_STATS_TIME_S, 10.0, INFINITY, INFINITY },
-    { MICRO_BENCHMARK_STATS_ITERATIONS, 10.0, INFINITY, INFINITY }
+    {MICRO_BENCHMARK_STATS_TIME_S, 1.0, INFINITY, INFINITY},
+    {MICRO_BENCHMARK_STATS_TIME_S, 10.0, INFINITY, INFINITY},
+    {MICRO_BENCHMARK_STATS_ITERATIONS, 10.0, INFINITY, INFINITY}
   };
   check_values (e1s, sizeof (s1s) / sizeof (*s1s), s1s);
 
   static const struct micro_benchmark_time_sample_ s50ms[] = {
-    { false, 20, { 1, 0 } },
+    {false, 20, {1, 0}},
   };
 
   static const micro_benchmark_time_stats_values e50ms = {
     sizeof (s50ms) / sizeof (*s50ms), 1, 20,
-    { MICRO_BENCHMARK_STATS_TIME_MS, 50.0, INFINITY, INFINITY },
-    { MICRO_BENCHMARK_STATS_TIME_S, 1.0, INFINITY, INFINITY },
-    { MICRO_BENCHMARK_STATS_ITERATIONS, 20.0, INFINITY, INFINITY }
+    {MICRO_BENCHMARK_STATS_TIME_MS, 50.0, INFINITY, INFINITY},
+    {MICRO_BENCHMARK_STATS_TIME_S, 1.0, INFINITY, INFINITY},
+    {MICRO_BENCHMARK_STATS_ITERATIONS, 20.0, INFINITY, INFINITY}
   };
   check_values (e50ms, sizeof (s50ms) / sizeof (*s50ms), s50ms);
 
   static const struct micro_benchmark_time_sample_ s801us[] = {
-    { false, 1, { 0, 801000 } },
+    {false, 1, {0, 801000}},
   };
 
   static const micro_benchmark_time_stats_values e801us = {
     sizeof (s801us) / sizeof (*s801us), 1, 1,
-    { MICRO_BENCHMARK_STATS_TIME_US, 801.0, INFINITY, INFINITY },
-    { MICRO_BENCHMARK_STATS_TIME_US, 801.0, INFINITY, INFINITY },
-    { MICRO_BENCHMARK_STATS_ITERATIONS, 1.0, INFINITY, INFINITY }
+    {MICRO_BENCHMARK_STATS_TIME_US, 801.0, INFINITY, INFINITY},
+    {MICRO_BENCHMARK_STATS_TIME_US, 801.0, INFINITY, INFINITY},
+    {MICRO_BENCHMARK_STATS_ITERATIONS, 1.0, INFINITY, INFINITY}
   };
   check_values (e801us, sizeof (s801us) / sizeof (*s801us), s801us);
 
   static const struct micro_benchmark_time_sample_ s999ns[] = {
-    { false, 10000, { 0, 9990000 } },
+    {false, 10000, {0, 9990000}},
   };
 
   static const micro_benchmark_time_stats_values e999ns = {
     sizeof (s999ns) / sizeof (*s999ns), 1, 10000,
-    { MICRO_BENCHMARK_STATS_TIME_NS, 999.0, INFINITY, INFINITY },
-    { MICRO_BENCHMARK_STATS_TIME_MS, 9.99, INFINITY, INFINITY },
-    { MICRO_BENCHMARK_STATS_ITERATIONS, 10000.0, INFINITY, INFINITY }
+    {MICRO_BENCHMARK_STATS_TIME_NS, 999.0, INFINITY, INFINITY},
+    {MICRO_BENCHMARK_STATS_TIME_MS, 9.99, INFINITY, INFINITY},
+    {MICRO_BENCHMARK_STATS_ITERATIONS, 10000.0, INFINITY, INFINITY}
   };
   check_values (e999ns, sizeof (s999ns) / sizeof (*s999ns), s999ns);
 }
@@ -159,41 +160,41 @@ static void
 test_two ()
 {
   static const struct micro_benchmark_time_sample_ s2min[] = {
-    { false, 1, { 120, 0 } },
-    { false, 1, { 120, 0 } },
+    {false, 1, {120, 0}},
+    {false, 1, {120, 0}},
   };
 
   static const micro_benchmark_time_stats_values e2min = {
     sizeof (s2min) / sizeof (*s2min), 2, 2,
-    { MICRO_BENCHMARK_STATS_TIME_MIN, 2.0, 0.0, 0.0 },
-    { MICRO_BENCHMARK_STATS_TIME_MIN, 2.0, 0.0, 0.0 },
-    { MICRO_BENCHMARK_STATS_ITERATIONS, 1.0, 0.0, 0.0 }
+    {MICRO_BENCHMARK_STATS_TIME_MIN, 2.0, 0.0, 0.0},
+    {MICRO_BENCHMARK_STATS_TIME_MIN, 2.0, 0.0, 0.0},
+    {MICRO_BENCHMARK_STATS_ITERATIONS, 1.0, 0.0, 0.0}
   };
   check_values (e2min, sizeof (s2min) / sizeof (*s2min), s2min);
 
   static const struct micro_benchmark_time_sample_ s1s[] = {
-    { false, 10, { 10, 0 } },
-    { false, 20, { 20, 0 } },
+    {false, 10, {10, 0}},
+    {false, 20, {20, 0}},
   };
 
   static const micro_benchmark_time_stats_values e1s = {
     sizeof (s1s) / sizeof (*s1s), 2, 30,
-    { MICRO_BENCHMARK_STATS_TIME_S, 1.0, 0.0, 0.0 },
-    { MICRO_BENCHMARK_STATS_TIME_S, 15.0, 50.0, 7.071067  },
-    { MICRO_BENCHMARK_STATS_ITERATIONS, 15.0, 50.0, 7.071067 }
+    {MICRO_BENCHMARK_STATS_TIME_S, 1.0, 0.0, 0.0},
+    {MICRO_BENCHMARK_STATS_TIME_S, 15.0, 50.0, 7.071067},
+    {MICRO_BENCHMARK_STATS_ITERATIONS, 15.0, 50.0, 7.071067}
   };
   check_values (e1s, sizeof (s1s) / sizeof (*s1s), s1s);
 
   static const struct micro_benchmark_time_sample_ s1us[] = {
-    { false, 100000, { 0, 100000000 } },
-    { false, 1000000, { 1, 0 } },
+    {false, 100000, {0, 100000000}},
+    {false, 1000000, {1, 0}},
   };
 
   static const micro_benchmark_time_stats_values e1us = {
     sizeof (s1us) / sizeof (*s1us), 2, 1100000,
-    { MICRO_BENCHMARK_STATS_TIME_US, 1.0, 0.0, 0.0 },
-    { MICRO_BENCHMARK_STATS_TIME_S, 0.55, 0.405, 0.636  },
-    { MICRO_BENCHMARK_STATS_ITERATIONS, 550000, 405000000000.0, 636396.103 }
+    {MICRO_BENCHMARK_STATS_TIME_US, 1.0, 0.0, 0.0},
+    {MICRO_BENCHMARK_STATS_TIME_S, 0.55, 0.405, 0.636},
+    {MICRO_BENCHMARK_STATS_ITERATIONS, 550000, 405000000000.0, 636396.103}
   };
   check_values (e1us, sizeof (s1us) / sizeof (*s1us), s1us);
 }
@@ -202,18 +203,18 @@ static void
 test_one_with_discarded ()
 {
   static const struct micro_benchmark_time_sample_ s999us[] = {
-    { true, 20, { 10, 0 } },
-    { true, 30, { 20, 1000 } },
-    { false, 1, { 0, 999000 } },
-    { true, 50, { 0, 1000000 } },
-    { true, 200, { 200, 123456789 } },
+    {true, 20, {10, 0}},
+    {true, 30, {20, 1000}},
+    {false, 1, {0, 999000}},
+    {true, 50, {0, 1000000}},
+    {true, 200, {200, 123456789}},
   };
 
   static const micro_benchmark_time_stats_values e999us = {
     sizeof (s999us) / sizeof (*s999us), 1, 1,
-    { MICRO_BENCHMARK_STATS_TIME_US, 999.0, INFINITY, INFINITY },
-    { MICRO_BENCHMARK_STATS_TIME_US, 999.0, INFINITY, INFINITY },
-    { MICRO_BENCHMARK_STATS_ITERATIONS, 1, INFINITY, INFINITY }
+    {MICRO_BENCHMARK_STATS_TIME_US, 999.0, INFINITY, INFINITY},
+    {MICRO_BENCHMARK_STATS_TIME_US, 999.0, INFINITY, INFINITY},
+    {MICRO_BENCHMARK_STATS_ITERATIONS, 1, INFINITY, INFINITY}
   };
   check_values (e999us, sizeof (s999us) / sizeof (*s999us), s999us);
 }
@@ -222,21 +223,21 @@ static void
 test_two_with_discarded ()
 {
   static const struct micro_benchmark_time_sample_ s1s[] = {
-    { false, 1, { 1, 800000000 } },
-    { true, 1000, { 9, 12 } },
-    { true, 20000, { 0, 0 } },
-    { true, 1000, { 0, 2000 } },
-    { true, 20000, { 20, 10000 } },
-    { false, 1, { 1, 800000000 } },
-    { true, 1000, { 30, 444 } },
-    { true, 12, { 400, 555 } },
+    {false, 1, {1, 800000000}},
+    {true, 1000, {9, 12}},
+    {true, 20000, {0, 0}},
+    {true, 1000, {0, 2000}},
+    {true, 20000, {20, 10000}},
+    {false, 1, {1, 800000000}},
+    {true, 1000, {30, 444}},
+    {true, 12, {400, 555}},
   };
 
   static const micro_benchmark_time_stats_values e1s = {
     sizeof (s1s) / sizeof (*s1s), 2, 2,
-    { MICRO_BENCHMARK_STATS_TIME_S, 1.8, 0.0, 0.0 },
-    { MICRO_BENCHMARK_STATS_TIME_S, 1.8, 0.0, 0.0 },
-    { MICRO_BENCHMARK_STATS_ITERATIONS, 1, 0.0, 0.0 }
+    {MICRO_BENCHMARK_STATS_TIME_S, 1.8, 0.0, 0.0},
+    {MICRO_BENCHMARK_STATS_TIME_S, 1.8, 0.0, 0.0},
+    {MICRO_BENCHMARK_STATS_ITERATIONS, 1, 0.0, 0.0}
   };
   check_values (e1s, sizeof (s1s) / sizeof (*s1s), s1s);
 }
@@ -253,4 +254,3 @@ main (int argc, char **argv)
   test_two_with_discarded ();
   return EXIT_SUCCESS;
 }
-

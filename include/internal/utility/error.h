@@ -37,7 +37,9 @@
 MICRO_BENCHMARK_BEGIN_DECLS
 /* *INDENT-ON* */
 
+/* *INDENT-OFF* */
 void micro_benchmark_handle_error_ (const char *msgid) MB_ATTR_NO_RETURN;
+/* *INDENT-ON* */
 
 MICRO_BENCHMARK_END_DECLS
 #endif
