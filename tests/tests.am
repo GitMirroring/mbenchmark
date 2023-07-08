@@ -76,47 +76,36 @@ check_PROGRAMS += \
 	$(END)
 
 %C%_alloc_SOURCES = %D%/alloc.c
-%C%_alloc_CFLAGS = $(AM_CFLAGS)
 %C%_alloc_LDADD = $(MB_LIB_NAME)
 
 %C%_chrono_adapter_SOURCES = %D%/chrono-adapter.c
-%C%_chrono_adapter_CFLAGS = $(AM_CFLAGS)
 %C%_chrono_adapter_LDADD =  $(MB_LIB_NAME)
 
 %C%_clock_gettime_SOURCES = %D%/clock-gettime.c
-%C%_clock_gettime_CFLAGS = $(AM_CFLAGS)
 %C%_clock_gettime_LDADD =  $(MB_LIB_NAME)
 
 %C%_clock_t_SOURCES = %D%/clock-t.c
-%C%_clock_t_CFLAGS = $(AM_CFLAGS)
 %C%_clock_t_LDADD = $(MB_LIB_NAME)
 
 %C%_error_SOURCES = %D%/error.c
-%C%_error_CFLAGS = $(AM_CFLAGS)
 %C%_error_LDADD = $(MB_LIB_NAME)
 
 %C%_gettimeofday_SOURCES = %D%/gettimeofday.c
-%C%_gettimeofday_CFLAGS = $(AM_CFLAGS)
 %C%_gettimeofday_LDADD = $(MB_LIB_NAME)
 
 %C%_iterations_SOURCES = %D%/iterations.c
-%C%_iterations_CFLAGS = $(AM_CFLAGS)
 %C%_iterations_LDADD = $(MB_LIB_NAME)
 
 %C%_itimer_SOURCES = %D%/itimer.c
-%C%_itimer_CFLAGS = $(AM_CFLAGS)
 %C%_itimer_LDADD = $(MB_LIB_NAME)
 
 %C%_log_SOURCES = %D%/log.c
-%C%_log_CFLAGS = $(AM_CFLAGS)
 %C%_log_LDADD = $(MB_LOG) $(MB_ERROR) $(MB_ALLOC)
 
 %C%_print_helper_SOURCES = %D%/print-helper.c
-%C%_print_helper_CFLAGS = $(AM_CFLAGS)
 %C%_print_helper_LDADD = $(MB_LIB_NAME)
 
 %C%_sizes_SOURCES = %D%/sizes.c
-%C%_sizes_CFLAGS = $(AM_CFLAGS)
 %C%_sizes_LDADD = $(MB_LIB_NAME)
 
 %C%_stats_basic_SOURCES = %D%/stats-basic.c
@@ -126,19 +115,15 @@ check_PROGRAMS += \
 %C%_stats_mp_LDADD = $(MB_STATS) $(MB_LOG) $(MB_ERROR) $(MB_ALLOC)
 
 %C%_suite_SOURCES = %D%/suite.c
-%C%_suite_CFLAGS = $(AM_CFLAGS)
 %C%_suite_LDADD = $(MB_LIB_NAME)
 
 %C%_time_t_SOURCES = %D%/time-t.c
-%C%_time_t_CFLAGS = $(AM_CFLAGS)
 %C%_time_t_LDADD = $(MB_LIB_NAME)
 
 %C%_timerfd_SOURCES = %D%/timerfd.c
-%C%_timerfd_CFLAGS = $(AM_CFLAGS)
 %C%_timerfd_LDADD = $(MB_LIB_NAME)
 
 %C%_timer_t_SOURCES = %D%/timer-t.c
-%C%_timer_t_CFLAGS = $(AM_CFLAGS)
 %C%_timer_t_LDADD = $(MB_LIB_NAME)
 
 # Local Variables:

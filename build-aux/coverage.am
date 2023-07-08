@@ -88,25 +88,35 @@ COVERAGE_SOURCE_FILES = `$(COVERAGE_SOURCE_FILES_CMD) | sort -u`
 PHONY += cov-adjust-object-renames
 MB_OBJECTS_TO_RENAME_CMD = find -name '*.gcda' -o -name '*.gcno' \
 	| $(FGREP) -v $(OBJDIR) | sort -u
+MB_RENAME_TARGETS = \
+	$(MB_EXAMPLES) \
+	$(MB_CXX_EXAMPLES) \
+	$(MB_LIB_GUILE_NAME) \
+	$(MB_OUTPUT) \
+	$(MB_STATS) \
+	$(END)
 cov-adjust-object-renames: cov-adjust-objdir-files
-	$(AM_V_at)echo "Adjusting renamed objects"; set -e; \
+	$(AM_V_at)set -e; \
 	  for f in `$(MB_OBJECTS_TO_RENAME_CMD)`; do \
 	    fname=`basename $$f`; \
 	    dname=`dirname $$f`; \
-	    for i in $(check_PROGRAMS) $(LTLIBRARIES); do \
-	      c=`echo $$i | tr '+-./' '_'`; \
-	      fc=`echo $$fname | $(SED) -e "s,$${c}-,,"`; \
-	      if test ! -e "$$dname/$$fc" \
-	         && test "x$$fc" != "x$$fname"; then \
-	        ( cd "$$dname" ; $(LN_S) "$$fname" "$$fc"; ); \
-	      fi; \
-	      cn=`basename $$i | tr '+-./' '_'`; \
-	      dn=`echo $$fname | $(SED) -e "s,$${cn}-,,"`; \
-	      if test ! -e "$$dname/$$dn" \
-	         && test "x$$dn" != "x$$fname"; then \
-	        ( cd "$$dname" ; $(LN_S) "$$fname" "$$dn"; ); \
-	      fi; \
-	    done; \
+	    if echo "$$fname" | $(FGREP) -q -e '_'; then \
+	      echo "  ADJNAME  $$f"; \
+	      for i in $(MB_RENAME_TARGETS); do \
+	        c=`echo $$i | tr '+-./' '_'`; \
+	        fc=`echo $$fname | $(SED) -e "s,$${c}-,,"`; \
+	        if test ! -e "$$dname/$$fc" \
+	           && test "x$$fc" != "x$$fname"; then \
+	          ( cd "$$dname" ; $(LN_S) "$$fname" "$$fc"; ); \
+	        fi; \
+	        cn=`basename $$i | tr '+-./' '_'`; \
+	        dn=`echo $$fname | $(SED) -e "s,$${cn}-,,"`; \
+	        if test ! -e "$$dname/$$dn" \
+	           && test "x$$dn" != "x$$fname"; then \
+	          ( cd "$$dname" ; $(LN_S) "$$fname" "$$dn"; ); \
+	        fi; \
+	      done; \
+	    fi; \
 	  done
 
 COVERAGE_OBJDIR_FIND_FILES_CMD = \
@@ -116,13 +126,14 @@ COVERAGE_OBJDIR_FIND_FILES = `$(COVERAGE_OBJDIR_FIND_FILES_CMD)`
 
 PHONY += cov-adjust-objdir-files
 cov-adjust-objdir-files:
-	$(AM_V_at)echo "Adjusting $(OBJDIR) files"; set -e; \
+	$(AM_V_at)set -e; \
 	  for d in `find . -type d -name '$(OBJDIR)'`; do \
 	    rd=`dirname $$d`; \
 	    ( \
 	      cd "$$rd"; \
 	      for f in $(COVERAGE_OBJDIR_FIND_FILES); do \
 	        fname=`basename $$f`; \
+	        echo "  ADJOBJ   $$d/$$f"; \
 	        if test -h "$$fname"; then \
 	          : ; \
 	        elif test -f "$$fname"; then \
@@ -140,17 +151,15 @@ FIND_SOURCE_FILES_CMD = find $(abs_top_srcdir) \
 cov-maybe-create-source-links:
 	$(AM_V_at)set -e; \
 	  if test "x$(srcdir)" != "x$(builddir)"; then \
-	    echo "Adjusting source files"; \
 	    find -type l '(' -name '*.c' -o -name '*.h' \
 	         -o -name '*.cxx' -o -name '*.hpp' ')' -delete; \
 	    for f in `$(FIND_SOURCE_FILES_CMD)`; do \
 	      rf=`echo $$f | sed -e 's,$(abs_top_srcdir)/,,'`; \
 	      d=`dirname $$rf`; \
 	      $(MKDIR_P) "$$d"; \
+	      echo "  LINKSRC  $$rf"; \
 	      $(LN_S) "$$f" "$$rf"; \
 	    done; \
-	  else \
-	    echo "No need to adjust source files"; \
 	  fi
 
 PHONY += clean-coverage-notes
