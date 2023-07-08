@@ -22,13 +22,14 @@
 #include "config.h"
 #endif
 
-#include "mbenchmark/suite.h"
-
+/*  Ensure assert is available.  */
 #ifdef NDEBUG
 #undef NDEBUG
 #endif
-#include <assert.h>
 
+#include "mbenchmark/suite.h"
+
+#include <assert.h>
 #include <stdlib.h>
 #include <string.h>
 

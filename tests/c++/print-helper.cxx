@@ -22,18 +22,19 @@
 #include "config.h"
 #endif
 
-#include <mbenchmark/all.hpp>
-
+/*  Ensure assert is available.  */
 #ifdef NDEBUG
 #undef NDEBUG
 #endif
+
+#include <mbenchmark/all.hpp>
+
 #include <cassert>
+#include <chrono>
 #include <cstdio>
 #include <cstdlib>
 #include <iostream>
-
-/*  For usleep.  */
-#include <unistd.h>
+#include <thread>
 
 namespace
 {
@@ -64,7 +65,7 @@ main (int argc, char* argv[])
   int skip = std::atoi (argv[3]);
   int iterations = std::atoi (argv[4]);
   int sample_it = std::atoi (argv[5]);
-  int sleep = std::atoi (argv[6]);
+  std::chrono::microseconds to_sleep (std::atoi (argv[6]));
   int option = std::atoi (argv[7]);
 
   /*  Test constraints.  */
@@ -78,7 +79,7 @@ main (int argc, char* argv[])
   /*  Test definition.  */
   auto test = [=] (auto&&)
   {
-    ::usleep (sleep);
+    std::this_thread::sleep_for (to_sleep);
   };
 
   suite s(suite_name);

@@ -22,13 +22,15 @@
 #include "config.h"
 #endif
 
+/*  Ensure assert is available.  */
 #ifdef NDEBUG
 #undef NDEBUG
 #endif
-#include <assert.h>
-#include <stddef.h>
 
 #include "mbenchmark/all.h"
+
+#include <assert.h>
+#include <stddef.h>
 
 static void
 test (micro_benchmark_test_state state)

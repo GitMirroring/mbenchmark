@@ -22,11 +22,13 @@
 #include "config.h"
 #endif
 
-#include <mbenchmark/all.hpp>
-
+/*  Ensure assert is available.  */
 #ifdef NDEBUG
 #undef NDEBUG
 #endif
+
+#include <mbenchmark/all.hpp>
+
 #include <cassert>
 #include <cstddef>
 #include <string>

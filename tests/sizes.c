@@ -22,18 +22,18 @@
 #include "config.h"
 #endif
 
-#include "mbenchmark/all.h"
-
+/*  Ensure assert is available.  */
 #ifdef NDEBUG
 #undef NDEBUG
 #endif
-#include <assert.h>
 
+#include "mbenchmark/all.h"
+
+#include <assert.h>
 #include <errno.h>
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
-
 #include <unistd.h>
 
 static const size_t sizes0[] = { 1, 2, 3 };

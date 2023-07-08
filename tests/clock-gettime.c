@@ -22,11 +22,13 @@
 #include "config.h"
 #endif
 
-#include "mbenchmark/clock/chrono-provider.h"
-
+/*  Ensure assert is available.  */
 #ifdef NDEBUG
 #undef NDEBUG
 #endif
+
+#include "mbenchmark/clock/chrono-provider.h"
+
 #include <assert.h>
 #include <string.h>
 #include <time.h>

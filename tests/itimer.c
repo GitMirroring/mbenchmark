@@ -22,16 +22,17 @@
 #include "config.h"
 #endif
 
-#include "mbenchmark/clock/timer-provider.h"
-
+/*  Ensure assert is available.  */
 #ifdef NDEBUG
 #undef NDEBUG
 #endif
+
+#include "mbenchmark/clock/timer-provider.h"
+
 #include <assert.h>
 #include <signal.h>
 #include <string.h>
 #include <sys/time.h>
-#include <signal.h>
 
 #if HAVE_UU_ITIMER_WHICH_T
 typedef __itimer_which_t which_type;

@@ -22,16 +22,17 @@
 #include "config.h"
 #endif
 
+/*  Ensure assert is available.  */
 #ifdef NDEBUG
 #undef NDEBUG
 #endif
-#include <assert.h>
 
 #ifdef MICRO_BENCHMARK_BUILD_WITHOUT_TRACES
 #undef MICRO_BENCHMARK_BUILD_WITHOUT_TRACES
 #endif
 #include "internal/utility/log.h"
 
+#include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
 

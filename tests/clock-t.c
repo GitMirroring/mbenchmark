@@ -22,15 +22,16 @@
 #include "config.h"
 #endif
 
-#include "mbenchmark/clock/chrono-provider.h"
-
+/*  Ensure assert is available.  */
 #ifdef NDEBUG
 #undef NDEBUG
 #endif
-#include <assert.h>
 
-#include <time.h>
+#include "mbenchmark/clock/chrono-provider.h"
+
+#include <assert.h>
 #include <string.h>
+#include <time.h>
 
 static bool clock_called;
 static clock_t clock_return;
