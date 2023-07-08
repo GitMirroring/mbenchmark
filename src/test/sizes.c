@@ -43,7 +43,8 @@ micro_benchmark_test_case_add_dimension (micro_benchmark_test_case tc,
 {
   assert (tc);
   mbconstraints_ *c = micro_benchmark_test_case_constraints_ (tc);
-  mbconstraints_add_dimension_ (c, num_sizes, sizes);
+  mbconstraints_size_ *s = mbconstraints_get_size_ (c);
+  mbconstraints_add_dimension_ (s, num_sizes, sizes);
 }
 
 size_t
@@ -51,7 +52,8 @@ micro_benchmark_test_case_dimensions (micro_benchmark_test_case tc)
 {
   assert (tc);
   mbconstraints_ *c = micro_benchmark_test_case_constraints_ (tc);
-  return mbconstraints_dimensions_ (c);
+  mbconstraints_size_ *s = mbconstraints_get_size_ (c);
+  return mbconstraints_dimensions_ (s);
 }
 
 void
@@ -62,8 +64,9 @@ micro_benchmark_test_case_get_dimension (micro_benchmark_test_case tc,
 {
   assert (tc);
   mbconstraints_ *c = micro_benchmark_test_case_constraints_ (tc);
-  const size_t dsize = mbconstraints_dimensions_ (c);
+  mbconstraints_size_ *s = mbconstraints_get_size_ (c);
+  const size_t dsize = mbconstraints_dimensions_ (s);
   assert (dimension < dsize);
   (void) dsize;
-  return mbconstraints_get_dimension_ (c, dimension, n_sizes, sizes);
+  return mbconstraints_get_dimension_ (s, dimension, n_sizes, sizes);
 }

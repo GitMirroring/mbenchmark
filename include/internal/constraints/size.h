@@ -35,12 +35,19 @@ typedef struct micro_benchmark_test_size_dimension_
   size_t *sizes;
 } mbconstraints_size_dimension_;
 
-typedef struct micro_benchmark_test_size_constraint
+typedef struct micro_benchmark_test_size_constraint_
 {
   bool has_size;
   size_t num_dimensions;
   mbconstraints_size_dimension_ *dimensions;
 } mbconstraints_size_;
+
+void mbconstraints_size_cleanup_ (mbconstraints_size_ *);
+void mbconstraints_add_dimension_ (mbconstraints_size_ *, size_t,
+                                   const size_t *);
+size_t mbconstraints_dimensions_ (const mbconstraints_size_ *);
+void mbconstraints_get_dimension_ (const mbconstraints_size_ *, size_t,
+                                   size_t *, const size_t **);
 
 MICRO_BENCHMARK_END_DECLS
 #endif

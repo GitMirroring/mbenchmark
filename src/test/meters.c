@@ -41,7 +41,8 @@ micro_benchmark_test_case_set_chrono (micro_benchmark_test_case tc,
 {
   assert (tc);
   mbconstraints_ *c = micro_benchmark_test_case_constraints_ (tc);
-  mbconstraints_set_chrono_ (c, type, p);
+  mbconstraints_meter_ *m = mbconstraints_get_meter_ (c);
+  mbconstraints_set_chrono_ (m, type, p);
 }
 
 void
@@ -51,7 +52,8 @@ micro_benchmark_test_case_set_custom_chrono (micro_benchmark_test_case tc,
 {
   assert (tc);
   mbconstraints_ *c = micro_benchmark_test_case_constraints_ (tc);
-  mbconstraints_set_custom_chrono_ (c, type, m);
+  mbconstraints_meter_ *mc = mbconstraints_get_meter_ (c);
+  mbconstraints_set_custom_chrono_ (mc, type, m);
 }
 
 void
@@ -61,7 +63,8 @@ micro_benchmark_test_case_set_calculator (micro_benchmark_test_case tc,
 {
   assert (tc);
   mbconstraints_ *cn = micro_benchmark_test_case_constraints_ (tc);
-  mbconstraints_set_calculator_ (cn, c);
+  mbconstraints_meter_ *mc = mbconstraints_get_meter_ (cn);
+  mbconstraints_set_calculator_ (mc, c);
 }
 
 void
@@ -70,5 +73,6 @@ micro_benchmark_test_case_add_meter (micro_benchmark_test_case tc,
 {
   assert (tc);
   mbconstraints_ *c = micro_benchmark_test_case_constraints_ (tc);
-  mbconstraints_add_meter_ (c, m);
+  mbconstraints_meter_ *mc = mbconstraints_get_meter_ (c);
+  mbconstraints_add_meter_ (mc, m);
 }

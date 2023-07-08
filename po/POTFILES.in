@@ -32,13 +32,9 @@ include/internal/clock/timespec.h
 include/internal/clock/timeval.h
 include/internal/constraints.h
 include/internal/constraints/definition.h
-include/internal/constraints/iteration-fun.h
 include/internal/constraints/iteration.h
-include/internal/constraints/meter-fun.h
 include/internal/constraints/meter.h
-include/internal/constraints/size-fun.h
 include/internal/constraints/size.h
-include/internal/constraints/time-fun.h
 include/internal/constraints/time.h
 include/internal/guile/state.h
 include/internal/guile/suite.h

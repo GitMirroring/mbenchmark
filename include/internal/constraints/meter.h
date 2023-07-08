@@ -53,5 +53,42 @@ typedef struct micro_benchmark_test_meter_constraint_
   micro_benchmark_custom_meter *custom_meters;
 } mbconstraints_meter_;
 
+void mbconstraints_meter_cleanup_ (mbconstraints_meter_ *);
+
+bool mbconstraints_has_chrono_ (const mbconstraints_meter_ *);
+
+micro_benchmark_clock_type
+mbconstraints_get_chrono_type_ (const mbconstraints_meter_ *);
+
+micro_benchmark_chronometer_provider
+mbconstraints_get_chrono_provider_ (const mbconstraints_meter_ *);
+
+micro_benchmark_meter
+mbconstraints_get_chrono_tmpl_ (const mbconstraints_meter_ *);
+
+void mbconstraints_set_chrono_ (mbconstraints_meter_ *,
+                                micro_benchmark_clock_type,
+                                micro_benchmark_chronometer_provider);
+
+void mbconstraints_set_custom_chrono_ (mbconstraints_meter_ *,
+                                       micro_benchmark_clock_type,
+                                       micro_benchmark_meter);
+
+bool mbconstraints_has_calculator_ (const mbconstraints_meter_ *);
+
+micro_benchmark_custom_time_calculator
+mbconstraints_get_calculator_ (const mbconstraints_meter_ *);
+
+void mbconstraints_set_calculator_ (mbconstraints_meter_ *,
+                                    micro_benchmark_custom_time_calculator);
+
+void mbconstraints_add_meter_ (mbconstraints_meter_ *,
+                               micro_benchmark_custom_meter);
+
+size_t mbconstraints_num_meters_ (const mbconstraints_meter_ *);
+
+micro_benchmark_custom_meter
+mbconstraints_get_meter_n_ (const mbconstraints_meter_ *, size_t);
+
 MICRO_BENCHMARK_END_DECLS
 #endif

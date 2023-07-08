@@ -121,7 +121,7 @@ typedef micro_benchmark_stats_collector_ *mbstats_collector_;
 typedef micro_benchmark_stats_generic_samples mb_samples_;
 
 void micro_benchmark_stats_collector_init_ (mbstats_collector_,
-                                            const mbconstraints_ *);
+                                            mbconstraints_ *);
 
 void micro_benchmark_stats_collector_release_ (mbstats_collector_);
 

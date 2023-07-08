@@ -40,5 +40,22 @@ typedef struct micro_benchmark_test_iteration_constraint_
   size_t max_sample_iterations;
 } mbconstraints_iteration_;
 
+void mbconstraints_skip_iterations_ (mbconstraints_iteration_ *, size_t);
+size_t mbconstraints_iterations_to_skip_ (const mbconstraints_iteration_ *);
+
+void mbconstraints_limit_iterations_ (mbconstraints_iteration_ *, size_t,
+                                      size_t);
+bool mbconstraints_has_iterations_ (const mbconstraints_iteration_ *);
+size_t mbconstraints_min_iterations_ (const mbconstraints_iteration_ *);
+size_t mbconstraints_max_iterations_ (const mbconstraints_iteration_ *);
+
+void mbconstraints_limit_samples_ (mbconstraints_iteration_ *, size_t,
+                                   size_t);
+bool mbconstraints_has_sample_iterations_ (const mbconstraints_iteration_ *);
+size_t
+mbconstraints_min_sample_iterations_ (const mbconstraints_iteration_ *);
+size_t
+mbconstraints_max_sample_iterations_ (const mbconstraints_iteration_ *);
+
 MICRO_BENCHMARK_END_DECLS
 #endif

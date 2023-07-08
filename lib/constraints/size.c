@@ -22,7 +22,7 @@
 #include "config.h"
 #endif
 
-#include "internal/constraints/size-fun.h"
+#include "internal/constraints/size.h"
 #include "internal/utility/log.h"
 #include "internal/utility/intl.h"
 #include "internal/utility/xalloc.h"
@@ -42,43 +42,81 @@ copy_dimension (mbconstraints_size_dimension_ *lvalue, size_t num_sizes,
 {
   assert (lvalue);
   assert (sizes);
-  lvalue->sizes = xmalloc_n (sizeof (size_t), num_sizes);
+  assert (num_sizes > 0);
+  size_t *ptr = xmalloc_n (sizeof (size_t), num_sizes);
+  memcpy (ptr, sizes, sizeof (size_t) * num_sizes);
+  lvalue->sizes = ptr;
   lvalue->num_sizes = num_sizes;
-  memcpy (lvalue->sizes, sizes, sizeof (size_t) * num_sizes);
+}
+
+static void
+cleanup_dimension (mbconstraints_size_dimension_ *dim)
+{
+  assert (dim);
+  assert (dim->sizes);
+  assert (dim->num_sizes > 0);
+  xfree_n (dim->sizes, sizeof (size_t), dim->num_sizes);
+  dim->sizes = NULL;
+  dim->num_sizes = 0;
 }
 
 void
-mbconstraints_add_dimension_ (mbconstraints_ *tc, size_t num_sizes,
+mbconstraints_size_cleanup_ (mbconstraints_size_ *tc)
+{
+  assert (tc);
+  if (tc->has_size)
+    {
+      assert (tc->num_dimensions > 0);
+      assert (tc->dimensions);
+      for (size_t i = 0; i < tc->num_dimensions; ++i)
+        cleanup_dimension (&tc->dimensions[i]);
+
+      xfree_n (tc->dimensions, sizeof (mbconstraints_size_dimension_),
+               tc->num_dimensions);
+    }
+
+  tc->has_size = false;
+  tc->dimensions = NULL;
+  tc->num_dimensions = 0;
+}
+
+void
+mbconstraints_add_dimension_ (mbconstraints_size_ *tc, size_t num_sizes,
                               const size_t *sizes)
 {
   assert (tc);
-  const size_t dim = tc->size.num_dimensions++;
-  if (tc->size.has_size)
-    tc->size.dimensions = xrealloc_n (tc->size.dimensions, size_dim,
-                                      tc->size.num_dimensions);
+  assert (sizes);
+  assert (num_sizes > 0);
+  const size_t dim = tc->num_dimensions++;
+  if (tc->has_size)
+    {
+      assert (tc->dimensions);
+      tc->dimensions =
+        xrealloc_n (tc->dimensions, size_dim, tc->num_dimensions);
+    }
   else
     {
-      tc->size.has_size = true;
-      tc->size.dimensions = xmalloc_n (size_dim, tc->size.num_dimensions);
+      tc->dimensions = xmalloc_n (size_dim, tc->num_dimensions);
+      tc->has_size = true;
     }
-  copy_dimension (&tc->size.dimensions[dim], num_sizes, sizes);
+  copy_dimension (&tc->dimensions[dim], num_sizes, sizes);
 }
 
 size_t
-mbconstraints_dimensions_ (const mbconstraints_ *tc)
+mbconstraints_dimensions_ (const mbconstraints_size_ *tc)
 {
   assert (tc);
-  return tc->size.num_dimensions;
+  return tc->num_dimensions;
 }
 
 void
-mbconstraints_get_dimension_ (const mbconstraints_ *tc, size_t dimension,
+mbconstraints_get_dimension_ (const mbconstraints_size_ *tc, size_t dimension,
                               size_t *n_sizes, const size_t **sizes)
 {
   assert (tc);
   assert (n_sizes);
   assert (sizes);
-  assert (dimension < tc->size.num_dimensions);
-  *n_sizes = tc->size.dimensions[dimension].num_sizes;
-  *sizes = tc->size.dimensions[dimension].sizes;
+  assert (dimension < tc->num_dimensions);
+  *n_sizes = tc->dimensions[dimension].num_sizes;
+  *sizes = tc->dimensions[dimension].sizes;
 }

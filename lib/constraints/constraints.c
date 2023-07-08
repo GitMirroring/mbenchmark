@@ -47,17 +47,34 @@ mbconstraints_cleanup_ (mbconstraints_ *ptr)
 {
   MB_TRACE ("Cleanup %p\n", ptr);
   assert (ptr);
-  if (ptr->size.has_size)
-    {
-      for (size_t i = 0; i < ptr->size.num_dimensions; ++i)
-        xfree_n (ptr->size.dimensions[i].sizes, sizeof (size_t),
-                 ptr->size.dimensions[i].num_sizes);
+  mbconstraints_size_cleanup_ (mbconstraints_get_size_ (ptr));
+  mbconstraints_meter_cleanup_ (mbconstraints_get_meter_ (ptr));
+}
 
-      xfree_n (ptr->size.dimensions, sizeof (mbconstraints_size_dimension_),
-               ptr->size.num_dimensions);
-    }
+mbconstraints_iteration_ *
+mbconstraints_get_iteration_ (mbconstraints_ *ptr)
+{
+  assert (ptr);
+  return &ptr->iteration;
+}
 
-  if (ptr->meter.has_custom_meters)
-    xfree_n (ptr->meter.custom_meters, sizeof (micro_benchmark_custom_meter),
-             ptr->meter.num_custom_meters);
+mbconstraints_meter_ *
+mbconstraints_get_meter_ (mbconstraints_ *ptr)
+{
+  assert (ptr);
+  return &ptr->meter;
+}
+
+mbconstraints_size_ *
+mbconstraints_get_size_ (mbconstraints_ *ptr)
+{
+  assert (ptr);
+  return &ptr->size;
+}
+
+mbconstraints_time_ *
+mbconstraints_get_time_ (mbconstraints_ *ptr)
+{
+  assert (ptr);
+  return &ptr->time;
 }

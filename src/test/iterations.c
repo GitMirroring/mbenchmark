@@ -40,15 +40,17 @@ micro_benchmark_test_case_skip_iterations (micro_benchmark_test_case tc,
 {
   assert (tc);
   mbconstraints_ *c = micro_benchmark_test_case_constraints_ (tc);
-  mbconstraints_skip_iterations_ (c, iterations_to_skip);
+  mbconstraints_iteration_ *ci = mbconstraints_get_iteration_ (c);
+  mbconstraints_skip_iterations_ (ci, iterations_to_skip);
 }
 
 size_t
 micro_benchmark_test_case_iterations_to_skip (micro_benchmark_test_case tc)
 {
   assert (tc);
-  const mbconstraints_ *c = micro_benchmark_test_case_constraints_ (tc);
-  return mbconstraints_iterations_to_skip_ (c);
+  mbconstraints_ *c = micro_benchmark_test_case_constraints_ (tc);
+  mbconstraints_iteration_ *ci = mbconstraints_get_iteration_ (c);
+  return mbconstraints_iterations_to_skip_ (ci);
 }
 
 void
@@ -58,23 +60,26 @@ micro_benchmark_test_case_limit_iterations (micro_benchmark_test_case tc,
 {
   assert (tc);
   mbconstraints_ *c = micro_benchmark_test_case_constraints_ (tc);
-  mbconstraints_limit_iterations_ (c, min_iterations, max_iterations);
+  mbconstraints_iteration_ *ci = mbconstraints_get_iteration_ (c);
+  mbconstraints_limit_iterations_ (ci, min_iterations, max_iterations);
 }
 
 size_t
 micro_benchmark_test_case_min_iterations (micro_benchmark_test_case tc)
 {
   assert (tc);
-  const mbconstraints_ *c = micro_benchmark_test_case_constraints_ (tc);
-  return mbconstraints_min_iterations_ (c);
+  mbconstraints_ *c = micro_benchmark_test_case_constraints_ (tc);
+  mbconstraints_iteration_ *ci = mbconstraints_get_iteration_ (c);
+  return mbconstraints_min_iterations_ (ci);
 }
 
 size_t
 micro_benchmark_test_case_max_iterations (micro_benchmark_test_case tc)
 {
   assert (tc);
-  const mbconstraints_ *c = micro_benchmark_test_case_constraints_ (tc);
-  return mbconstraints_max_iterations_ (c);
+  mbconstraints_ *c = micro_benchmark_test_case_constraints_ (tc);
+  mbconstraints_iteration_ *ci = mbconstraints_get_iteration_ (c);
+  return mbconstraints_max_iterations_ (ci);
 }
 
 void
@@ -84,15 +89,17 @@ micro_benchmark_test_case_limit_samples (micro_benchmark_test_case tc,
 {
   assert (tc);
   mbconstraints_ *c = micro_benchmark_test_case_constraints_ (tc);
-  mbconstraints_limit_samples_ (c, min_iterations, max_iterations);
+  mbconstraints_iteration_ *ci = mbconstraints_get_iteration_ (c);
+  mbconstraints_limit_samples_ (ci, min_iterations, max_iterations);
 }
 
 size_t
 micro_benchmark_test_case_min_sample_iterations (micro_benchmark_test_case tc)
 {
   assert (tc);
-  const mbconstraints_ *c = micro_benchmark_test_case_constraints_ (tc);
-  return mbconstraints_min_sample_iterations_ (c);
+  mbconstraints_ *c = micro_benchmark_test_case_constraints_ (tc);
+  mbconstraints_iteration_ *ci = mbconstraints_get_iteration_ (c);
+  return mbconstraints_min_sample_iterations_ (ci);
 }
 
 
@@ -100,6 +107,7 @@ size_t
 micro_benchmark_test_case_max_sample_iterations (micro_benchmark_test_case tc)
 {
   assert (tc);
-  const mbconstraints_ *c = micro_benchmark_test_case_constraints_ (tc);
-  return mbconstraints_max_sample_iterations_ (c);
+  mbconstraints_ *c = micro_benchmark_test_case_constraints_ (tc);
+  mbconstraints_iteration_ *ci = mbconstraints_get_iteration_ (c);
+  return mbconstraints_max_sample_iterations_ (ci);
 }

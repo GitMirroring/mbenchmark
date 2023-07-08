@@ -22,7 +22,7 @@
 #include "config.h"
 #endif
 
-#include "internal/constraints/iteration-fun.h"
+#include "internal/constraints/iteration.h"
 #include "internal/utility/log.h"
 #include "internal/utility/intl.h"
 #include "internal/utility/xalloc.h"
@@ -35,78 +35,79 @@
 #define MICRO_BENCHMARK_MODULE "constraints:" MICRO_BENCHMARK_SUBMODULE
 
 void
-mbconstraints_skip_iterations_ (mbconstraints_ *tc, size_t iterations_to_skip)
+mbconstraints_skip_iterations_ (mbconstraints_iteration_ *tc,
+                                size_t iterations_to_skip)
 {
   assert (tc);
-  tc->iteration.iterations_to_skip = iterations_to_skip;
+  tc->iterations_to_skip = iterations_to_skip;
 }
 
 size_t
-mbconstraints_iterations_to_skip_ (const mbconstraints_ *tc)
+mbconstraints_iterations_to_skip_ (const mbconstraints_iteration_ *tc)
 {
   assert (tc);
-  return tc->iteration.iterations_to_skip;
+  return tc->iterations_to_skip;
 }
 
 void
-mbconstraints_limit_iterations_ (mbconstraints_ *tc, size_t min_iterations,
-                                 size_t max_iterations)
+mbconstraints_limit_iterations_ (mbconstraints_iteration_ *tc,
+                                 size_t min_iterations, size_t max_iterations)
 {
   assert (tc);
-  tc->iteration.has_iterations = true;
-  tc->iteration.min_iterations = min_iterations;
-  tc->iteration.max_iterations = max_iterations;
+  tc->has_iterations = true;
+  tc->min_iterations = min_iterations;
+  tc->max_iterations = max_iterations;
 }
 
 bool
-mbconstraints_has_iterations_ (const mbconstraints_ *tc)
+mbconstraints_has_iterations_ (const mbconstraints_iteration_ *tc)
 {
   assert (tc);
-  return tc->iteration.has_iterations;
+  return tc->has_iterations;
 }
 
 size_t
-mbconstraints_min_iterations_ (const mbconstraints_ *tc)
+mbconstraints_min_iterations_ (const mbconstraints_iteration_ *tc)
 {
   assert (tc);
-  return tc->iteration.min_iterations;
+  return tc->min_iterations;
 }
 
 size_t
-mbconstraints_max_iterations_ (const mbconstraints_ *tc)
+mbconstraints_max_iterations_ (const mbconstraints_iteration_ *tc)
 {
   assert (tc);
-  return tc->iteration.max_iterations;
+  return tc->max_iterations;
 }
 
 void
-mbconstraints_limit_samples_ (mbconstraints_ *tc, size_t min_iterations,
-                              size_t max_iterations)
+mbconstraints_limit_samples_ (mbconstraints_iteration_ *tc,
+                              size_t min_iterations, size_t max_iterations)
 {
   assert (tc);
-  tc->iteration.has_sample_iterations = true;
-  tc->iteration.min_sample_iterations = min_iterations;
-  tc->iteration.max_sample_iterations = max_iterations;
+  tc->has_sample_iterations = true;
+  tc->min_sample_iterations = min_iterations;
+  tc->max_sample_iterations = max_iterations;
 }
 
 bool
-mbconstraints_has_sample_iterations_ (const mbconstraints_ *tc)
+mbconstraints_has_sample_iterations_ (const mbconstraints_iteration_ *tc)
 {
   assert (tc);
-  return tc->iteration.has_sample_iterations;
+  return tc->has_sample_iterations;
 }
 
 size_t
-mbconstraints_min_sample_iterations_ (const mbconstraints_ *tc)
+mbconstraints_min_sample_iterations_ (const mbconstraints_iteration_ *tc)
 {
   assert (tc);
-  return tc->iteration.min_sample_iterations;
+  return tc->min_sample_iterations;
 }
 
 
 size_t
-mbconstraints_max_sample_iterations_ (const mbconstraints_ *tc)
+mbconstraints_max_sample_iterations_ (const mbconstraints_iteration_ *tc)
 {
   assert (tc);
-  return tc->iteration.max_sample_iterations;
+  return tc->max_sample_iterations;
 }

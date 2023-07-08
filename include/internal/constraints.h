@@ -23,18 +23,18 @@
 
 #include "mbenchmark/common.h"
 #include "internal/constraints/definition.h"
-#include "internal/constraints/iteration-fun.h"
-#include "internal/constraints/meter-fun.h"
-#include "internal/constraints/size-fun.h"
-#include "internal/constraints/time-fun.h"
 
 /* *INDENT-OFF* */
 MICRO_BENCHMARK_BEGIN_DECLS
 /* *INDENT-ON* */
 
 void mbconstraints_init_ (mbconstraints_ *);
-
 void mbconstraints_cleanup_ (mbconstraints_ *);
+
+mbconstraints_iteration_ *mbconstraints_get_iteration_ (mbconstraints_ *);
+mbconstraints_meter_ *mbconstraints_get_meter_ (mbconstraints_ *);
+mbconstraints_size_ *mbconstraints_get_size_ (mbconstraints_ *);
+mbconstraints_time_ *mbconstraints_get_time_ (mbconstraints_ *);
 
 MICRO_BENCHMARK_END_DECLS
 #endif

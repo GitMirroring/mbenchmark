@@ -43,11 +43,12 @@
 /* TODO: Use test_case interface instead of constraints.  */
 
 static size_t
-calculate_runs (const mbconstraints_ *tc)
+calculate_runs (mbconstraints_ *tc)
 {
   MB_TRACE ("Calculating runs with %p.\n", tc);
   assert (tc);
-  const size_t ndim = mbconstraints_dimensions_ (tc);
+  const mbconstraints_size_ *sc = mbconstraints_get_size_ (tc);
+  const size_t ndim = mbconstraints_dimensions_ (sc);
   if (ndim == 0)
     return 1;
 
@@ -56,7 +57,7 @@ calculate_runs (const mbconstraints_ *tc)
     {
       size_t nsizes;
       const size_t *sizes;
-      mbconstraints_get_dimension_ (tc, i, &nsizes, &sizes);
+      mbconstraints_get_dimension_ (sc, i, &nsizes, &sizes);
       assert (sizes);
       assert (nsizes > 0);
       assert (nsizes < SIZE_MAX);
@@ -66,14 +67,14 @@ calculate_runs (const mbconstraints_ *tc)
 }
 
 static size_t *
-allocate_combination (const mbconstraints_ *tc, size_t pos,
-                      size_t num_dimensions)
+allocate_combination (mbconstraints_ *tc, size_t pos, size_t num_dimensions)
 {
   MB_TRACE ("Allocating combination %p of %zu/%zu.\n", tc, pos,
             num_dimensions);
   assert (tc);
+  const mbconstraints_size_ *sc = mbconstraints_get_size_ (tc);
   assert (pos < calculate_runs (tc));
-  assert (mbconstraints_dimensions_ (tc) == num_dimensions);
+  assert (mbconstraints_dimensions_ (sc) == num_dimensions);
 
   size_t *values = xmalloc_n (sizeof (size_t), num_dimensions);
   for (size_t i = 0; i < num_dimensions; ++i)
@@ -86,7 +87,7 @@ allocate_combination (const mbconstraints_ *tc, size_t pos,
         {
           size_t nsizes;
           const size_t *sizes;
-          mbconstraints_get_dimension_ (tc, i, &nsizes, &sizes);
+          mbconstraints_get_dimension_ (sc, i, &nsizes, &sizes);
           assert (nsizes < SIZE_MAX);
           if (values[i] == nsizes)
             {
@@ -101,11 +102,12 @@ allocate_combination (const mbconstraints_ *tc, size_t pos,
 }
 
 static size_t *
-allocate_sizes (const mbconstraints_ *tc, size_t pos)
+allocate_sizes (mbconstraints_ *tc, size_t pos)
 {
   MB_TRACE ("Allocating sizes %p for position %zu.\n", tc, pos);
   assert (tc);
-  const size_t num_dimensions = mbconstraints_dimensions_ (tc);
+  const mbconstraints_size_ *sc = mbconstraints_get_size_ (tc);
+  const size_t num_dimensions = mbconstraints_dimensions_ (sc);
   assert (num_dimensions > 0);
   assert (pos < calculate_runs (tc));
 
@@ -114,7 +116,7 @@ allocate_sizes (const mbconstraints_ *tc, size_t pos)
     {
       size_t nsizes;
       const size_t *sizes;
-      mbconstraints_get_dimension_ (tc, i, &nsizes, &sizes);
+      mbconstraints_get_dimension_ (sc, i, &nsizes, &sizes);
       assert (nsizes > 0);
       assert (ret[i] < nsizes);
       MB_DEBUG ("Position %zu -> %zu.\n", i, ret[i]);
@@ -124,7 +126,7 @@ allocate_sizes (const mbconstraints_ *tc, size_t pos)
 }
 
 static void
-calculate_sizes (const mbconstraints_ *tc, size_t pos, size_t *dimensions,
+calculate_sizes (mbconstraints_ *tc, size_t pos, size_t *dimensions,
                  size_t **sizes)
 {
   MB_TRACE ("Calculating %p sizes %p/%p with %p.\n", tc, sizes, dimensions,
@@ -132,9 +134,10 @@ calculate_sizes (const mbconstraints_ *tc, size_t pos, size_t *dimensions,
   assert (sizes);
   assert (tc);
   assert (dimensions);
+  const mbconstraints_size_ *sc = mbconstraints_get_size_ (tc);
   assert (pos < calculate_runs (tc));
 
-  const size_t ndim = mbconstraints_dimensions_ (tc);
+  const size_t ndim = mbconstraints_dimensions_ (sc);
   if (ndim > 0)
     {
       MB_DEBUG ("Calculating sizes for position %zu.\n", pos);
@@ -162,10 +165,10 @@ create_states (micro_benchmark_test_case test,
   assert (states);
   assert (num_states);
 
-  const mbconstraints_ *constraints =
-    micro_benchmark_test_case_constraints_ (test);
+  mbconstraints_ *constraints = micro_benchmark_test_case_constraints_ (test);
+  mbconstraints_size_ *sc = mbconstraints_get_size_ (constraints);
 
-  const size_t ndim = mbconstraints_dimensions_ (constraints);
+  const size_t ndim = mbconstraints_dimensions_ (sc);
   size_t num_runs = 1;
   if (ndim > 0)
     num_runs = calculate_runs (constraints);

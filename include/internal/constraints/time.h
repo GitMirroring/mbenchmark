@@ -51,5 +51,51 @@ typedef struct micro_benchmark_test_time_constraint_
   mbconstraints_timer_ sample_timer;
 } mbconstraints_time_;
 
+
+bool mbconstraints_has_max_time_ (const mbconstraints_time_ *);
+
+micro_benchmark_clock_time
+mbconstraints_get_max_time_ (const mbconstraints_time_ *);
+
+void mbconstraints_set_max_time_ (mbconstraints_time_ *,
+                                  micro_benchmark_clock_time);
+
+bool mbconstraints_has_sample_time_ (const mbconstraints_time_ *);
+
+micro_benchmark_clock_time
+mbconstraints_get_sample_time_ (const mbconstraints_time_ *);
+
+void mbconstraints_set_sample_time_ (mbconstraints_time_ *,
+                                     micro_benchmark_clock_time);
+
+bool mbconstraints_has_timer_ (const mbconstraints_time_ *);
+
+micro_benchmark_clock_type
+mbconstraints_get_timer_type_ (const mbconstraints_time_ *);
+
+micro_benchmark_timer_provider
+mbconstraints_get_timer_provider_ (const mbconstraints_time_ *);
+
+micro_benchmark_timer
+mbconstraints_get_timer_tmpl_ (const mbconstraints_time_ *);
+
+micro_benchmark_chronometer_provider
+mbconstraints_get_timer_meter_ (const mbconstraints_time_ *);
+
+micro_benchmark_meter
+mbconstraints_get_timer_meter_tmpl_ (const mbconstraints_time_ *);
+
+void mbconstraints_set_timer_ (mbconstraints_time_ *,
+                               micro_benchmark_clock_type,
+                               micro_benchmark_timer_provider);
+
+void mbconstraints_set_custom_timer_ (mbconstraints_time_ *,
+                                      micro_benchmark_clock_type,
+                                      micro_benchmark_timer, void *);
+
+void mbconstraints_set_timer_from_meter_ (mbconstraints_time_ *,
+                                          micro_benchmark_clock_type,
+                                          micro_benchmark_chronometer_provider);
+
 MICRO_BENCHMARK_END_DECLS
 #endif

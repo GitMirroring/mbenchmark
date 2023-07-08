@@ -39,7 +39,7 @@ micro_benchmark_test_case_get_max_time (micro_benchmark_test_case tc)
 {
   assert (tc);
   const mbconstraints_ *c = micro_benchmark_test_case_constraints_ (tc);
-  return mbconstraints_get_max_time_ (c);
+  return mbconstraints_get_max_time_ (&c->time);
 }
 
 void
@@ -48,5 +48,5 @@ micro_benchmark_test_case_set_max_time (micro_benchmark_test_case tc,
 {
   assert (tc);
   mbconstraints_ *c = micro_benchmark_test_case_constraints_ (tc);
-  mbconstraints_set_max_time_ (c, d);
+  mbconstraints_set_max_time_ (&c->time, d);
 }
