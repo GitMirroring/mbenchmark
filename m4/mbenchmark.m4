@@ -123,7 +123,7 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_COMPILER_FLAGS],
 
  ])
 AC_DEFUN([MICRO_BENCHMARK_CHECK_COMMON_FUNCTIONS],
- [AC_CHECK_FUNCS([open_memstream tmpfile vasprintf], [], [])
+ [AC_CHECK_FUNCS([open_memstream strdup tmpfile vasprintf], [], [])
   AC_CHECK_FUNCS([getopt_long], [], [AC_MSG_ERROR([getopt_long needed])])
  ])
 

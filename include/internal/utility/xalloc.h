@@ -91,8 +91,14 @@ MICRO_BENCHMARK_INLINE char *
 xstrdup (const char *str)
 {
   assert (str);
+#ifdef HAVE_STRDUP
   char *ret = strdup (str);
   MB_HANDLE_ERROR (!ret, "Error duplicating string");
+#else
+  size_t size = strlen (str) + 1;
+  char *ret = xmalloc (size);
+  memcpy (ret, str, size);
+#endif
   return ret;
 }
 
