@@ -162,7 +162,7 @@ test_runtime ()
   test::ready (false);
 }
 
-void
+static void
 test_main (int argc, char *argv[])
 {
   test::ready (false);
@@ -174,7 +174,7 @@ test_main (int argc, char *argv[])
   test::ready (false);
 }
 
-void
+static void
 test_class ()
 {
   test::ready (false);
