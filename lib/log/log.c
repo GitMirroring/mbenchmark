@@ -87,8 +87,11 @@ micro_benchmark_set_module_log_level (const char *module,
       }
 
   assert (data.n_modules != SIZE_MAX);
-  data.modules =
-    xrealloc_n (data.modules, sizeof (module_info), data.n_modules + 1);
+  if (data.n_modules == 0)
+    data.modules = xmalloc_n (sizeof (module_info), data.n_modules + 1);
+  else
+    data.modules =  xrealloc_n (data.modules, sizeof (module_info),
+                                data.n_modules + 1);
   data.modules[data.n_modules].name = module;
   data.modules[data.n_modules].level = level;
   data.n_modules++;

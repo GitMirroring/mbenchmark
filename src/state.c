@@ -209,8 +209,8 @@ micro_benchmark_state_set_name (micro_benchmark_test_state state,
 
   if (name)
     {
-      state->name = strdup (name);
-      state->name_size = strlen (state->name) + 1;
+      state->name = xstrdup (name);
+      state->name_size = strlen (name) + 1;
     }
   else
     {

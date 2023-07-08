@@ -47,8 +47,8 @@ micro_benchmark_suite_create (const char *name)
   micro_benchmark_suite ret =
     xmalloc (sizeof (struct micro_benchmark_suite_));
   MB_TRACE ("Allocated %p\n", ret);
+  ret->name = xstrdup (name);
   ret->name_size = strlen (name) + 1;
-  ret->name = strdup (name);
   MB_TRACE ("Allocated name %p\n", ret->name);
   ret->has_self_test = false;
   MICRO_BENCHMARK_DYN_ARRAY_INIT (ret->tests,

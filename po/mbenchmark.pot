@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mbenchmark 0.0\n"
 "Report-Msgid-Bugs-To: bug-mbenchmark@nongnu.org\n"
-"POT-Creation-Date: 2023-07-08 11:11+0200\n"
+"POT-Creation-Date: 2023-07-08 20:22+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,10 +21,13 @@ msgstr ""
 msgid "Size overflow"
 msgstr ""
 
-msgid "Error allocating memory\n"
+msgid "Error allocating memory"
 msgstr ""
 
-msgid "Error reallocating memory\n"
+msgid "Error reallocating memory"
+msgstr ""
+
+msgid "Error duplicating string"
 msgstr ""
 
 msgid "Provided meter is not a chronometer.\n"
@@ -446,6 +449,9 @@ msgstr ""
 msgid "total"
 msgstr ""
 
+msgid "??"
+msgstr ""
+
 msgid "meter"
 msgstr ""
 
@@ -535,9 +541,6 @@ msgid "Registering test %s onto suite %s\n"
 msgstr ""
 
 msgid "Self-Test"
-msgstr ""
-
-msgid "Unable to allocate memory"
 msgstr ""
 
 msgid "Error formating name"

@@ -85,7 +85,7 @@ write_numeric_value (FILE *out, const char *fmt, ...)
     }
   else
     {
-      char *curr = strdup (old);
+      char *curr = xstrdup (old);
       MB_HANDLE_ERROR (!curr, "Out of memory");
 
       setlocale (LC_NUMERIC, "C");
@@ -108,7 +108,7 @@ write_execution_report (micro_benchmark_exec_report report, FILE *out,
   write_numeric_value (out, "    (%s (%s %zu)\n", _("execution"),
                        _("number"), num);
 
-  char *full_name = strdup (micro_benchmark_exec_report_get_name (report));
+  char *full_name = xstrdup (micro_benchmark_exec_report_get_name (report));
   size_t full_name_size = strlen (full_name) + 1;
   escape_quote (&full_name, &full_name_size);
   fprintf (out, "      (%s \"%s\")", _("name"), full_name);
@@ -247,21 +247,24 @@ write_execution_report (micro_benchmark_exec_report report, FILE *out,
         {
           micro_benchmark_report_extra_data extra =
             micro_benchmark_exec_report_get_extra_data (report, i);
-          char *name = extra.name ? strdup (extra.name) : "??";
+          const char *mname = extra.name ? extra.name : _("??");
+          assert (mname);
+          char *name = xstrdup (mname);
           size_t size = strlen (name) + 1;
           escape_quote (&name, &size);
           fprintf (out, "\n        (%s \"%s\"", _("meter"), name);
           xfree (name, size);
+
           char *key;
           size_t key_size;
           char *value;
           size_t value_size;
           if (extra.size > 0)
             {
-              key = strdup (extra.keys[0]);
+              key = xstrdup (extra.keys[0]);
               key_size = strlen (key) + 1;
               escape_quote (&key, &key_size);
-              value = strdup (extra.values[0]);
+              value = xstrdup (extra.values[0]);
               value_size = strlen (value) + 1;
               escape_quote (&value, &value_size);
               fprintf (out, "\n          ((\"%s\" . \"%s\")", key, value);
@@ -270,10 +273,10 @@ write_execution_report (micro_benchmark_exec_report report, FILE *out,
             }
           for (size_t j = 1; j < extra.size; ++j)
             {
-              key = strdup (extra.keys[0]);
+              key = xstrdup (extra.keys[0]);
               key_size = strlen (key) + 1;
               escape_quote (&key, &key_size);
-              value = strdup (extra.values[0]);
+              value = xstrdup (extra.values[0]);
               value_size = strlen (value) + 1;
               escape_quote (&value, &value_size);
               fprintf (out, "\n           (\"%s\" . \"%s\")", key, value);
@@ -292,7 +295,7 @@ write_test_report (micro_benchmark_test_report test, FILE *out,
                    const micro_benchmark_output_values *values)
 {
   MB_TRACE ("Writing test report %p.\n", test);
-  char *test_name = strdup (micro_benchmark_test_report_get_name (test));
+  char *test_name = xstrdup (micro_benchmark_test_report_get_name (test));
   size_t size = strlen (test_name) + 1;
   escape_quote (&test_name, &size);
   fprintf (out, "  (%s (%s \"%s\")\n", _("test"), _("name"), test_name);
@@ -321,7 +324,8 @@ micro_benchmark_report_write_lisp_ (micro_benchmark_report report,
   assert (out);
   assert (values);
   const size_t start = values->self_test ? 0 : 1;
-  char *suite_name = strdup (micro_benchmark_report_get_name (report));
+  const char *orig_name = micro_benchmark_report_get_name (report);
+  char *suite_name = xstrdup (orig_name);
   size_t size = strlen (suite_name) + 1;
   escape_quote (&suite_name, &size);
   fprintf (out, "(%s (%s \"%s\")\n", _("suite"), _("name"), suite_name);

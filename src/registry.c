@@ -91,11 +91,13 @@ struct entry
 static void
 init_entry (struct entry *e, const char *name)
 {
+  assert (name);
+  assert (e);
   e->test = NULL;
   e->enabled = false;
-  e->name_size = strlen (name) + 1;
-  e->name = strdup (name);
-  MB_HANDLE_ERROR (!e->name, "Unable to allocate memory");
+  char *new_name = xstrdup (name);
+  e->name = new_name;
+  e->name_size = strlen (new_name) + 1;
   MICRO_BENCHMARK_DYN_ARRAY_INIT (e->constraints,
                                   micro_benchmark_static_constraint, 1);
 }
@@ -103,6 +105,7 @@ init_entry (struct entry *e, const char *name)
 static void
 cleanup_entry (struct entry *entry)
 {
+  assert (entry);
   xfree (entry->name, entry->name_size);
   MICRO_BENCHMARK_DYN_ARRAY_RELEASE_RAW (entry->constraints,
                                          micro_benchmark_static_constraint);

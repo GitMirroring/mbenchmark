@@ -133,7 +133,7 @@ micro_benchmark_exec_report_set_name_ (micro_benchmark_exec_report_ *report,
   assert (report);
   assert (name);
   xfree (report->name, report->name_size);
-  report->name = strdup (name);
+  report->name = xstrdup (name);
   report->name_size = strlen (name) + 1;
 }
 
@@ -182,6 +182,7 @@ micro_benchmark_exec_report_set_time_samples_ (report *r, size_t num_samples,
 {
   MB_TRACE ("Setting time samples on report %p\n", r);
   assert (r);
+  assert (s);
   static const size_t size = sizeof (struct micro_benchmark_time_sample_);
   if (r->time_samples)
     xfree_n (r->time_samples, size, r->num_time_samples);

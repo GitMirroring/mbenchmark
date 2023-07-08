@@ -24,46 +24,99 @@
 #include <stddef.h>
 
 #include "mbenchmark/common.h"
+#include "internal/utility/error.h"
 
 /* *INDENT-OFF* */
 MICRO_BENCHMARK_BEGIN_DECLS
 /* *INDENT-ON* */
 
-#if defined(__GNUC__) && defined(__SANITIZE_ADDRESS__)
+#include <assert.h>
 #include <stdlib.h>
-/*
-  This produces better traces instead of always pointing to the
-  allocation functions as only responsible for the allocation.
-*/
-#define xmalloc(x) malloc(x)
-#define xmalloc_n(x, n) malloc(x * n)
-#define xcalloc(x) calloc(1, x)
-#define xcalloc_n(x, n) calloc(n, x)
-#define xrealloc_n(p, x, n) realloc(p, x * n)
-#define xfree(p, x) free(p)
-#define xfree_n(p, x, n) free(p)
-#else
+#include <limits.h>
+#include <stdint.h>
+#include <string.h>
+
 /** Memory allocation with error checking.  */
-void *xmalloc (size_t size);
+MICRO_BENCHMARK_INLINE void *
+xmalloc (size_t size)
+{
+  assert (size > 0);
+  void *ret = malloc (size);
+  MB_HANDLE_ERROR (!ret, "Error allocating memory");
+  return ret;
+}
 
 /** Array allocation with error checking.  */
-void *xmalloc_n (size_t size, size_t n);
-
-/** Zeroed object allocation with error checking.  */
-void *xcalloc (size_t size);
+MICRO_BENCHMARK_INLINE void *
+xmalloc_n (size_t size, size_t n)
+{
+  assert (size > 0);
+  assert (SIZE_MAX / size > n);
+  return xmalloc (size * n);
+}
 
 /** Zeroed array allocation with error checking.  */
-void *xcalloc_n (size_t size, size_t n);
+MICRO_BENCHMARK_INLINE void *
+xcalloc_n (size_t size, size_t n)
+{
+  assert (size > 0);
+  void *ret = calloc (n, size);
+  MB_HANDLE_ERROR (!ret, "Error allocating memory");
+  return ret;
+}
+
+/** Zeroed object allocation with error checking.  */
+MICRO_BENCHMARK_INLINE void *
+xcalloc (size_t size)
+{
+  assert (size > 0);
+  return xcalloc_n (size, 1);
+}
 
 /** Array reallocation with error checking.  */
-void *xrealloc_n (void *ptr, size_t size, size_t n);
+MICRO_BENCHMARK_INLINE void *
+xrealloc_n (void *ptr, size_t size, size_t n)
+{
+  assert (ptr);
+  assert (size > 0);
+  assert (n > 0);
+  assert (SIZE_MAX / size > n);
+  void *ret = realloc (ptr, size * n);
+  MB_HANDLE_ERROR (!ret, "Error reallocating memory");
+  return ret;
+}
+
+/** Duplicate string.  */
+MICRO_BENCHMARK_INLINE char *
+xstrdup (const char *str)
+{
+  assert (str);
+  char *ret = strdup (str);
+  MB_HANDLE_ERROR (!ret, "Error duplicating string");
+  return ret;
+}
 
 /** Relase allocated memory.  */
-void xfree (void *ptr, size_t size);
+MICRO_BENCHMARK_INLINE void
+xfree (void *ptr, size_t size)
+{
+  assert (ptr);
+  assert (size > 0);
+  (void) size;
+  free (ptr);
+}
 
 /** Relase allocated array.  */
-void xfree_n (void *ptr, size_t size, size_t n);
-#endif
+MICRO_BENCHMARK_INLINE void
+xfree_n (void *ptr, size_t size, size_t n)
+{
+  assert (ptr);
+  assert (size > 0);
+  assert (n > 0);
+  (void) size;
+  (void) n;
+  free (ptr);
+}
 
 MICRO_BENCHMARK_END_DECLS
 #endif
