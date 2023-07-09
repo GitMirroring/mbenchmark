@@ -25,7 +25,14 @@ set -e
 
 print_version
 
-if split --version && diff --version && mktemp --version; then
+test_versions () {
+    set -e
+    split --version
+    diff --version
+    mktemp --version
+}
+
+if test_versions | ${SED} -e 's/^/# /'; then
     :
 else
     echo "1..0 # SKIP needed for this test not found"

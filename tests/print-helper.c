@@ -153,5 +153,7 @@ main (int argc, char **argv)
                                            &all_values);
       break;
     }
+
+  micro_benchmark_suite_release (suite);
   return EXIT_SUCCESS;
 }
