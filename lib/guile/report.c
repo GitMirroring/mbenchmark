@@ -22,6 +22,8 @@
 #include "config.h"
 #endif
 
+#include "internal/guile/report.h"
+
 #include "mbenchmark/all.h"
 #include "internal/guile/suite.h"
 

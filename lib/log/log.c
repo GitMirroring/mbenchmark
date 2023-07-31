@@ -114,7 +114,7 @@ ignore_level (micro_benchmark_log_level level, const char *module)
   return level > global_log_level;
 }
 
-const char *
+static const char *
 log_level_str (micro_benchmark_log_level level)
 {
   switch (level)

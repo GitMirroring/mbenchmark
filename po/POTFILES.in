@@ -36,8 +36,12 @@ include/internal/constraints/iteration.h
 include/internal/constraints/meter.h
 include/internal/constraints/size.h
 include/internal/constraints/time.h
+include/internal/guile/log.h
+include/internal/guile/main.h
+include/internal/guile/report.h
 include/internal/guile/state.h
 include/internal/guile/suite.h
+include/internal/guile/test.h
 include/internal/local-inline.h
 include/internal/output/common.h
 include/internal/output/console.h

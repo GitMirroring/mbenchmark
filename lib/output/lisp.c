@@ -290,7 +290,7 @@ write_execution_report (micro_benchmark_exec_report report, FILE *out,
   fprintf (out, ")\n");
 }
 
-void
+static void
 write_test_report (micro_benchmark_test_report test, FILE *out,
                    const micro_benchmark_output_values *values)
 {

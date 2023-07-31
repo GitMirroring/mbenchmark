@@ -24,6 +24,7 @@
 
 #include "mbenchmark/stats.h"
 #include "internal/stats.h"
+#include "internal/stats/common.h"
 #include "internal/utility/error.h"
 #include "internal/utility/intl.h"
 #include "internal/utility/log.h"

@@ -183,7 +183,7 @@ test_signal (micro_benchmark_clock_type type)
   assert (signal_hnd == SIG_DFL);
 }
 
-void
+static void
 test_clock (micro_benchmark_clock_type type)
 {
   static const struct itimerval zero;

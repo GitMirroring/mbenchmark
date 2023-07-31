@@ -22,6 +22,7 @@
 #include "config.h"
 #endif
 
+#include "mbenchmark/utility/functions.h"
 #include "internal/utility/error.h"
 #include "internal/utility/intl.h"
 

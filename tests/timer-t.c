@@ -151,7 +151,7 @@ mbclock_to_clockid (micro_benchmark_clock_type type)
     }
 }
 
-void
+static void
 test_clock (micro_benchmark_clock_type type)
 {
   static const struct itimerspec zero;

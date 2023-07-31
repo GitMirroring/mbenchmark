@@ -45,7 +45,7 @@ static micro_benchmark_output_values all_values = {
 
 static int sleep_time;
 
-void
+static void
 test (void *not_used)
 {
   (void) not_used;

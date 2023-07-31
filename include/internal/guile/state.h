@@ -31,5 +31,7 @@ MICRO_BENCHMARK_BEGIN_DECLS
 
 SCM make_state (micro_benchmark_test_state state);
 
+void micro_benchmark_guile_init_state (void);
+
 MICRO_BENCHMARK_END_DECLS
 #endif

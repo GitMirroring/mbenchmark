@@ -19,8 +19,12 @@
 # <http://www.gnu.org/licenses/>.
 #
 dist_noinst_HEADERS += \
+	%D%/log.h \
+	%D%/main.h \
+	%D%/report.h \
 	%D%/state.h \
 	%D%/suite.h \
+	%D%/test.h \
 	$(END)
 
 # Local Variables:

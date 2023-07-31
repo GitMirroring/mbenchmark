@@ -170,7 +170,7 @@ select_time_unit (const mpz_t mean, micro_benchmark_stats_unit *unit)
   return to_nanoseconds;
 }
 
-micro_benchmark_stats_value
+static micro_benchmark_stats_value
 to_time_values (mpz_t mean, mpz_t variance)
 {
   micro_benchmark_stats_value ret = { };
@@ -245,7 +245,7 @@ calculate_sample_time (size_t num, micro_benchmark_time_samples samples)
   return ret;
 }
 
-micro_benchmark_stats_value
+static micro_benchmark_stats_value
 to_iteration_values (mpz_t mean, mpz_t variance)
 {
   assert (mean);

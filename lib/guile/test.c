@@ -22,9 +22,9 @@
 #include "config.h"
 #endif
 
+#include "internal/guile/test.h"
+
 #include "mbenchmark/all.h"
-
-
 #include "internal/guile/suite.h"
 #include "internal/guile/state.h"
 #include "internal/utility/xalloc.h"

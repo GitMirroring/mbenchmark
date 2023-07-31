@@ -32,5 +32,7 @@ MICRO_BENCHMARK_BEGIN_DECLS
 /* Internal.  */
 micro_benchmark_suite get_suite (SCM suite);
 
+void micro_benchmark_guile_init_suite (void);
+
 MICRO_BENCHMARK_END_DECLS
 #endif

@@ -120,7 +120,7 @@ malloc (size_t size)
   return get_ptr (size);
 }
 
-void
+static void
 do_release (void *ptr)
 {
   for (size_t i = 0; i < heap_mem.last_taken; ++i)
@@ -204,7 +204,7 @@ tear_down (micro_benchmark_test_state state, void *ptr)
   micro_benchmark_state_set_name (state, "test name2");
 }
 
-void
+static void
 check_mem (void)
 {
   int left = 0;

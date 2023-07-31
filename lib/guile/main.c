@@ -22,6 +22,8 @@
 #include "config.h"
 #endif
 
+#include "internal/guile/main.h"
+
 #include "mbenchmark/all.h"
 #include "internal/utility/xalloc.h"
 
