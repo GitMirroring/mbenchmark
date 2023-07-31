@@ -4,9 +4,11 @@
 # are permitted in any medium without royalty.  This file is offered
 # as-is, without any warranty.
 #
-/*.c.texi
-/*.cxx.texi
-/*.scm.texi
+*.c.texi
+*.cxx.texi
+*.scm.texi
+*.am.texi
+*.ac.texi
 
 /basic
 /basic-c++

@@ -544,6 +544,7 @@ AC_SEARCH_LIBS([micro_benchmark_init], [mbenchmark], [...])
 @end smallexample
 
 
+@c TODO add paragraph pointing @file{doc/examples/ac-@var{LANG}}.
 MicroBenchmark comes with some (experimental) macros too:
 @itemize
 @item
@@ -553,12 +554,6 @@ MicroBenchmark comes with some (experimental) macros too:
 Search MicroBenchmark library on some predefined routes and call
 @code{AC_SUBST} on the following variables:
 @itemize
-@item
-MICRO_BENCHMARK_CPPFLAGS:
-
-Contains the compiler flags needed to find the headers of the local
-installation of MicroBenchmark.
-
 @item
 MICRO_BENCHMARK_CFLAGS:
 
@@ -577,19 +572,21 @@ MICRO_BENCHMARK_LTLIBS:
 Contains a reference to MicroBenchmark libtool file, when available.
 @end itemize
 
+Its usage might look like the following example:
+@example
+@file{configure.ac}:
+@include examples/ac-c/configure.ac.texi
+
+@file{Makefile.am}:
+@include examples/ac-c/Makefile.am.texi
+@end example
+
 @item
 @strong{Experimental}: @code{MICRO_BENCHMARK_CHECK_CXX}
 
-@c TODO
 Search MicroBenchmark C++ library on some predefined routes and call
 @code{AC_SUBST} on the following variables:
 @itemize
-@item
-MICRO_BENCHMARK_CPPFLAGS:
-
-Contains the compiler flags needed to find the headers of the local
-installation of MicroBenchmark.
-
 @item
 MICRO_BENCHMARK_CXXFLAGS:
 
@@ -609,51 +606,30 @@ Contains the reference to MicroBenchmark C++ libtool file, when
 available.
 @end itemize
 
+Its usage might look like the following example:
+@example
+@file{configure.ac}:
+@include examples/ac-c++/configure.ac.texi
+
+@file{Makefile.am}:
+@include examples/ac-c++/Makefile.am.texi
+@end example
+
 @item
 @strong{Experimental}: @code{MICRO_BENCHMARK_CHECK_GUILE}
 
 @c TODO
 Check that the modules availability and the library version.
-@end itemize
 
-This could be a basic example of their usage:
+Its usage might look like the following example:
 @example
 @file{configure.ac}:
----
-@verbatim
-@dots{}
-AS_IF([@dots{}],
- [dnl To substitute CFLAGS/LIBS/LTLIBS
-  MICRO_BENCHMARK_CHECK_C
-  @dots{}
-  dnl To substitute CXXFLAGS/CXXLIBS/CXXLTLIBS
-  MICRO_BENCHMARK_CHECK_CXX
-  @dots{}
-  dnl For Guile, only checks are performed
-  MICRO_BENCHMARK_CHECK_GUILE
- ])
-@dots{}
-@end verbatim
----
+@include examples/ac-guile/configure.ac.texi
 
 @file{Makefile.am}:
----
-@verbatim
-@dots{}
-ctest_CFLAGS += $(MICRO_BENCHMARK_CFLAGS)
-ctest_LIBS += $(MICRO_BENCHMARK_LIBS)
-@dots{}
-# For the C++ library
-cpptest_CXXFLAGS += $(MICRO_BENCHMARK_CXXFLAGS)
-cpptest_LIBS += $(MICRO_BENCHMARK_CXXLIBS)
-@dots{}
-# Or with libtool
-ltctest_LDADD += $(MICRO_BENCHMARK_LTLIBS)
-ltcxxlttest_LDADD += $(MICRO_BENCHMARK_CXXLTLIBS)
-@dots{}
-@end verbatim
----
+@include examples/ac-guile/Makefile.am.texi
 @end example
+@end itemize
 
 @c ................................................................
 @node Other Build Systems

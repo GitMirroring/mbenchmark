@@ -1,0 +1,38 @@
+# examples.am --- Build configuration for MicroBenchmark.
+#
+# Copyright © 2023 Miguel Ángel Arruga Vivas <rosen644835@gmail.com>
+#
+# This file is part of MicroBenchmark.
+#
+# MicroBenchmark is free software; you can redistribute it and/or
+# modify it under the terms of the GNU Lesser General Public License
+# as published by the Free Software Foundation; either version 3 of
+# the License, or (at your option) any later version.
+#
+# MicroBenchmark is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public
+# License along with MicroBenchmark.  If not, see
+# <http://www.gnu.org/licenses/>.
+#
+MB_TEXI_SOURCE_EXAMPLES += \
+	%D%/Makefile.am.texi \
+	%D%/configure.ac.texi \
+	$(END)
+
+EXTRA_DIST += %D%/Makefile.am %D%/configure.ac
+
+PHONY += installcheck-autoconf-c
+MB_INSTALLCHECK_TARGETS += installcheck-autoconf-c
+installcheck-autoconf-c: $(MB_AC_RUN)
+	$(AM_V_at)MAKE='$(MAKE)' \
+	  MAKEOPTS='$(MAKEOPTS)' \
+	  $(SHELL) $(MB_AC_RUN) '$(DESTDIR)' '$(srcdir)/%D%' \
+	    '$(MB_AC_EXAMPLE_C)'
+
+# Local Variables:
+# mode: makefile-automake
+# End:

@@ -18,7 +18,6 @@
 # License along with MicroBenchmark.  If not, see
 # <http://www.gnu.org/licenses/>.
 #
-
 MB_C_DOC_EXAMPLES = \
 	%D%/basic \
 	%D%/constraints \
@@ -40,6 +39,11 @@ MB_EXAMPLES = \
 
 check_PROGRAMS += $(MB_EXAMPLES)
 
+MB_AC_RUN = %D%/run-ac.sh
+MB_AC_EXAMPLE_C = $(srcdir)/%D%/basic.c
+MB_AC_EXAMPLE_CXX = $(srcdir)/%D%/basic.cxx
+MB_AC_EXAMPLE_GUILE = $(srcdir)/%D%/basic.scm
+
 if ENABLE_CXX
 MB_CXX_DOC_EXAMPLES = \
 	%D%/basic-c++ \
@@ -56,6 +60,7 @@ MB_CXX_EXAMPLES = \
 	%D%/function \
 	$(END)
 check_PROGRAMS += $(MB_CXX_EXAMPLES)
+
 endif
 
 MB_DOC_GUILE_EXAMPLES = \
@@ -71,6 +76,7 @@ MB_GUILE_EXAMPLES = \
 	$(END)
 
 EXTRA_DIST += \
+	%D%/run-ac.sh.in \
 	$(MB_TEXI_LICENSE_TMPL) \
 	$(MB_DOC_GUILE_EXAMPLES) \
 	$(MB_GUILE_EXAMPLES) \
@@ -142,6 +148,14 @@ MB_TEXI_SOURCE_EXAMPLES = \
 	$(END)
 BUILT_SOURCES += $(MB_TEXI_SOURCE_EXAMPLES)
 
+include $(top_srcdir)/%D%/ac-c/examples.am
+if ENABLE_CXX
+include $(top_srcdir)/%D%/ac-c++/examples.am
+endif
+if ENABLE_GUILE
+include $(top_srcdir)/%D%/ac-guile/examples.am
+endif
+
 MB_DOC_EXAMPLES_OUTPUT = \
 	$(MB_TEXI_SOURCE_EXAMPLES) \
 	%D%/basic.texi \
@@ -154,10 +168,31 @@ MB_DOC_EXAMPLES_OUTPUT = \
 	$(END)
 EXTRA_DIST += $(MB_DOC_EXAMPLES_OUTPUT)
 
+CLEANFILES += %D%/run-ac.sh
+%D%/run-ac.sh: %D%/run-ac.sh.in Makefile
+	$(AM_V_GEN)$(MKDIR_P) '%D%'; \
+	  rm -f '$@-t'; \
+	  $(SED) -e 's,[@]PACKAGE_BUGREPORT@,$(PACKAGE_BUGREPORT),' \
+	         -e 's,[@]PACKAGE_VERSION@,$(PACKAGE_VERSION),' \
+	         -e 's,[@]GUILE_EFFECTIVE_VERSION@,$(GUILE_EFFECTIVE_VERSION),' \
+	         -e 's,[@]prefix@,$(prefix),' \
+	         -e 's,[@]libdir@,$(libdir),' \
+	         -e 's,[@]cxxlibdir@,$(cxxlibdir),' \
+	         -e 's,[@]guilesrcdir@,$(guilesrcdir),' \
+	         -e 's,[@]guilegodir@,$(guilegodir),' \
+	         -e 's,[@]m4dir@,$(m4dir),' \
+	         -e 's,[@]SED@,$(SED),' \
+	         -e 's,[@]GUILE@,$(GUILE),' \
+	         -e 's,[@]SHELL@,$(SHELL),' \
+	        '$<' > '$@-t'; \
+	  chmod +x '$@-t'; \
+	  mv '$@-t' '$@'
+
 SUFFIXES += .c.texi .cxx.texi .scm.texi
 PHONY += regen-doc-examples
 .c.c.texi:
-	$(AM_V_GEN)rm -f '$@-t'; \
+	$(AM_V_GEN)$(MKDIR_P) `dirname '$@'`; \
+	  rm -f '$@-t'; \
 	  cat '$(srcdir)/$(MB_TEXI_LICENSE_TMPL)' > '$@-t'; \
 	  echo "@example" >> '$@-t'; \
 	  echo "@verbatim" >> '$@-t'; \
@@ -167,7 +202,8 @@ PHONY += regen-doc-examples
 	  mv '$@-t' '$(srcdir)/$@'
 
 .cxx.cxx.texi:
-	$(AM_V_GEN)rm -f '$@-t'; \
+	$(AM_V_GEN)$(MKDIR_P) `dirname '$@'`; \
+	  rm -f '$@-t'; \
 	  cat '$(srcdir)/$(MB_TEXI_LICENSE_TMPL)' > '$@-t'; \
 	  echo "@example" >> '$@-t'; \
 	  echo "@verbatim" >> '$@-t'; \
@@ -177,7 +213,32 @@ PHONY += regen-doc-examples
 	  mv '$@-t' '$(srcdir)/$@'
 
 .scm.scm.texi:
-	$(AM_V_GEN)rm -f '$@-t'; \
+	$(AM_V_GEN)$(MKDIR_P) `dirname '$@'`; \
+	  rm -f '$@-t'; \
+	  cat '$(srcdir)/$(MB_TEXI_LICENSE_TMPL)' > '$@-t'; \
+	  echo "@example" >> '$@-t'; \
+	  echo "@verbatim" >> '$@-t'; \
+	  $(SED) -e '1,24d' '$<' >> '$@-t'; \
+	  echo "@end verbatim" >> '$@-t'; \
+	  echo "@end example" >> '$@-t'; \
+	  mv '$@-t' '$(srcdir)/$@'
+
+SUFFIXES += .ac .ac.texi
+.ac.ac.texi:
+	$(AM_V_GEN)$(MKDIR_P) `dirname '$@'`; \
+	  rm -f '$@-t'; \
+	  cat '$(srcdir)/$(MB_TEXI_LICENSE_TMPL)' > '$@-t'; \
+	  echo "@example" >> '$@-t'; \
+	  echo "@verbatim" >> '$@-t'; \
+	  $(SED) -e '1,24d' '$<' >> '$@-t'; \
+	  echo "@end verbatim" >> '$@-t'; \
+	  echo "@end example" >> '$@-t'; \
+	  mv '$@-t' '$(srcdir)/$@'
+
+SUFFIXES += .am .am.texi
+.am.am.texi:
+	$(AM_V_GEN)$(MKDIR_P) `dirname '$@'`; \
+	  rm -f '$@-t'; \
 	  cat '$(srcdir)/$(MB_TEXI_LICENSE_TMPL)' > '$@-t'; \
 	  echo "@example" >> '$@-t'; \
 	  echo "@verbatim" >> '$@-t'; \
@@ -187,7 +248,8 @@ PHONY += regen-doc-examples
 	  mv '$@-t' '$(srcdir)/$@'
 
 %D%/basic.texi:
-	$(AM_V_GEN)rm -f '$@-t'; \
+	$(AM_V_GEN)$(MKDIR_P) `dirname '$@'`; \
+	  rm -f '$@-t'; \
 	  cat '$(srcdir)/$(MB_TEXI_LICENSE_TMPL)' > '$@-t'; \
 	  echo "@example" >> '$@-t'; \
 	  echo "@command{basic --brief --log-level=warn}" >> '$@-t'; \
@@ -201,7 +263,8 @@ PHONY += regen-doc-examples
 	  mv '$@-t' '$(srcdir)/$@'
 
 %D%/console-out.texi:
-	$(AM_V_GEN)rm -f '$@-t'; \
+	$(AM_V_GEN)$(MKDIR_P) `dirname '$@'`; \
+	  rm -f '$@-t'; \
 	  cat '$(srcdir)/$(MB_TEXI_LICENSE_TMPL)' > '$@-t'; \
 	  echo "The usual output looks like this:" >> '$@-t'; \
 	  echo "@example" >> '$@-t'; \
@@ -224,7 +287,8 @@ PHONY += regen-doc-examples
 	  mv '$@-t' '$(srcdir)/$@'
 
 %D%/lisp-out.texi:
-	$(AM_V_GEN)rm -f '$@-t'; \
+	$(AM_V_GEN)$(MKDIR_P) `dirname '$@'`; \
+	  rm -f '$@-t'; \
 	  cat '$(srcdir)/$(MB_TEXI_LICENSE_TMPL)' > '$@-t'; \
 	  echo "The usual output looks like this:" >> '$@-t'; \
 	  echo "@example" >> '$@-t'; \
@@ -247,7 +311,8 @@ PHONY += regen-doc-examples
 	  mv '$@-t' '$(srcdir)/$@'
 
 %D%/recutils-out.texi:
-	$(AM_V_GEN)rm -f '$@-t'; \
+	$(AM_V_GEN)$(MKDIR_P) `dirname '$@'`; \
+	  rm -f '$@-t'; \
 	  cat '$(srcdir)/$(MB_TEXI_LICENSE_TMPL)' > '$@-t'; \
 	  echo "The usual output looks like this:" >> '$@-t'; \
 	  echo "@example" >> '$@-t'; \
@@ -270,7 +335,8 @@ PHONY += regen-doc-examples
 	  mv '$@-t' '$(srcdir)/$@'
 
 %D%/constraints.texi:
-	$(AM_V_GEN)rm -f '$@-t'; \
+	$(AM_V_GEN)$(MKDIR_P) `dirname '$@'`; \
+	  rm -f '$@-t'; \
 	  cat '$(srcdir)/$(MB_TEXI_LICENSE_TMPL)' > '$@-t'; \
 	  echo "@example" >> '$@-t'; \
 	  echo "@command{constraints --brief --log-level=warn}" >> '$@-t'; \
@@ -284,7 +350,8 @@ PHONY += regen-doc-examples
 	  mv '$@-t' '$(srcdir)/$@'
 
 %D%/dimensions.texi:
-	$(AM_V_GEN)rm -f '$@-t'; \
+	$(AM_V_GEN)$(MKDIR_P) `dirname '$@'`; \
+	  rm -f '$@-t'; \
 	  cat '$(srcdir)/$(MB_TEXI_LICENSE_TMPL)' > '$@-t'; \
 	  echo "@example" >> '$@-t'; \
 	  echo "@command{dimensions --brief --log-level=warn}" >> '$@-t'; \
@@ -298,7 +365,8 @@ PHONY += regen-doc-examples
 	  mv '$@-t' '$(srcdir)/$@'
 
 %D%/fib.texi:
-	$(AM_V_GEN)rm -f '$@-t'; \
+	$(AM_V_GEN)$(MKDIR_P) `dirname '$@'`; \
+	  rm -f '$@-t'; \
 	  cat '$(srcdir)/$(MB_TEXI_LICENSE_TMPL)' > '$@-t'; \
 	  echo "@example" >> '$@-t'; \
 	  echo "@command{fib --brief --log-level=warn}" >> '$@-t'; \
