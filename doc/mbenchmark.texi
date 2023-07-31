@@ -402,8 +402,9 @@ build time:
 
 @cindex clock @subentry @code{CLOCK_REALTIME}
 @cindex clock @subentry @code{CLOCK_TAI}
-Wall clock time provided by the operating system.  @code{CLOCK_TAI} is
-preferred when it is availableto @code{CLOCK_REALTIME}.
+Wall clock time provided by the operating system, such as
+@code{CLOCK_TAI} or @code{CLOCK_REALTIME}@footnote{@code{CLOCK_TAI} is
+used instead of @code{CLOCK_REALTIME} when the former is available.}.
 @item
 @dfn{monotonic}:
 
@@ -413,12 +414,12 @@ Non decreasing clock time, such as @code{CLOCK_MONOTONIC}.
 @dfn{process}:
 
 @cindex clock @subentry @code{CLOCK_PROCESS_CPUTIME_ID}
-Process time, such as @code{CLOCK_PROCESS_CPUTIME_ID}.
+Process CPU time, such as @code{CLOCK_PROCESS_CPUTIME_ID}.
 @item
 @dfn{thread}:
 
 @cindex clock @subentry @code{CLOCK_THREAD_CPUTIME_ID}
-Execution thread time.
+Thread CPU time, such as @code{CLOCK_THREAD_CPUTIME_ID}.
 @end itemize
 
 @c ................................................................
@@ -653,9 +654,9 @@ For example, to compile a benchmark executable from a source file
 @file{test.c} (or @file{test.cpp}) using @command{pkg-config}, you
 could use the following command line:
 @smallexample
-$ gcc $(pkg-config --cflags --ldflags mbenchmark) -o test test.c
+$ gcc $(pkg-config --cflags --libs mbenchmark) -o test test.c
 # Or for C++
-$ g++ $(pkg-config --cflags --ldflags mbenchmark-c++) -o test-c++ test.cpp
+$ g++ $(pkg-config --cflags --libs mbenchmark-c++) -o test-c++ test.cpp
 @end smallexample
 
 
