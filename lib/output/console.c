@@ -590,16 +590,21 @@ parse_report (micro_benchmark_report report,
 
       size_t n_cases = micro_benchmark_test_report_get_num_executions (r);
       if (n_cases > 1)
-        write_test_row (&ret.rows[pos++], r, ncols);
+        {
+          assert (pos < nrows);
+          write_test_row (&ret.rows[pos++], r, ncols);
+        }
 
       for (size_t j = 0; j < n_cases; ++j)
         {
           micro_benchmark_exec_report e =
             micro_benchmark_test_report_get_exec_report (r, j);
+          assert (pos < nrows);
           write_execution_row (&ret.rows[pos++], e, v, ncols);
         }
       if (n_cases > 1)
         {
+          assert (pos < nrows);
           ret.rows[pos].ncols = 0;
           ret.rows[pos].cols = NULL;
           pos++;
@@ -725,8 +730,8 @@ write_row_to_stream (const output_table *tbl, size_t i, FILE *out,
   uint8_t *str = get_u8_string (tbl->rows[i].cols[0].data, &str_size);
   fill_blanks (out, max_sizes[0], str, str_size);
   int ret = ulc_fprintf (out, "%U", str);
-  xfree_n (str, sizeof (uint8_t), str_size);
   MB_HANDLE_ERROR (ret <= 0, "Error writing report data");
+  xfree_n (str, sizeof (uint8_t), str_size);
 
   for (size_t j = 1; j < ncols; ++j)
     {
