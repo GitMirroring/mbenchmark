@@ -58,7 +58,7 @@ $(pkgconf_DATA): Makefile
 
 PHONY += installcheck-pkg-config-smoke-test-c
 MB_INSTALLCHECK_TARGETS += installcheck-pkg-config-smoke-test-c
-MB_OLD_LP = $${LD_LIBRARY_PATH+:}$${LD_LIBRARY_PATH}
+MB_OLD_LP = $${LD_LIBRARY_PATH:+:}$${LD_LIBRARY_PATH}
 installcheck-pkg-config-smoke-test-c:
 	$(AM_V_at)pc='$(MB_PKG_CONFIG)'; \
 	  if test "x$$pc" != x; then \
