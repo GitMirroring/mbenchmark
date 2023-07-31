@@ -207,6 +207,7 @@ tear_down (micro_benchmark_test_state state, void *ptr)
 void
 check_mem (void)
 {
+  int left = 0;
   int errors = 0;
 #ifndef __SANITIZE_ADDRESS__
   if (heap_mem.last_given == heap_mem.last_taken)
@@ -235,11 +236,14 @@ check_mem (void)
           else
             fprintf (stderr, "in backtrace call\n");
 #endif
+          left++;
           if (i >= first_alloc && i < last_alloc)
             errors++;
         }
     }
 #endif
+  fprintf (stderr, "Allocations left: %d\n", left);
+  fprintf (stderr, "Fatal errors: %d\n", errors);
   assert (errors == 0);
 }
 
@@ -256,7 +260,8 @@ main (int argc, char **argv)
   backtrace (&ptr, 1);
   in_backtrace = 0;
 #endif
-  /* Start checking here as the first calls may come after check_mem.  */
+  /* Start checking here as the deallocations performed by backtrace
+     and init calls may come after check_mem.  */
   first_alloc = heap_mem.last_given;
 #endif
 
@@ -326,7 +331,8 @@ main (int argc, char **argv)
     }
 
 #ifndef __SANITIZE_ADDRESS__
-  /* End checking here as printf seems to leak some memory.  */
+  /* End checking here as fprintf and iconv_open do not free their
+     allocated memory before check_mem call at exit.  */
   last_alloc = heap_mem.last_given;
 #endif
   micro_benchmark_print_report (report);

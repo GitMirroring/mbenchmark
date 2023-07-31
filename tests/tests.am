@@ -37,8 +37,10 @@ MB_TESTS = \
 	%D%/log \
 	%D%/sizes \
 	%D%/stats-basic \
+	%D%/strdup \
 	%D%/suite \
 	%D%/time-t \
+	%D%/xstrdup \
 	$(END)
 
 MB_TESTS_TAP = \
@@ -114,6 +116,9 @@ check_PROGRAMS += \
 %C%_stats_mp_SOURCES = %D%/stats-mp.c
 %C%_stats_mp_LDADD = $(MB_STATS) $(MB_LOG) $(MB_ERROR) $(MB_ALLOC)
 
+%C%_strdup_SOURCES = %D%/strdup.c
+%C%_strdup_LDADD = $(MB_LOG) $(MB_ERROR)
+
 %C%_suite_SOURCES = %D%/suite.c
 %C%_suite_LDADD = $(MB_LIB_NAME)
 
@@ -125,6 +130,9 @@ check_PROGRAMS += \
 
 %C%_timer_t_SOURCES = %D%/timer-t.c
 %C%_timer_t_LDADD = $(MB_LIB_NAME)
+
+%C%_xstrdup_SOURCES = %D%/xstrdup.c
+%C%_xstrdup_LDADD = $(MB_LOG) $(MB_ERROR)
 
 # Local Variables:
 # mode: makefile-automake
