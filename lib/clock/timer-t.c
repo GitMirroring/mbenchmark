@@ -118,7 +118,7 @@ mb_timer_init (timer_data *d, micro_benchmark_clock_type type, const void *nu)
   d->type = select_clock (internal, type);
   d->resolution = get_resolution (internal->clock);
 
-  struct sigevent sigev = { };
+  struct sigevent sigev = { 0 };
   /* XXX: Notification.  */
   sigev.sigev_notify = SIGEV_NONE;
   int res = timer_create (internal->clock, &sigev, &internal->timer);

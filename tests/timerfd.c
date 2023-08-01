@@ -189,7 +189,7 @@ test_clock (micro_benchmark_clock_type type)
   struct timespec ret1;
   ret1.tv_sec = 1;
   ret1.tv_nsec = 100000000;
-  struct itimerspec iret1 = { };
+  struct itimerspec iret1 = { 0 };
   iret1.it_value = ret1;
   timerfd_settime_old_value = iret1;
   micro_benchmark_timer_stop (timer);

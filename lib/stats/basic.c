@@ -191,7 +191,7 @@ static micro_benchmark_stats_value
 calculate_iteration_time (size_t num, micro_benchmark_time_samples samples)
 {
   assert (num > 0);
-  micro_benchmark_stats_value ret = { };
+  micro_benchmark_stats_value ret = { 0 };
 
   to_unit conversor =
     select_conversor_from_samples (num, samples, &ret.unit, true);
@@ -215,7 +215,7 @@ static micro_benchmark_stats_value
 calculate_sample_time (size_t num, micro_benchmark_time_samples samples)
 {
   assert (num > 0);
-  micro_benchmark_stats_value ret = { };
+  micro_benchmark_stats_value ret = { 0 };
   to_unit conversor =
     select_conversor_from_samples (num, samples, &ret.unit, false);
   double *times = xmalloc_n (sizeof (double), num);
@@ -244,7 +244,7 @@ calculate_sample_iterations (size_t num, micro_benchmark_time_samples samples)
 
       iterations[num_samples++] = samples[i].iterations;
     }
-  micro_benchmark_stats_value ret = { };
+  micro_benchmark_stats_value ret = { 0 };
   ret.unit = MICRO_BENCHMARK_STATS_ITERATIONS;
   fill_stats_values (&ret, num_samples, iterations);
   xfree_n (iterations, sizeof (double), num);
@@ -254,7 +254,7 @@ calculate_sample_iterations (size_t num, micro_benchmark_time_samples samples)
 micro_benchmark_time_stats_values
 mbstats_basic_ (size_t num, micro_benchmark_time_samples samples)
 {
-  micro_benchmark_time_stats_values ret = { };
+  micro_benchmark_time_stats_values ret = { 0 };
   ret.total_samples = num;
   ret.samples = mbstats_get_num_samples_ (num, samples);
   ret.iterations = mbstats_get_num_iterations_ (num, samples);

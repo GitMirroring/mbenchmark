@@ -63,7 +63,7 @@ struct mem
 #endif
 };
 
-static struct mem heap_mem = { };
+static struct mem heap_mem = { 0 };
 
 static int in_backtrace = 0;
 static size_t first_alloc = 0;

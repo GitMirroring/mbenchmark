@@ -234,10 +234,10 @@ test_clock (micro_benchmark_clock_type type)
   getitimer_called = false;
   assert (!signal_called);
 
-  struct timeval ret1 = { };
+  struct timeval ret1 = { 0 };
   ret1.tv_sec = 1;
   ret1.tv_usec = 100000;
-  struct itimerval iret1 = { };
+  struct itimerval iret1 = { 0 };
   iret1.it_value = ret1;
   setitimer_old_value = iret1;
   micro_benchmark_timer_stop (timer);

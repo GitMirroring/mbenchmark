@@ -67,7 +67,7 @@ typedef struct module_data
   module_info *modules;
 } module_data;
 
-static module_data data = { };
+static module_data data = { 0 };
 
 void
 micro_benchmark_set_log_level (micro_benchmark_log_level level)

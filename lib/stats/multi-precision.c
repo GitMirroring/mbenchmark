@@ -173,7 +173,7 @@ select_time_unit (const mpz_t mean, micro_benchmark_stats_unit *unit)
 static micro_benchmark_stats_value
 to_time_values (mpz_t mean, mpz_t variance)
 {
-  micro_benchmark_stats_value ret = { };
+  micro_benchmark_stats_value ret = { 0 };
   if (mpz_cmp_ui (mean, 0) <= 0)
     mbstats_fill_empty_ (&ret);
   else
@@ -250,7 +250,7 @@ to_iteration_values (mpz_t mean, mpz_t variance)
 {
   assert (mean);
   assert (variance);
-  micro_benchmark_stats_value ret = { };
+  micro_benchmark_stats_value ret = { 0 };
   if (mpz_cmp_ui (mean, 0) <= 0)
     mbstats_fill_empty_ (&ret);
   else
@@ -297,7 +297,7 @@ calculate_sample_iterations (size_t num, micro_benchmark_time_samples samples)
 micro_benchmark_time_stats_values
 mbstats_mp_ (size_t num, micro_benchmark_time_samples samples)
 {
-  micro_benchmark_time_stats_values ret = { };
+  micro_benchmark_time_stats_values ret = { 0 };
   ret.total_samples = num;
   ret.samples = mbstats_get_num_samples_ (num, samples);
   ret.iterations = mbstats_get_num_iterations_ (num, samples);

@@ -333,7 +333,7 @@ set_full_values (micro_benchmark_output_values *values)
 static parsed_args
 parse_args (int argc, char **argv)
 {
-  parsed_args ret = { };
+  parsed_args ret = { 0 };
   ret.values = micro_benchmark_get_default_output_values ();
   ret.suite_name = argv[0];
   ret.output_type = MICRO_BENCHMARK_CONSOLE_OUTPUT;
