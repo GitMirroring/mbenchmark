@@ -121,7 +121,9 @@
                    ("pkg-config" ,pkg-config)
                    ("texinfo" ,texinfo)
                    ("texi2html" ,texi2html)
-                   ("texlive" ,texlive)
+                   ("texlive-scheme" ,texlive-scheme-basic)
+                   ("texlive-latex" ,texlive-collection-latexrecommended)
+                   ("texlive-fonts" ,texlive-collection-fontsrecommended)
                    ;; For indent-code.sh
                    ("indent" ,indent)
                    ;; For test-driver.scm
