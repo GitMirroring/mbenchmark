@@ -334,8 +334,27 @@ main (int argc, char **argv)
   /* End checking here as fprintf and iconv_open do not free their
      allocated memory before check_mem call at exit.  */
   last_alloc = heap_mem.last_given;
-#endif
+#else
+
   micro_benchmark_print_report (report);
+  static const micro_benchmark_output_values def = {
+    true, true, true, true, true, true, true, true,
+    MICRO_BENCHMARK_STAT_ALL, MICRO_BENCHMARK_STAT_ALL,
+    MICRO_BENCHMARK_STAT_ALL
+  };
+
+  micro_benchmark_print_custom_report (report, &def);
+  micro_benchmark_write_report (report, stdout,
+                                MICRO_BENCHMARK_CONSOLE_OUTPUT);
+  micro_benchmark_write_report (report, stdout, MICRO_BENCHMARK_TEXT_OUTPUT);
+  micro_benchmark_write_report (report, stdout, MICRO_BENCHMARK_LISP_OUTPUT);
+  micro_benchmark_write_custom_report (report, stdout,
+                                       MICRO_BENCHMARK_CONSOLE_OUTPUT, &def);
+  micro_benchmark_write_custom_report (report, stdout,
+                                       MICRO_BENCHMARK_TEXT_OUTPUT, &def);
+  micro_benchmark_write_custom_report (report, stdout,
+                                       MICRO_BENCHMARK_LISP_OUTPUT, &def);
+#endif
   micro_benchmark_suite_release (suite);
 
   return EXIT_SUCCESS;
