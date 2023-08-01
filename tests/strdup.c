@@ -28,18 +28,26 @@
 #endif
 
 #include "mbenchmark/utility/functions.h"
-#include "internal/local-inline.h"
-#include "internal/utility/xalloc.h"
 
 #include <assert.h>
 #include <stdlib.h>
 #include <string.h>
 
+char *mock_strdup (const char *other);
+
+#ifdef strdup
+#undef strdup
+#endif
+#define strdup(x) mock_strdup (x)
+
+#include "internal/local-inline.h"
+#include "internal/utility/xalloc.h"
+
 static char *strdup_ret = NULL;
 static const char *strdup_param = NULL;
 
 char *
-strdup (const char *other)
+mock_strdup (const char *other)
 {
   assert (other);
   strdup_param = other;
