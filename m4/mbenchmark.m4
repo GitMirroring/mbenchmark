@@ -426,7 +426,7 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_GUILE],
    ])
 
   AS_IF([test "x$micro_benchmark_enable_guile" != xno],
-   [GUILE_PKG([3.0 2.2], [],
+   [GUILE_PKG([3.0 2.2], [:],
      [AS_IF([test "x$micro_benchmark_enable_guile" != xcheck],
        [AC_MSG_ERROR([Guile not found.])],
        [micro_benchmark_enable_guile=no])
