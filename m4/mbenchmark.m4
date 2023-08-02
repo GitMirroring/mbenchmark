@@ -72,13 +72,20 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_COMPILER_FLAGS],
    [micro_benchmark_enable_analyzer=$enableval],
    [micro_benchmark_enable_analyzer=check])
 
-  MB_ANALYZER_FLAGS="-fanalyzer"
-  AC_MSG_CHECKING([if $MB_ANALYZER_FLAGS will be used to compile C code])
-  AS_IF([test "x$micro_benchmark_enable_analyzer" = xno],
-   [AC_MSG_RESULT([no])],
-   [AC_MSG_RESULT([$micro_benchmark_enable_analyzer])
-    oldCFLAGS=$CFLAGS
-    CFLAGS="$CFLAGS $MB_WARNING_FLAGS $MB_ANALYZER_FLAGS"
+  AC_MSG_CHECKING([if static analyzer will be used to compile C code])
+  AC_MSG_RESULT([$micro_benchmark_enable_analyzer])
+
+  dnl XXX: Double check
+  AS_IF([test "x$micro_benchmark_enable_analyzer" = xall],
+   [MB_ANALYZER_FLAGS="-fanalyzer"],
+   [test "x$micro_benchmark_enable_analyzer" != xno],
+   [MB_ANALYZER_FLAGS="-fanalyzer -Wno-analyzer-malloc-leak"])
+
+  AS_IF([test "x$micro_benchmark_enable_analyzer" != xno],
+   [oldCFLAGS=$CFLAGS
+    AS_IF([test "x$micro_benchmark_enable_analyzer" = xcheck],
+     [CFLAGS="$CFLAGS $MB_WARNING_FLAGS $MB_ANALYZER_FLAGS"],
+     [CFLAGS="$CFLAGS $MB_ANALYZER_FLAGS"])
     AC_LANG_PUSH([C])
     AC_MSG_CHECKING([if $MB_ANALYZER_FLAGS works for C programs])
     AC_LINK_IFELSE([AC_LANG_PROGRAM([[volatile int i;]], [[++i;]])],
@@ -101,11 +108,13 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_COMPILER_FLAGS],
    [micro_benchmark_enable_cxx_analyzer=no])
 
   AC_MSG_CHECKING([if $MB_ANALYZER_FLAGS will be used to compile C++ code])
-  AS_IF([test "x$micro_benchmark_enable_cxx_analyzer" = xno],
-   [AC_MSG_RESULT([no])],
-   [AC_MSG_RESULT([$micro_benchmark_enable_cxx_analyzer])
-    oldCXXFLAGS=$CXXFLAGS
-    CXXFLAGS="$CXXFLAGS $MB_WARNING_FLAGS $MB_ANALYZER_FLAGS"
+  AC_MSG_RESULT([$micro_benchmark_enable_cxx_analyzer])
+
+  AS_IF([test "x$micro_benchmark_enable_cxx_analyzer" != xno],
+   [oldCXXFLAGS=$CXXFLAGS
+    AS_IF([test "x$micro_benchmark_enable_cxx_analyzer" = xcheck],
+     [CXXFLAGS="$CXXFLAGS $MB_WARNING_FLAGS $MB_ANALYZER_FLAGS"],
+     [CXXFLAGS="$CXXFLAGS $MB_ANALYZER_FLAGS"])
     AC_LANG_PUSH([C++])
     AC_MSG_CHECKING([if $MB_ANALYZER_FLAGS works for C++ programs])
     AC_LINK_IFELSE([AC_LANG_PROGRAM([[volatile int i;]], [[++i;]])],
@@ -120,8 +129,8 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_COMPILER_FLAGS],
     AC_LANG_POP([C++])
     CXXFLAGS=$oldCXXFLAGS
    ])
-
  ])
+
 AC_DEFUN([MICRO_BENCHMARK_CHECK_COMMON_FUNCTIONS],
  [AC_CHECK_FUNCS([open_memstream strdup tmpfile vasprintf], [], [])
   AC_CHECK_FUNCS([getopt_long], [], [AC_MSG_ERROR([getopt_long needed])])
