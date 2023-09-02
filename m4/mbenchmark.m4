@@ -409,6 +409,10 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_CXX],
     AC_LANG_POP([C++])
    ])
   AM_CONDITIONAL([ENABLE_CXX], [test "x$micro_benchmark_enable_cxx" = xyes])
+  AM_COND_IF([ENABLE_CXX],
+   [AC_CONFIG_FILES([include/mbenchmark/c++/version.hpp])
+    AC_CONFIG_FILES([tests/c++/print.tap], [chmod +x tests/c++/print.tap])
+   ])
  ])
 
 AC_DEFUN([MICRO_BENCHMARK_CHECK_GUILE],
@@ -509,6 +513,12 @@ AC_DEFUN([MICRO_BENCHMARK_CHECK_GUILE],
   AM_CONDITIONAL([HAS_ICE9_EXCEPTIONS],
    [test "x$micro_benchmark_guile_has_exceptions" = xyes])
   AM_CONDITIONAL([ENABLE_GUILE], [test "x$micro_benchmark_enable_guile" = xyes])
+  AM_COND_IF([ENABLE_GUILE],
+   [AC_CONFIG_FILES([guile/mbenchmark/c/config.scm
+                     guile/mbenchmark/config.scm
+                     guile/mbenchmark/exceptions.scm])
+    AC_CONFIG_FILES([tests/guile/main.tap], [chmod +x tests/guile/main.tap])
+   ])
  ])
 
 AC_DEFUN([MICRO_BENCHMARK_CHECK_LIBM],

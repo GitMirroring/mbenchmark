@@ -90,13 +90,7 @@ MICRO_BENCHMARK_CHECK_GUILE
 # Output
 AC_CONFIG_FILES([Makefile
                  build-aux/test-env.sh
-                 guile/mbenchmark/c/config.scm
-                 guile/mbenchmark/config.scm
-                 guile/mbenchmark/exceptions.scm
-                 include/mbenchmark/c++/version.hpp
                  po/Makefile.in])
-AC_CONFIG_FILES([tests/c++/print.tap], [chmod +x tests/c++/print.tap])
-AC_CONFIG_FILES([tests/guile/main.tap], [chmod +x tests/guile/main.tap])
 AC_CONFIG_FILES([tests/print.tap], [chmod +x tests/print.tap])
 AC_OUTPUT
 
