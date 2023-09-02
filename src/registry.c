@@ -93,10 +93,10 @@ init_entry (struct entry *e, const char *name)
 {
   assert (name);
   assert (e);
-  e->test = NULL;
-  e->enabled = false;
   e->name = xstrdup (name);
   e->name_size = strlen (name) + 1;
+  e->test = NULL;
+  e->enabled = false;
   MICRO_BENCHMARK_DYN_ARRAY_INIT (e->constraints,
                                   micro_benchmark_static_constraint, 1);
 }
